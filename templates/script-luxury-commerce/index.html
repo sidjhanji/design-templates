@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VELVETLINE — Eyewear Atelier</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yellowtail&family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#0B0B0B;
+    --cream:#F4EFE8;
+    --rust:#B4552D;
+    --white:#FFFFFF;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--cream);color:var(--black);font-family:'Archivo',sans-serif;font-size:16px;line-height:1.6}
+  .script{font-family:'Yellowtail',cursive;font-weight:400;line-height:1}
+  .wrap{max-width:1300px;margin:0 auto;padding:0 44px}
+  a{color:inherit}
+
+  /* topbar */
+  .topbar{display:flex;justify-content:space-between;align-items:center;padding:26px 0;background:var(--black);color:#fff}
+  .topbar .wrap{width:100%;display:flex;justify-content:space-between;align-items:center}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.14em;font-size:16px;text-transform:uppercase}
+  .logo .wing{width:26px;height:16px;background:#fff;clip-path:polygon(0 0,100% 20%,45% 50%,100% 55%,0 100%,30% 50%)}
+  .btn{display:inline-block;background:var(--rust);color:#fff;font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;padding:14px 24px;text-decoration:none;border:none;cursor:pointer;font-family:inherit}
+  .btn:hover{filter:brightness(1.12)}
+  .burger{width:46px;height:46px;background:#fff;border-radius:12px;display:grid;place-items:center;cursor:pointer}
+  .burger i{display:block;width:20px;height:2.5px;background:var(--rust);position:relative}
+  .burger i::before,.burger i::after{content:"";position:absolute;left:0;width:20px;height:2.5px;background:var(--rust)}
+  .burger i::before{top:-6px}.burger i::after{top:6px}
+
+  /* hero */
+  .hero{background:var(--black);color:#fff;padding:70px 0 110px;position:relative;overflow:hidden}
+  .hero .stats{display:flex;justify-content:flex-end;gap:70px;margin-bottom:90px;font-size:15px}
+  .hero .stats div b{display:block;font-weight:700;font-size:15px}
+  .hero .stats div span{color:rgba(255,255,255,.72)}
+  .hero h1{font-size:clamp(64px,10vw,170px);color:#fff;position:relative;z-index:2}
+  .hero h1 .l2{display:block;font-size:1.28em;margin-left:.6em}
+  .hero .media{position:absolute;right:0;top:38%;width:min(46vw,640px);opacity:.9;z-index:1}
+  .hero .media img{width:100%;display:block;filter:contrast(1.05) saturate(.9)}
+  .hero .sub{max-width:420px;margin-top:44px;color:rgba(255,255,255,.75);font-size:15px;position:relative;z-index:2}
+  /* rotating badge */
+  .badge{position:absolute;right:8%;bottom:8%;width:150px;height:150px;z-index:3;animation:spin 14s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .badge text{font-family:'Archivo';font-weight:700;font-size:12.5px;letter-spacing:.32em;fill:#fff;text-transform:uppercase}
+  .badge circle{fill:none;stroke:rgba(255,255,255,.35);stroke-width:1}
+  .badge .core{fill:var(--rust)}
+  .badge .coretxt{fill:#fff;font-size:9px;letter-spacing:.2em}
+
+  /* ghosted features */
+  .ghost-sec{padding:120px 0 40px;text-align:center;position:relative}
+  .ghost-sec h2{font-size:clamp(44px,5.5vw,84px)}
+  .ghost-sec .lede{max-width:560px;margin:18px auto 0;color:#5a534b}
+  .ghost-stage{position:relative;margin-top:70px}
+  .ghost-stage .big-img{width:100%;height:460px;object-fit:cover;opacity:.16;filter:saturate(.8)}
+  .feat-card{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff;border:1px solid #EAE2D6;box-shadow:0 30px 60px rgba(11,11,11,.1);padding:44px 48px;max-width:520px;text-align:left}
+  .feat-card .ic{color:var(--rust);font-size:30px}
+  .feat-card h3{font-family:'Yellowtail';font-weight:400;font-size:38px;margin:14px 0 10px}
+  .feat-card p{color:#5a534b;font-size:15px}
+  .ghost-sec .dots{display:flex;gap:10px;justify-content:center;margin-top:40px}
+  .ghost-sec .dots i{width:8px;height:8px;border-radius:50%;background:#CFC6B8}
+  .ghost-sec .dots i.on{background:var(--rust)}
+
+  /* product grid */
+  .shop{padding:100px 0}
+  .shop-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:50px}
+  .shop h2{font-size:clamp(40px,5vw,68px)}
+  .shop-head a{font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border-bottom:3px solid var(--rust);padding-bottom:4px}
+  .prod-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+  .prod{background:#fff;border:1px solid #EAE2D6;overflow:hidden;transition:transform .2s,box-shadow .2s}
+  .prod:hover{transform:translateY(-6px);box-shadow:0 24px 48px rgba(11,11,11,.12)}
+  .prod img{width:100%;height:280px;object-fit:cover;display:block}
+  .prod .pi{padding:18px 20px 22px}
+  .prod .nm{font-weight:700;font-size:15px}
+  .prod .ds{font-size:13px;color:#7a7268;margin-top:2px}
+  .prod .pr{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+  .prod .pr b{font-size:16px}
+  .prod .pr button{background:var(--black);color:#fff;border:none;font-weight:700;font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:9px 14px;cursor:pointer}
+  .prod .pr button:hover{background:var(--rust)}
+
+  /* testimonial */
+  .quote{background:var(--black);color:var(--cream);padding:110px 0;text-align:center}
+  .quote .mark{font-family:'Yellowtail';font-size:70px;color:var(--rust);line-height:.5}
+  .quote blockquote{font-family:'Yellowtail';font-size:clamp(30px,4vw,52px);max-width:900px;margin:20px auto 34px}
+  .quote cite{font-style:normal;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:rgba(244,239,232,.6)}
+
+  /* cta band */
+  .band{background:var(--rust);color:#fff;padding:90px 0;text-align:center}
+  .band h2{font-size:clamp(40px,5vw,66px)}
+  .band h2 .sc{font-family:'Yellowtail';font-weight:400}
+  .band p{max-width:480px;margin:16px auto 34px;color:rgba(255,255,255,.85)}
+  .band .btn{background:var(--black)}
+
+  footer{background:var(--black);color:rgba(255,255,255,.65);padding:46px 0;font-size:13px}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
+  footer a{text-decoration:none}
+  footer a:hover{color:#fff}
+
+  /* library bar */
+  .lib-bar{position:fixed;right:22px;bottom:22px;z-index:99;display:flex;gap:10px}
+  .lib-bar a,.lib-bar button{font-family:'Archivo',sans-serif;font-weight:700;font-size:13px;padding:12px 18px;border:none;background:#fff;color:var(--black);cursor:pointer;text-decoration:none;border-radius:999px;box-shadow:0 10px 26px rgba(0,0,0,.3)}
+  .lib-bar button{background:var(--rust);color:#fff}
+
+  @media(max-width:1020px){
+    .prod-grid{grid-template-columns:1fr 1fr}
+    .hero .stats{gap:36px;justify-content:flex-start}
+    .hero .media{opacity:.35}
+    .badge{display:none}
+    .feat-card{position:static;transform:none;max-width:none;margin-top:-80px}
+    .ghost-stage .big-img{height:340px}
+  }
+  @media(max-width:620px){
+    .wrap{padding:0 22px}
+    .prod-grid{grid-template-columns:1fr}
+    .hero .media{display:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="logo"><span class="wing"></span> Velvetline</div>
+    <a class="btn" href="#shop">Order your pair</a>
+    <div class="burger" title="Menu"><i></i></div>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="stats">
+      <div><b>50+</b><span>frame designs</span></div>
+      <div><b>18K+</b><span>faces fitted</span></div>
+      <div><b>2yr</b><span>craft warranty</span></div>
+    </div>
+    <h1 class="script">Own<span class="l2">The Look.</span></h1>
+    <p class="sub">Hand-finished acetate frames from a family atelier. Four shapes, endless tinting, one perfect fit session.</p>
+  </div>
+  <div class="media"><img src="https://picsum.photos/seed/vl-hero/1000/760" alt=""></div>
+  <svg class="badge" viewBox="0 0 150 150" aria-hidden="true">
+    <circle cx="75" cy="75" r="73"/>
+    <g>
+      <path id="badgePath" d="M 75,75 m -52,0 a 52,52 0 1,1 104,0 a 52,52 0 1,1 -104,0" fill="none"/>
+      <text><textPath href="#badgePath">Modern vision · Premium frames · </textPath></text>
+    </g>
+    <circle class="core" cx="75" cy="75" r="26"/>
+    <text class="coretxt" x="75" y="79" text-anchor="middle">EST 14</text>
+  </svg>
+</section>
+
+<section class="ghost-sec">
+  <div class="wrap">
+    <h2 class="script">Why Velvetline</h2>
+    <p class="lede">Made for unmatched comfort and timeless style. Perfect clarity, in every detail.</p>
+    <div class="ghost-stage">
+      <img class="big-img" src="https://picsum.photos/seed/vl-ghost/1600/620" alt="">
+      <div class="feat-card">
+        <div class="ic">◆</div>
+        <h3>Premium materials</h3>
+        <p>Italian acetate cured for eight weeks and hypoallergenic alloy hinges, built for a decade of daily wear — not a season.</p>
+      </div>
+    </div>
+    <div class="dots"><i class="on"></i><i></i><i></i></div>
+  </div>
+</section>
+
+<section class="shop" id="shop">
+  <div class="wrap">
+    <div class="shop-head">
+      <h2 class="script">The shapes</h2>
+      <a href="#">All frames →</a>
+    </div>
+    <div class="prod-grid">
+      <div class="prod"><img src="https://picsum.photos/seed/vl-p1/600/560" alt=""><div class="pi"><div class="nm">The Marlowe</div><div class="ds">Round · smoke tint</div><div class="pr"><b>$148</b><button>Add</button></div></div></div>
+      <div class="prod"><img src="https://picsum.photos/seed/vl-p2/600/560" alt=""><div class="pi"><div class="nm">The Ashby</div><div class="ds">Square · amber fade</div><div class="pr"><b>$164</b><button>Add</button></div></div></div>
+      <div class="prod"><img src="https://picsum.photos/seed/vl-p3/600/560" alt=""><div class="pi"><div class="nm">The Calder</div><div class="ds">Aviator · brushed gold</div><div class="pr"><b>$182</b><button>Add</button></div></div></div>
+      <div class="prod"><img src="https://picsum.photos/seed/vl-p4/600/560" alt=""><div class="pi"><div class="nm">The Juniper</div><div class="ds">Cat-eye · tortoise</div><div class="pr"><b>$158</b><button>Add</button></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="quote">
+  <div class="wrap">
+    <div class="mark">“</div>
+    <blockquote>I stopped thinking about my glasses years ago. That's the whole review.</blockquote>
+    <cite>— Dana K., Marlowe in smoke · customer since 2021</cite>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2><span class="sc">Book a fitting,</span><br>keep the framing.</h2>
+    <p>Twenty minutes with a fit specialist, in-store or over video. Free with any frame, forever.</p>
+    <a class="btn" href="#">Book my session</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 Velvetline Atelier</div>
+    <div><a href="#">Care guide</a> &nbsp;·&nbsp; <a href="#">Returns</a> &nbsp;·&nbsp; <a href="#">Instagram</a></div>
+  </div>
+</footer>
+
+<div class="lib-bar">
+  <a href="../../index.html">← Gallery</a>
+  <button id="copyPrompt" type="button">Copy prompt</button>
+</div>
+
+<script type="text/plain" id="design-prompt">Luxury script-driven ecommerce landing page for a premium product brand.
+
+SYSTEM: Black (#0B0B0B) + warm cream (#F4EFE8) + rust orange (#B4552D) as the only accent. Display face: a casual script (Yellowtail) used HUGE for headlines — the script is the brand voice. Body/UI: Archivo, with uppercase letterspaced labels for controls. White product cards on cream, hairline borders (#EAE2D6), soft large shadows, no radii on sections but pill CTAs and rounded chips.
+
+SECTIONS: black topbar (clip-path "wing" logo mark, rust uppercase CTA, white rounded burger) → black hero: right-aligned small stats row (bold number + gray label ×3), a giant two-line script headline ("Own / The Look."), a dimmed model photo bleeding off the right edge behind the type, short quiet subcopy, and a slowly rotating circular badge (SVG textPath "MODERN VISION · PREMIUM FRAMES ·" around a rust core circle) bottom-right → "why" section on cream: centered script headline + lede, then a ghost stage — a giant product photo washed to ~16% opacity as the backdrop with a single white feature card floating dead-center on it (rust diamond icon, script h3, quiet copy) + pagination dots → shop: script section title with an underlined "ALL FRAMES →" link, 4-up white product cards (photo, name, description, price + black ADD button that turns rust on hover) → black testimonial section: giant rust opening quote mark, the quote itself set in large script, uppercase letterspaced citation → rust CTA band mixing script + sans type, black button → black footer.
+
+MOTION: only the badge rotates continuously and product cards lift 6px on hover. The script does the branding; motion stays quiet.
+
+ADAPT: swap eyewear for any tactile product (jewelry, ceramics, fragrance). Keep: script-as-headline over dark hero, ghosted-product feature stage, and the single rust-class accent.</script>
+
+<script>
+  const btn=document.getElementById('copyPrompt');
+  btn.addEventListener('click',async()=>{
+    const txt=document.getElementById('design-prompt').textContent.trim();
+    try{await navigator.clipboard.writeText(txt);btn.textContent='Copied ✓';}
+    catch(e){btn.textContent='Press ⌘C';}
+    setTimeout(()=>btn.textContent='Copy prompt',1800);
+  });
+</script>
+</body>
+</html>

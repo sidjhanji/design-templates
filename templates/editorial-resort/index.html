@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOLARRA — Boutique coastal resorts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --forest:#152019;
+    --forest2:#1C2B21;
+    --sand:#E9E2D2;
+    --brass:#B99B5E;
+    --ink:#20180E;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--forest);color:var(--sand);font-family:'Inter',sans-serif;font-size:16px;line-height:1.65}
+  .serif{font-family:'Cormorant Garamond',serif;font-weight:500;line-height:1.05}
+  .wrap{max-width:1280px;margin:0 auto;padding:0 44px}
+  a{color:inherit}
+
+  /* topbar */
+  .topbar{position:relative;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:30px 0;border-bottom:1px solid rgba(233,226,210,.18)}
+  .logo{font-family:'Cormorant Garamond';font-size:26px;letter-spacing:.34em;text-transform:uppercase}
+  .logo em{font-style:normal;color:var(--brass)}
+  .nav{display:flex;gap:34px;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase}
+  .nav a{text-decoration:none;opacity:.8}
+  .nav a:hover{opacity:1;color:var(--brass)}
+  .book{font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;border:1px solid var(--brass);color:var(--brass);padding:12px 22px}
+  .book:hover{background:var(--brass);color:var(--forest)}
+
+  /* hero */
+  .hero{position:relative;min-height:94vh;display:flex;align-items:flex-end;overflow:hidden}
+  .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.62) saturate(.85)}
+  .hero .scrim{position:absolute;inset:0;background:linear-gradient(to top,rgba(21,32,25,.96) 8%,rgba(21,32,25,.35) 55%,rgba(21,32,25,.25))}
+  .hero-in{position:relative;z-index:2;width:100%;padding-bottom:70px}
+  .hero .mid{position:absolute;inset:0;display:grid;place-items:center;text-align:center;z-index:1;pointer-events:none}
+  .hero .mid h1{font-size:clamp(64px,10vw,160px);letter-spacing:.06em;text-transform:uppercase;color:var(--sand)}
+  .hero .mid h1 em{font-style:italic;color:var(--brass)}
+  .hero-low{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end}
+  .hero-low p{color:rgba(233,226,210,.85);max-width:480px;font-size:15.5px}
+  .hero-low .right{text-align:right}
+  .hero-low .rate{font-family:'Cormorant Garamond';font-size:30px;color:var(--brass)}
+  .hero-low .rate small{font-family:'Inter';font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:rgba(233,226,210,.65)}
+
+  /* intro editorial */
+  .intro{background:var(--sand);color:var(--ink);padding:120px 0}
+  .intro-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:90px;align-items:start}
+  .intro .label{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:#8D7B54;margin-bottom:26px}
+  .intro h2{font-size:clamp(36px,4vw,58px)}
+  .intro h2 em{font-style:italic;color:#8D7B54}
+  .intro .body p{margin-bottom:22px;font-size:16px;color:#4A4436;max-width:560px}
+  .intro .body p:first-of-type::first-letter{font-family:'Cormorant Garamond';font-size:64px;float:left;line-height:.85;padding:6px 12px 0 0;color:#8D7B54}
+  .intro .sig{font-family:'Cormorant Garamond';font-style:italic;font-size:22px;color:#8D7B54}
+
+  /* suites */
+  .suites{padding:120px 0;background:var(--forest)}
+  .sec-head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid rgba(233,226,210,.2);padding-bottom:26px;margin-bottom:56px}
+  .sec-head h2{font-size:clamp(38px,4.4vw,64px)}
+  .sec-head span{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--brass)}
+  .suite-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  .suite{border:1px solid rgba(233,226,210,.16);transition:border-color .2s}
+  .suite:hover{border-color:var(--brass)}
+  .suite img{width:100%;height:300px;object-fit:cover;display:block;filter:saturate(.85) brightness(.94)}
+  .suite .s-in{padding:26px 26px 30px}
+  .suite h3{font-family:'Cormorant Garamond';font-size:26px;font-weight:500}
+  .suite .meta{font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--brass);margin:8px 0 14px}
+  .suite p{font-size:14px;color:rgba(233,226,210,.72)}
+  .suite .pr{display:flex;justify-content:space-between;align-items:center;margin-top:20px;padding-top:16px;border-top:1px solid rgba(233,226,210,.14);font-size:13px}
+  .suite .pr b{font-family:'Cormorant Garamond';font-size:22px;font-weight:500;color:var(--brass)}
+
+  /* experiences */
+  .exp{background:var(--forest2);padding:120px 0}
+  .exp-row{display:grid;grid-template-columns:90px 1fr 1.2fr auto;gap:36px;align-items:center;padding:34px 8px;border-top:1px solid rgba(233,226,210,.16);transition:background .2s}
+  .exp-row:last-child{border-bottom:1px solid rgba(233,226,210,.16)}
+  .exp-row:hover{background:rgba(233,226,210,.04)}
+  .exp-row .n{font-family:'Cormorant Garamond';font-size:38px;color:var(--brass)}
+  .exp-row h3{font-family:'Cormorant Garamond';font-size:28px;font-weight:500}
+  .exp-row p{font-size:14.5px;color:rgba(233,226,210,.72)}
+  .exp-row .when{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:rgba(233,226,210,.55);white-space:nowrap}
+
+  /* quote */
+  .quote{background:var(--sand);color:var(--ink);padding:130px 0;text-align:center}
+  .quote blockquote{font-family:'Cormorant Garamond';font-style:italic;font-size:clamp(30px,3.6vw,50px);max-width:920px;margin:0 auto 30px;line-height:1.2}
+  .quote blockquote b{font-weight:600;color:#8D7B54}
+  .quote cite{font-style:normal;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:#8D7B54}
+
+  /* book band */
+  .band{padding:120px 0;background:var(--forest);text-align:center}
+  .band h2{font-size:clamp(40px,5vw,72px)}
+  .band h2 em{font-style:italic;color:var(--brass)}
+  .band p{max-width:460px;margin:20px auto 40px;color:rgba(233,226,210,.75);font-size:15px}
+  .band .book{padding:18px 40px;font-size:13px}
+
+  footer{border-top:1px solid rgba(233,226,210,.18);padding:44px 0;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:rgba(233,226,210,.55)}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
+  footer a{text-decoration:none}
+  footer a:hover{color:var(--brass)}
+
+  /* library bar */
+  .lib-bar{position:fixed;right:22px;bottom:22px;z-index:99;display:flex;gap:10px}
+  .lib-bar a,.lib-bar button{font-family:'Inter',sans-serif;font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:12px 18px;border:1px solid var(--brass);background:rgba(21,32,25,.92);color:var(--brass);cursor:pointer;text-decoration:none}
+  .lib-bar button:hover,.lib-bar a:hover{background:var(--brass);color:var(--forest)}
+
+  @media(max-width:1000px){
+    .intro-grid{grid-template-columns:1fr;gap:40px}
+    .suite-grid{grid-template-columns:1fr}
+    .exp-row{grid-template-columns:60px 1fr;row-gap:8px}
+    .exp-row p,.exp-row .when{grid-column:2}
+    .nav{display:none}
+    .hero-low{grid-template-columns:1fr}
+    .hero-low .right{text-align:left}
+    .hero .mid h1{font-size:clamp(44px,12vw,80px)}
+  }
+  @media(max-width:620px){
+    .wrap{padding:0 22px}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap topbar">
+  <div class="logo">Solarra<em>.</em></div>
+  <nav class="nav">
+    <a href="#suites">Suites</a>
+    <a href="#experiences">Experiences</a>
+    <a href="#book">Journal</a>
+  </nav>
+  <a class="book" href="#book">Reserve</a>
+</div>
+
+<section class="hero">
+  <img src="https://picsum.photos/seed/solarra-hero/1900/1200" alt="">
+  <div class="scrim"></div>
+  <div class="mid"><h1>Sol<em>ar</em>ra</h1></div>
+  <div class="wrap hero-in">
+    <div class="hero-low">
+      <div>
+        <p>A cliffside hideaway of eleven suites above the Atlantic. No lobby music, no buffet — tide charts on the desk and dinner when the light turns.</p>
+      </div>
+      <div class="right">
+        <div class="rate">from €340 <small>/ night · breakfast included</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="intro">
+  <div class="wrap intro-grid">
+    <div>
+      <div class="label">The house — Est. 1987</div>
+      <h2 class="serif">Eleven rooms.<br>One long <em>conversation</em><br>with the sea.</h2>
+    </div>
+    <div class="body">
+      <p>Solarra began as a salt merchant's house, then a painter's retreat, and finally — after a two-year restoration that reused every door and most of the arguments — the eleven-suite house it is now. The stone walls are a metre thick; the Wi-Fi is not, and that is a promise.</p>
+      <p>Everything runs at the pace of the coast. Breakfast arrives when you wake, the kitchen cooks what the boats bring, and the quiet hours are enforced by the ocean itself.</p>
+      <div class="sig">— Inês Marques, keeper of the house</div>
+    </div>
+  </div>
+</section>
+
+<section class="suites" id="suites">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="serif">The suites</h2>
+      <span>Eleven rooms · three shapes</span>
+    </div>
+    <div class="suite-grid">
+      <div class="suite">
+        <img src="https://picsum.photos/seed/sol-r1/700/620" alt="">
+        <div class="s-in">
+          <h3>The Watchtower</h3>
+          <div class="meta">Top floor · 42 m² · sea on three sides</div>
+          <p>The old signal room. 360° terrace, a bath built into the stone, and the best storm-watching on the coast.</p>
+          <div class="pr"><span>per night</span><b>€520</b></div>
+        </div>
+      </div>
+      <div class="suite">
+        <img src="https://picsum.photos/seed/sol-r2/700/620" alt="">
+        <div class="s-in">
+          <h3>The Salt Room</h3>
+          <div class="meta">Garden level · 30 m² · private courtyard</div>
+          <p>Where the merchant stored his trade. Cool in August, warm in February, opens onto its own walled garden.</p>
+          <div class="pr"><span>per night</span><b>€340</b></div>
+        </div>
+      </div>
+      <div class="suite">
+        <img src="https://picsum.photos/seed/sol-r3/700/620" alt="">
+        <div class="s-in">
+          <h3>The Painter's Loft</h3>
+          <div class="meta">Second floor · 38 m² · north light</div>
+          <p>The studio kept its skylight and its stubborn character. A writing desk the width of a wave and a bed under the slope.</p>
+          <div class="pr"><span>per night</span><b>€410</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="exp" id="experiences">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="serif">Days, arranged</h2>
+      <span>The house arranges · the sea approves</span>
+    </div>
+    <div class="exp-row">
+      <div class="n">01</div>
+      <div><h3>The morning boats</h3></div>
+      <p>Meet the fleet at the quay, pick your fish, and watch the kitchen do as it's told with it. Lunch is whatever you chose.</p>
+      <div class="when">Daily · 06:30</div>
+    </div>
+    <div class="exp-row">
+      <div class="n">02</div>
+      <div><h3>Cliff path to the lighthouse</h3></div>
+      <p>A guided two-hour walk ending at the 1893 lighthouse with coffee brewed on its stove. vertigo-friendly route available.</p>
+      <div class="when">Tue &amp; Sat · 08:00</div>
+    </div>
+    <div class="exp-row">
+      <div class="n">03</div>
+      <div><h3>The cellar table</h3></div>
+      <p>Seven courses in the old salt cellar for up to six guests. The chef explains nothing; the food explains itself.</p>
+      <div class="when">Thu · 20:00</div>
+    </div>
+    <div class="exp-row">
+      <div class="n">04</div>
+      <div><h3>Tide-pool bathing</h3></div>
+      <p>The house keeps two pools carved into the rock, refilled by the tide and empty of everyone at dawn.</p>
+      <div class="when">Whenever · tide</div>
+    </div>
+  </div>
+</section>
+
+<section class="quote">
+  <div class="wrap">
+    <blockquote>“We came for two nights and rearranged a flight to stay five. <b>The house wins arguments.</b>”</blockquote>
+    <cite>— Guest book, September 2026</cite>
+  </div>
+</section>
+
+<section class="band" id="book">
+  <div class="wrap">
+    <h2 class="serif">The light turns <em>at seven.</em></h2>
+    <p>Reservations open eleven months ahead. The suite you want is usually the one someone else is reading about right now.</p>
+    <a class="book" href="#">Check the calendar</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 Solarra House</div>
+    <div><a href="#">Getting here</a> · <a href="#">The journal</a> · <a href="#">Enquiries</a></div>
+  </div>
+</footer>
+
+<div class="lib-bar">
+  <a href="../../index.html">← Gallery</a>
+  <button id="copyPrompt" type="button">Copy prompt</button>
+</div>
+
+<script type="text/plain" id="design-prompt">Dark editorial hospitality landing page — a boutique resort that behaves like a literary magazine.
+
+SYSTEM: Deep forest green (#152019 / #1C2B21 panels) + sand (#E9E2D2) + brass (#B99B5E). Display face: Cormorant Garamond (elegant serif; use italic + letterspaced uppercase small labels as counterpoint). Body: Inter, quiet and small. The device is HAIRLINE RULES: 1px sand-at-18% borders structure everything — no cards with shadows, no fills. Photos are slightly desaturated and dimmed; the sand section inverts the palette.
+
+SECTIONS: topbar with letterspaced serif wordmark (period in brass), uppercase tracked nav, brass-outline RESERVE button → full-bleed hero (photo at ~60% brightness under a green scrim) with a giant centered letterspaced serif wordmark ("SOLARRA" with italic letters in brass), bottom row split: left = short description, right = "from €340 / night" in serif with tiny uppercase label → SAND editorial section: two-column with tracked label, big serif statement headline, drop-cap body paragraphs, italic serif signature → suites: 3 bordered (hairline) cards that turn brass-bordered on hover; serif names, tiny uppercase meta lines, price row above a hairline → experiences: full-width thin-rule rows (serif number, serif title, quiet description, uppercase "when" column) that fill 4% white on hover → sand quote band: large italic serif pull-quote with one bolded brass phrase + tracked citation → dark booking band: big serif headline with italic brass phrase, outline button → hairline footer.
+
+MOTION: hover = border-color and background shifts only. The typography IS the luxury.
+
+ADAPT: works for resorts, galleries, wine estates, studios. Keep: serif+italic display, hairline-rule structure, one inverted sand section, brass as the single metallic accent.</script>
+
+<script>
+  const btn=document.getElementById('copyPrompt');
+  btn.addEventListener('click',async()=>{
+    const txt=document.getElementById('design-prompt').textContent.trim();
+    try{await navigator.clipboard.writeText(txt);btn.textContent='Copied ✓';}
+    catch(e){btn.textContent='Press ⌘C';}
+    setTimeout(()=>btn.textContent='Copy prompt',1800);
+  });
+</script>
+</body>
+</html>
