@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>POPGRID — Your media kit, but make it loud</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FDFBF3;
+    --lime:#D8F34A;
+    --purple:#7A3BFF;
+    --pink:#FFD1E0;
+    --ink:#141414;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--paper);color:var(--ink);font-family:'Space Grotesk',sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden}
+  .mono{font-family:'Space Mono',monospace}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 40px}
+  a{color:inherit}
+  h1,h2{font-weight:700;letter-spacing:-.02em;line-height:1.05}
+
+  /* topbar */
+  .topbar{display:flex;justify-content:space-between;align-items:center;padding:24px 0}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;letter-spacing:-.02em}
+  .logo .chip{background:var(--lime);border:2px solid var(--ink);padding:4px 12px;border-radius:999px;transform:rotate(-4deg);box-shadow:3px 3px 0 var(--ink)}
+  .nav{display:flex;gap:26px;font-size:15px;font-weight:500}
+  .nav a{text-decoration:none;padding:6px 14px;border-radius:999px;border:2px solid transparent}
+  .nav a:hover{border-color:var(--ink);background:#fff}
+  .btn{display:inline-block;background:var(--purple);color:#fff;font-weight:600;font-size:15px;padding:13px 26px;border-radius:14px;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);text-decoration:none;cursor:pointer;font-family:inherit;transition:transform .12s,box-shadow .12s}
+  .btn:hover{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+  .btn.lime{background:var(--lime);color:var(--ink)}
+
+  /* hero */
+  .hero{padding:60px 0 80px;position:relative}
+  .hero-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:50px;align-items:center}
+  .hero h1{font-size:clamp(48px,6vw,84px)}
+  .hero h1 .hl{background:linear-gradient(transparent 62%, var(--lime) 62%)}
+  .hero h1 .rot{display:inline-block;color:var(--purple);transform:rotate(-3deg)}
+  .hero p{max-width:480px;margin:24px 0 34px;color:#4c4c46;font-size:17px}
+  .hero .badges{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+  .sticker{display:inline-block;background:#fff;border:2px solid var(--ink);border-radius:12px;padding:9px 16px;font-family:'Space Mono';font-weight:700;font-size:13px;box-shadow:3px 3px 0 var(--ink)}
+  .sticker.p{background:var(--pink);transform:rotate(2deg)}
+  .sticker.l{background:var(--lime);transform:rotate(-2deg)}
+  .sticker.v{background:var(--purple);color:#fff;transform:rotate(3deg)}
+  .stack{position:relative;height:460px}
+  .pcard{position:absolute;background:#fff;border:3px solid var(--ink);border-radius:18px;box-shadow:8px 8px 0 var(--ink);overflow:hidden;transition:transform .25s}
+  .pcard img{display:block;width:100%;object-fit:cover}
+  .pcard .cap{padding:12px 16px;font-family:'Space Mono';font-weight:700;font-size:13px;border-top:3px solid var(--ink)}
+  .pcard.p1{width:56%;left:2%;top:0;transform:rotate(-5deg);z-index:1}
+  .pcard.p2{width:48%;right:0;top:14%;transform:rotate(4deg);z-index:2}
+  .pcard.p3{width:44%;left:14%;bottom:0;transform:rotate(-2deg);z-index:3}
+  .pcard:hover{transform:rotate(0) scale(1.04);z-index:9}
+  .pcard.p1 img{height:230px}.pcard.p2 img{height:200px}.pcard.p3 img{height:190px}
+
+  /* marquee */
+  .marquee{background:var(--purple);color:#fff;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);padding:14px 0;overflow:hidden;transform:rotate(-1deg) scale(1.02);margin:20px -20px}
+  .marquee .track{display:flex;white-space:nowrap;animation:scroll 22s linear infinite}
+  .marquee span{font-weight:700;font-size:18px;padding:0 24px;display:inline-flex;align-items:center;gap:24px}
+  .marquee span::after{content:"★";color:var(--lime)}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  /* features */
+  .feat{padding:100px 0}
+  .sec-head{max-width:600px;margin-bottom:54px}
+  .sec-head .lbl{font-family:'Space Mono';font-weight:700;font-size:13px;background:#fff;border:2px solid var(--ink);display:inline-block;padding:7px 14px;border-radius:999px;box-shadow:3px 3px 0 var(--ink);margin-bottom:20px}
+  .sec-head h2{font-size:clamp(34px,4.4vw,56px)}
+  .fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .fcell{background:#fff;border:3px solid var(--ink);border-radius:18px;padding:32px 28px;box-shadow:6px 6px 0 var(--ink);transition:transform .15s;position:relative}
+  .fcell:nth-child(odd){transform:rotate(-.6deg)}
+  .fcell:nth-child(even){transform:rotate(.6deg)}
+  .fcell:hover{transform:rotate(0) translate(-3px,-3px);box-shadow:10px 10px 0 var(--ink)}
+  .fcell .em{font-size:34px;display:inline-block;background:var(--pink);border:2px solid var(--ink);border-radius:12px;padding:8px 12px;margin-bottom:18px}
+  .fcell:nth-child(2) .em{background:var(--lime)}
+  .fcell:nth-child(3) .em{background:#DDD3FF}
+  .fcell:nth-child(4) .em{background:#FFF3C4}
+  .fcell:nth-child(5) .em{background:var(--pink)}
+  .fcell:nth-child(6) .em{background:var(--lime)}
+  .fcell h3{font-size:19px;margin-bottom:8px}
+  .fcell p{font-size:14.5px;color:#4c4c46}
+  .fcell .tag{position:absolute;top:-13px;right:16px;background:var(--purple);color:#fff;font-family:'Space Mono';font-weight:700;font-size:11px;padding:5px 12px;border:2px solid var(--ink);border-radius:999px;transform:rotate(3deg)}
+
+  /* pricing sticker */
+  .price-sec{padding:80px 0 110px}
+  .price-card{max-width:900px;margin:0 auto;background:var(--purple);color:#fff;border:3px solid var(--ink);border-radius:26px;box-shadow:10px 10px 0 var(--ink);padding:56px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;transform:rotate(-1deg)}
+  .price-card h2{font-size:clamp(32px,4vw,50px);margin-bottom:16px}
+  .price-card .sc{color:var(--lime)}
+  .price-card p{color:rgba(255,255,255,.85);font-size:16px}
+  .price-card .pbox{background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:20px;padding:32px;transform:rotate(1.5deg);box-shadow:6px 6px 0 var(--lime);text-align:center}
+  .price-card .amt{font-size:52px;font-weight:700;letter-spacing:-.02em}
+  .price-card .amt small{font-size:16px;font-weight:500;color:#4c4c46}
+  .price-card ul{list-style:none;text-align:left;margin:20px 0 24px;font-size:14.5px}
+  .price-card li{padding:7px 0 7px 26px;position:relative;border-top:2px dashed #DDD3FF}
+  .price-card li::before{content:"★";position:absolute;left:2px;color:var(--purple)}
+
+  /* footer */
+  .foot{background:var(--ink);color:var(--paper);padding:60px 0 40px;position:relative;overflow:hidden}
+  .foot .giant{font-size:clamp(70px,13vw,190px);font-weight:700;letter-spacing:-.04em;color:var(--lime);white-space:nowrap;line-height:1}
+  .foot .row{display:flex;justify-content:space-between;margin-top:30px;font-family:'Space Mono';font-size:13px;color:rgba(253,251,243,.7);flex-wrap:wrap;gap:12px}
+  .foot a{text-decoration:none}
+  .foot a:hover{color:var(--lime)}
+
+  /* library bar */
+  .lib-bar{position:fixed;right:22px;bottom:22px;z-index:99;display:flex;gap:10px}
+  .lib-bar a,.lib-bar button{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:13px;padding:12px 18px;border:2px solid var(--ink);background:var(--lime);color:var(--ink);cursor:pointer;text-decoration:none;border-radius:12px;box-shadow:3px 3px 0 var(--ink)}
+  .lib-bar a{background:#fff}
+  .lib-bar a:active,.lib-bar button:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--ink)}
+
+  @media(max-width:1000px){
+    .hero-grid{grid-template-columns:1fr}
+    .stack{height:420px}
+    .fgrid{grid-template-columns:1fr 1fr}
+    .price-card{grid-template-columns:1fr;padding:36px}
+    .nav{display:none}
+  }
+  @media(max-width:620px){
+    .wrap{padding:0 20px}
+    .fgrid{grid-template-columns:1fr}
+    .stack{height:360px}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="topbar">
+    <div class="logo"><span class="chip">POP★</span>GRID</div>
+    <nav class="nav">
+      <a href="#feat">Features</a>
+      <a href="#price">Pricing</a>
+      <a href="#">Wall of love</a>
+    </nav>
+    <a class="btn" href="#price">Get loud</a>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Your media kit,<br><span class="hl">but make it</span> <span class="rot">LOUD.</span></h1>
+      <p>POPGRID turns your numbers, rates, and best work into a one-page media kit that brands actually screenshot. Ten minutes, zero design skills, maximum voltage.</p>
+      <a class="btn lime" href="#price">Build mine — free</a>
+      <div class="badges">
+        <span class="sticker l">⇗ 41K kits made</span>
+        <span class="sticker p">● brands reply faster</span>
+        <span class="sticker v">◆ no code</span>
+      </div>
+    </div>
+    <div class="stack">
+      <div class="pcard p1"><img src="https://picsum.photos/seed/pop-k1/700/460" alt=""><div class="cap">@nova.eats — 284K · kit v3</div></div>
+      <div class="pcard p2"><img src="https://picsum.photos/seed/pop-k2/700/460" alt=""><div class="cap">@dylanruns — 96K · kit v7</div></div>
+      <div class="pcard p3"><img src="https://picsum.photos/seed/pop-k3/700/460" alt=""><div class="cap">@studiodrift — 51K · kit v2</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee">
+  <div class="track">
+    <span>RATES UP FRONT</span><span>REAL SCREENSHOTS</span><span>AUDIENCE PROOF</span><span>ONE LINK</span><span>BRANDS SCREENSHOT IT</span>
+    <span>RATES UP FRONT</span><span>REAL SCREENSHOTS</span><span>AUDIENCE PROOF</span><span>ONE LINK</span><span>BRANDS SCREENSHOT IT</span>
+  </div>
+</div>
+
+<section class="feat" id="feat">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="lbl">WHY IT WORKS ★</span>
+      <h2>Media kits were boring.<br>We fixed that.</h2>
+    </div>
+    <div class="fgrid">
+      <div class="fcell"><span class="em">📸</span><span class="tag">auto</span><h3>Live stats, pulled not typed</h3><p>Connect a platform and your follower counts, reach, and engagement refresh themselves every night.</p></div>
+      <div class="fcell"><span class="em">💸</span><h3>Rates as stickers</h3><p>Story, reel, bundle — each with its own loud little price chip. No more "rates upon request".</p></div>
+      <div class="fcell"><span class="em">🧾</span><span class="tag">proof</span><h3>Receipts section</h3><p>Paste brand collabs and POPGRID renders the deliverables, dates, and performance as a tidy table.</p></div>
+      <div class="fcell"><span class="em">🔗</span><h3>One loud link</h3><p>popgrid.page/you — works in every bio, pitch email, and DM. Updates go live instantly everywhere.</p></div>
+      <div class="fcell"><span class="em">🛡️</span><h3>Gate the sensitive bits</h3><p>Show audiences publicly, hide exact rates behind an email unlock. You choose what's loud.</p></div>
+      <div class="fcell"><span class="em">📊</span><span class="tag">new</span><h3>Pitch analytics</h3><p>See which brands opened your kit, what they lingered on, and when — so the follow-up texts itself.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="price-sec" id="price">
+  <div class="wrap">
+    <div class="price-card">
+      <div>
+        <h2>One plan. <span class="sc">Everything loud.</span></h2>
+        <p>Free while you're under 10K followers. After that it's less than one coffee per brand deal — and it pays for itself on the first one.</p>
+      </div>
+      <div class="pbox">
+        <div class="amt">$6<small>/mo</small></div>
+        <ul>
+          <li>Unlimited kits &amp; edits</li>
+          <li>Live stat syncing</li>
+          <li>Rate gating + email unlock</li>
+          <li>Pitch analytics</li>
+        </ul>
+        <a class="btn lime" href="#" style="width:100%;text-align:center">Start free</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="foot">
+  <div class="wrap">
+    <div class="giant">POPGRID</div>
+    <div class="row">
+      <div>© 2026 POPGRID Labs</div>
+      <div><a href="#">Manifesto</a> · <a href="#">Twitter</a> · <a href="#">TikTok</a> · <a href="#">hello@popgrid.example</a></div>
+      <div>made loud in Lisbon</div>
+    </div>
+  </div>
+</div>
+
+<div class="lib-bar">
+  <a href="../../index.html">← Gallery</a>
+  <button id="copyPrompt" type="button">Copy prompt</button>
+</div>
+
+<script type="text/plain" id="design-prompt">Stickerzine / neo-pop landing page for a creator tool — a design that behaves like a zine covered in stickers.
+
+SYSTEM: Warm paper (#FDFBF3) + lime (#D8F34A) + purple (#7A3BFF) + pink (#FFD1E0) + ink (#141414). Fonts: Space Grotesk for everything, Space Mono for labels and badges. The signature move: EVERYTHING is slightly rotated (-5° to +5°) and bordered — 2–3px ink borders, hard offset shadows (6–8px, no blur), pill "sticker" chips with mono text. Hover = the card snaps straight and scales.
+
+SECTIONS: topbar (rotated lime logo chip, pill nav links that gain borders on hover, purple boxed CTA with hard shadow) → split hero: left = giant headline where one phrase sits on a lime highlighter swipe (linear-gradient under 38% of the line) and one word is rotated purple; loud body copy; lime CTA; a row of three rotated sticker badges with proof stats → right = a collage of 3 overlapping rotated polaroid cards (real photos + mono caption bars) that straighten and scale on hover → a PURPLE marquee band, rotated -1deg and slightly wider than the viewport, scrolling uppercase benefits separated by lime ★ → features: 3×2 grid of rotated white bordered cards, each with an emoji in a colored bordered chip (colors rotate through pink/lime/lavender/butter), some with corner "tag" pills (AUTO / PROOF / NEW), straightening on hover → pricing: one big rotated purple card containing a smaller counter-rotated white price box (lime shadow!) with dashed list separators and star bullets → ink footer with a viewport-wide lime giant wordmark ("POPGRID" overflowing the edges) and mono link row.
+
+MOTION: continuous marquee; collage and cards animate on hover; nothing else. The rotation IS the motion.
+
+ADAPT: any youth-facing tool (creator, fandom, events, streetwear). Keep: the rotated-border-sticker system, the highlighter-swipe headline word, the purple marquee, and the giant overflowing footer word.</script>
+
+<script>
+  const btn=document.getElementById('copyPrompt');
+  btn.addEventListener('click',async()=>{
+    const txt=document.getElementById('design-prompt').textContent.trim();
+    try{await navigator.clipboard.writeText(txt);btn.textContent='Copied ✓';}
+    catch(e){btn.textContent='Press ⌘C';}
+    setTimeout(()=>btn.textContent='Copy prompt',1800);
+  });
+</script>
+</body>
+</html>

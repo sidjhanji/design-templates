@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BUREAU NORD — Brand &amp; digital agency</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F2F0EB;
+    --ink:#111111;
+    --red:#E63121;
+    --gray:#6E6B64;
+    --line:#D8D4CB;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--paper);color:var(--ink);font-family:'Inter',sans-serif;font-size:15.5px;line-height:1.6}
+  .tight{font-family:'Inter Tight',sans-serif;letter-spacing:-.03em;line-height:.98;font-weight:700}
+  .wrap{max-width:1360px;margin:0 auto;padding:0 44px}
+  a{color:inherit}
+
+  /* topbar */
+  .topbar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:20px 0;border-bottom:1px solid var(--ink);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:500}
+  .topbar .l a{text-decoration:none;margin-right:26px}
+  .topbar .l a:hover{color:var(--red)}
+  .topbar .c{font-family:'Inter Tight';font-weight:700;font-size:16px;letter-spacing:.06em}
+  .topbar .r{text-align:right}
+  .topbar .r a{text-decoration:none;color:var(--red)}
+
+  /* hero */
+  .hero{padding:70px 0 90px;border-bottom:1px solid var(--ink)}
+  .hero-grid{display:grid;grid-template-columns:auto 1fr auto;gap:50px;align-items:start}
+  .hero .idx{font-family:'Inter Tight';font-weight:700;font-size:15px;color:var(--red);padding-top:14px}
+  .hero h1{font-size:clamp(54px,7.2vw,118px);max-width:900px}
+  .hero h1 .rd{color:var(--red)}
+  .hero .intro{max-width:280px;padding-top:18px;font-size:14px;color:var(--gray)}
+  .hero .intro b{color:var(--ink);font-weight:500}
+  .hero-strip{display:flex;justify-content:space-between;margin-top:70px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gray)}
+  .hero-strip b{color:var(--ink)}
+
+  /* services */
+  .services{border-bottom:1px solid var(--ink)}
+  .svc-head{display:flex;justify-content:space-between;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--ink)}
+  .svc-head h2{font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:600}
+  .svc-head span{font-size:12px;color:var(--gray)}
+  .svc-row{display:grid;grid-template-columns:90px 1.3fr 1fr auto;gap:40px;align-items:baseline;padding:34px 8px;border-bottom:1px solid var(--ink);transition:background .15s,color .15s;cursor:default}
+  .svc-row:hover{background:var(--ink);color:var(--paper)}
+  .svc-row:hover .n{color:var(--red)}
+  .svc-row:hover p{color:rgba(242,240,235,.7)}
+  .svc-row .n{font-family:'Inter Tight';font-weight:700;font-size:15px;color:var(--red)}
+  .svc-row h3{font-family:'Inter Tight';font-weight:700;font-size:clamp(26px,3vw,42px);letter-spacing:-.02em}
+  .svc-row p{font-size:14px;color:var(--gray);max-width:380px}
+  .svc-row .go{font-size:12px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+
+  /* work */
+  .work{padding:90px 0;border-bottom:1px solid var(--ink)}
+  .work-head{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:26px;border-bottom:1px solid var(--ink);margin-bottom:50px}
+  .work-head h2{font-size:clamp(38px,4.6vw,64px)}
+  .work-head span{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gray)}
+  .work-list{display:grid;grid-template-columns:1fr 1fr;gap:70px 60px}
+  .witem{position:relative}
+  .witem .thumb{border:1px solid var(--ink);overflow:hidden;height:340px}
+  .witem img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.05);transition:filter .3s}
+  .witem:hover img{filter:grayscale(0)}
+  .witem .cap{display:flex;justify-content:space-between;align-items:baseline;padding-top:14px;border-top:2px solid var(--ink);margin-top:16px}
+  .witem .cap h3{font-family:'Inter Tight';font-weight:700;font-size:20px;letter-spacing:-.01em}
+  .witem .cap span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gray)}
+
+  /* manifesto */
+  .manifesto{background:var(--ink);color:var(--paper);padding:130px 0;border-bottom:1px solid var(--ink)}
+  .manifesto .lbl{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin-bottom:36px}
+  .manifesto p{font-family:'Inter Tight';font-weight:700;font-size:clamp(30px,4.2vw,58px);letter-spacing:-.025em;line-height:1.08;max-width:1050px}
+  .manifesto p b{color:var(--red);font-weight:700}
+
+  /* capabilities ticker */
+  .ticker{border-bottom:1px solid var(--ink);overflow:hidden;padding:16px 0}
+  .ticker .track{display:flex;white-space:nowrap;animation:scroll 26s linear infinite}
+  .ticker span{font-family:'Inter Tight';font-weight:600;font-size:15px;letter-spacing:.06em;text-transform:uppercase;padding:0 18px;display:inline-flex;align-items:center}
+  .ticker span::after{content:"/";color:var(--red);margin-left:36px}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  /* contact */
+  .contact{padding:100px 0;border-bottom:1px solid var(--ink)}
+  .contact-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:80px}
+  .contact h2{font-size:clamp(44px,5.4vw,80px)}
+  .contact h2 span{color:var(--red)}
+  .contact .left p{margin-top:26px;max-width:420px;color:var(--gray)}
+  .contact .dl{display:grid;grid-template-columns:1fr;gap:0;margin-top:10px}
+  .contact .dl .drow{display:flex;justify-content:space-between;align-items:center;padding:18px 4px;border-bottom:1px solid var(--line);text-decoration:none;transition:padding-left .15s}
+  .contact .dl .drow:hover{padding-left:12px;color:var(--red)}
+  .contact .drow .k{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gray)}
+  .contact .drow .v{font-family:'Inter Tight';font-weight:600;font-size:16px}
+  .contact .addr{margin-top:36px;font-size:14px;color:var(--gray);line-height:1.8}
+
+  footer{padding:26px 0;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gray)}
+  footer .wrap{display:flex;justify-content:space-between}
+
+  /* library bar */
+  .lib-bar{position:fixed;right:22px;bottom:22px;z-index:99;display:flex;gap:10px}
+  .lib-bar a,.lib-bar button{font-family:'Inter Tight',sans-serif;font-weight:600;font-size:13px;padding:12px 18px;border:1px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer;text-decoration:none}
+  .lib-bar button{background:var(--red);border-color:var(--red);color:#fff}
+
+  @media(max-width:1000px){
+    .hero-grid{grid-template-columns:1fr;gap:30px}
+    .hero .intro{max-width:none}
+    .work-list{grid-template-columns:1fr}
+    .svc-row{grid-template-columns:60px 1fr;row-gap:10px}
+    .svc-row p,.svc-row .go{grid-column:2}
+    .contact-grid{grid-template-columns:1fr;gap:50px}
+    .topbar{grid-template-columns:1fr auto}
+    .topbar .l{display:none}
+  }
+  @media(max-width:620px){
+    .wrap{padding:0 22px}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="topbar">
+    <div class="l"><a href="#">Work</a><a href="#">Studio</a><a href="#">Journal</a></div>
+    <div class="c">BUREAU NORD®</div>
+    <div class="r"><a href="#">Start a project →</a></div>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="idx">01<br>—<br>Identity<br>&amp; Digital</div>
+    <h1 class="tight">Brands with<br>backbone.<span class="rd">*</span></h1>
+    <div class="intro"><b>Bureau Nord</b> is a twelve-person brand and digital studio in Oslo. We design identities, websites, and the systems that keep them honest. <b>*No mood boards. Real assets in six weeks.</b></div>
+  </div>
+  <div class="wrap hero-strip">
+    <div>Est. <b>2016</b></div>
+    <div>Oslo <b>59.91°N</b></div>
+    <div>Currently booking <b>Q2 2026</b></div>
+    <div>3 projects at a time <b>— no more</b></div>
+  </div>
+</section>
+
+<section class="services">
+  <div class="wrap">
+    <div class="svc-head"><h2>Capabilities</h2><span>02 / what we're for</span></div>
+    <div class="svc-row">
+      <div class="n">A.01</div>
+      <h3>Identity systems</h3>
+      <p>Wordmarks, type systems, and the rules that survive contact with your sales team.</p>
+      <div class="go">From €28K →</div>
+    </div>
+    <div class="svc-row">
+      <div class="n">A.02</div>
+      <h3>Websites &amp; product</h3>
+      <p>Marketing sites and product surfaces, designed and built by the same pair of hands.</p>
+      <div class="go">From €36K →</div>
+    </div>
+    <div class="svc-row">
+      <div class="n">A.03</div>
+      <h3>Brand engineering</h3>
+      <p>Design tokens, component libraries, and templates so the brand ships itself after we leave.</p>
+      <div class="go">From €19K →</div>
+    </div>
+    <div class="svc-row">
+      <div class="n">A.04</div>
+      <h3>Launch campaigns</h3>
+      <p>Naming, key visuals, and the launch-week site that makes the new thing feel inevitable.</p>
+      <div class="go">From €22K →</div>
+    </div>
+  </div>
+</section>
+
+<section class="work">
+  <div class="wrap">
+    <div class="work-head"><h2 class="tight">Selected work</h2><span>03 / 2016 — 2026</span></div>
+    <div class="work-list">
+      <div class="witem">
+        <div class="thumb"><img src="https://picsum.photos/seed/nord-w1/1100/700" alt=""></div>
+        <div class="cap"><h3>Fjordline Ferries — rebrand</h3><span>Identity · Web · 2025</span></div>
+      </div>
+      <div class="witem">
+        <div class="thumb"><img src="https://picsum.photos/seed/nord-w2/1100/700" alt=""></div>
+        <div class="cap"><h3>Kanto Coffee — launch</h3><span>Naming · Identity · 2025</span></div>
+      </div>
+      <div class="witem">
+        <div class="thumb"><img src="https://picsum.photos/seed/nord-w3/1100/700" alt=""></div>
+        <div class="cap"><h3>Sval Mineral — packaging system</h3><span>Identity · Packaging · 2024</span></div>
+      </div>
+      <div class="witem">
+        <div class="thumb"><img src="https://picsum.photos/seed/nord-w4/1100/700" alt=""></div>
+        <div class="cap"><h3>Northern Light Lab — product site</h3><span>Web · Engineering · 2024</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="manifesto">
+  <div class="wrap">
+    <div class="lbl">04 / Position</div>
+    <p>We believe most brands don't need more ideas. They need <b>one good decision</b>, kept consistently, for five years. That's the whole job. We're expensive because we're willing to say it out loud.</p>
+  </div>
+</section>
+
+<div class="ticker">
+  <div class="track">
+    <span>Strategy</span><span>Naming</span><span>Identity</span><span>Web design</span><span>Engineering</span><span>Packaging</span><span>Motion</span><span>Design systems</span>
+    <span>Strategy</span><span>Naming</span><span>Identity</span><span>Web design</span><span>Engineering</span><span>Packaging</span><span>Motion</span><span>Design systems</span>
+  </div>
+</div>
+
+<section class="contact">
+  <div class="wrap contact-grid">
+    <div class="left">
+      <h2 class="tight">Start the<br>conversation.<span>↗</span></h2>
+      <p>Tell us what you're building and when it ships. We reply within two working days with honest availability — including "not us, and here's who".</p>
+    </div>
+    <div>
+      <div class="dl">
+        <a class="drow" href="#"><span class="k">New projects</span><span class="v">new@bureaunord.example</span></a>
+        <a class="drow" href="#"><span class="k">Everything else</span><span class="v">desk@bureaunord.example</span></a>
+        <a class="drow" href="#"><span class="k">Calls</span><span class="v">Book 20 minutes</span></a>
+      </div>
+      <div class="addr">Skippergata 22<br>0154 Oslo, Norway<br>Tue–Fri, by appointment</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 Bureau Nord AS</div>
+    <div>Org nr 916 442 071</div>
+    <div>Instagram / Are.na / LinkedIn</div>
+  </div>
+</footer>
+
+<div class="lib-bar">
+  <a href="../../index.html">← Gallery</a>
+  <button id="copyPrompt" type="button">Copy prompt</button>
+</div>
+
+<script type="text/plain" id="design-prompt">Swiss / International-style agency site — pure typography, strict grid, one red accent.
+
+SYSTEM: Warm paper (#F2F0EB) + ink (#111111) + one red accent (#E63121) used like a punctuation mark (asterisks, numbers, slashes, hover states). Display: Inter Tight bold with tight letter-spacing. Body: Inter at quiet sizes. The structure is HAIRLINES: solid 1px ink rules divide every band; the grid is visible and honest. No shadows, no radii, no icons — typography is the only ornament.
+
+SECTIONS: 3-column topbar grid (left nav links, center wordmark with ®, right red "Start a project →") → hero: three-column grid with a small red index column ("01 — Identity & Digital"), a giant two-line tight headline ending in a red asterisk, and a narrow right column of intro copy with a bolded footnote; below, a full-width meta strip of uppercase facts separated across the grid (Est. / coordinates / booking status / "3 projects at a time — no more") → capabilities: table-like full-width rows (red index A.01, huge Inter Tight title, gray description, uppercase "From €28K →" price) that INVERT to ink-on-hover with the number staying red → selected work: 2-column grid of bordered grayscale thumbnails (color on hover) with captions above a 2px rule → manifesto: ink section, one large tight statement paragraph with the key phrase in red → a /-separated uppercase ticker of capabilities scrolling continuously → contact: split grid, huge "Start the conversation ↗" with red arrow, link rows (uppercase key left, Inter Tight value right) that indent and redden on hover, address block → uppercase micro-footer.
+
+MOTION: the ticker scrolls; hovers invert/indent/redden. Nothing lifts, nothing fades. Discipline is the aesthetic.
+
+ADAPT: works for studios, consultancies, architects, funds. Keep: the single red accent as punctuation, hairline band structure, inverted table rows, and the hero's index-column + asterisk.</script>
+
+<script>
+  const btn=document.getElementById('copyPrompt');
+  btn.addEventListener('click',async()=>{
+    const txt=document.getElementById('design-prompt').textContent.trim();
+    try{await navigator.clipboard.writeText(txt);btn.textContent='Copied ✓';}
+    catch(e){btn.textContent='Press ⌘C';}
+    setTimeout(()=>btn.textContent='Copy prompt',1800);
+  });
+</script>
+</body>
+</html>
