@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAISON ÉTUDE — Autumn Drop 07</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700&family=Italiana&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ivory:#EFECE5;
+    --black:#0D0C0A;
+    --cobalt:#2233CC;
+    --stone:#B7B2A6;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--ivory);color:var(--black);font-family:'Archivo',sans-serif;font-size:16px;line-height:1.6}
+  .black{font-family:'Archivo Black',sans-serif;font-weight:400;text-transform:uppercase;line-height:.9;letter-spacing:-.01em}
+  .serifish{font-family:'Italiana',serif;font-weight:400;letter-spacing:.08em}
+  .wrap{max-width:1380px;margin:0 auto;padding:0 44px}
+  a{color:inherit}
+
+  /* topbar */
+  .topbar{display:flex;justify-content:space-between;align-items:center;padding:24px 0;border-bottom:2px solid var(--black)}
+  .logo{font-family:'Italiana';font-size:24px;letter-spacing:.22em;text-transform:uppercase}
+  .nav{display:flex;gap:32px;font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase}
+  .nav a{text-decoration:none}
+  .nav a:hover{color:var(--cobalt)}
+  .cart{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+
+  /* hero */
+  .hero{padding:60px 0 0;overflow:hidden}
+  .hero .row1{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:#57534A;margin-bottom:30px}
+  .hero .row1 b{color:var(--cobalt)}
+  .mega{font-size:clamp(90px,16vw,290px);text-align:center;line-height:.82}
+  .mega .l1{display:block;color:var(--black)}
+  .mega .l2{display:block;color:transparent;-webkit-text-stroke:2.5px var(--black)}
+  .mega .l3{display:block;color:var(--cobalt)}
+  .hero .media-strip{margin-top:50px;display:flex;gap:0;align-items:flex-end}
+  .hero .media-strip img{width:25%;height:380px;object-fit:cover;display:block;filter:grayscale(1) contrast(1.06)}
+  .hero .media-strip img:nth-child(2){filter:grayscale(0)}
+  .hero .media-strip img:nth-child(4){filter:grayscale(0) sepia(.25)}
+  .hero .under{display:flex;justify-content:space-between;padding:26px 0;border-top:2px solid var(--black);margin-top:0;font-size:13px;letter-spacing:.16em;text-transform:uppercase}
+  .hero .under a{text-decoration:none;border-bottom:2px solid var(--cobalt)}
+
+  /* marquee */
+  .marquee{background:var(--black);color:var(--ivory);overflow:hidden;padding:16px 0;border-top:2px solid var(--black)}
+  .marquee .track{display:flex;white-space:nowrap;animation:scroll 24s linear infinite}
+  .marquee span{font-family:'Archivo Black';font-size:20px;text-transform:uppercase;padding:0 26px;display:inline-flex;gap:26px;align-items:center}
+  .marquee span::after{content:"✦";color:var(--cobalt);font-size:16px}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  /* lookbook */
+  .lookbook{padding:100px 0}
+  .lb-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:56px}
+  .lb-head h2{font-size:clamp(40px,5.4vw,84px)}
+  .lb-head span{font-family:'Italiana';font-size:20px;letter-spacing:.18em;color:#57534A}
+  .lb-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:22px}
+  .look{position:relative}
+  .look img{width:100%;display:block;object-fit:cover;border:2px solid var(--black)}
+  .look .lab{position:absolute;left:-10px;bottom:-10px;background:var(--ivory);border:2px solid var(--black);padding:8px 16px;font-size:11.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+  .look.a{grid-column:span 5}
+  .look.a img{height:520px}
+  .look.b{grid-column:span 4;margin-top:70px}
+  .look.b img{height:440px}
+  .look.c{grid-column:span 3}
+  .look.c img{height:360px;filter:grayscale(1)}
+  .look.d{grid-column:span 4}
+  .look.d img{height:420px;filter:grayscale(1)}
+  .look.e{grid-column:span 8}
+  .look.e img{height:420px}
+  .look:hover img{filter:none}
+
+  /* drop band */
+  .drop{background:var(--black);color:var(--ivory);padding:110px 0}
+  .drop-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:80px;align-items:center}
+  .drop h2{font-size:clamp(44px,6vw,92px)}
+  .drop h2 .co{color:var(--cobalt);-webkit-text-stroke:0}
+  .drop p{color:#B7B2A6;max-width:420px;margin:24px 0 36px}
+  .dd{display:flex;gap:0;border:2px solid var(--ivory);width:max-content}
+  .dd .cell{padding:18px 26px;border-right:2px solid var(--ivory);text-align:center}
+  .dd .cell:last-child{border-right:none}
+  .dd .cell b{font-family:'Archivo Black';font-size:34px;display:block}
+  .dd .cell small{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:#B7B2A6}
+  .drop .btn{display:inline-block;background:var(--cobalt);color:#fff;font-family:'Archivo Black';font-size:14px;text-transform:uppercase;padding:18px 38px;text-decoration:none;letter-spacing:.04em}
+  .drop .btn:hover{background:#fff;color:var(--black)}
+  .drop .facts{display:flex;gap:60px;margin-top:54px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#B7B2A6}
+  .drop .facts b{color:var(--ivory)}
+
+  /* manifesto + stockists */
+  .stockists{padding:100px 0}
+  .stockists h2{font-size:clamp(32px,3.6vw,52px);max-width:800px;margin-bottom:50px}
+  .stockists h2 em{font-family:'Italiana';font-style:normal;letter-spacing:.06em}
+  .stock-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:2px solid var(--black)}
+  .stock{padding:30px 26px;border-right:2px solid var(--black);border-bottom:2px solid var(--black);background:var(--ivory);transition:background .15s}
+  .stock:nth-child(4n){border-right:none}
+  .stock:nth-child(n+5){border-bottom:none}
+  .stock:hover{background:var(--black);color:var(--ivory)}
+  .stock h3{font-family:'Italiana';font-size:21px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px}
+  .stock p{font-size:13px;color:#57534A}
+
+  /* newsletter */
+  .news{border-top:2px solid var(--black);padding:90px 0;text-align:center}
+  .news h2{font-size:clamp(34px,4.4vw,64px)}
+  .news .form{display:flex;max-width:520px;margin:36px auto 0;border:2px solid var(--black)}
+  .news input{flex:1;border:none;background:transparent;font-family:'Archivo';font-size:15px;padding:18px 20px;outline:none;color:var(--black)}
+  .news button{border:none;background:var(--black);color:var(--ivory);font-family:'Archivo Black';font-size:13px;text-transform:uppercase;padding:0 30px;cursor:pointer}
+  .news button:hover{background:var(--cobalt)}
+  .news .micro{margin-top:16px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#57534A}
+
+  footer{border-top:2px solid var(--black);padding:30px 0;font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  footer a{text-decoration:none}
+  footer a:hover{color:var(--cobalt)}
+
+  /* library bar */
+  .lib-bar{position:fixed;right:22px;bottom:22px;z-index:99;display:flex;gap:10px}
+  .lib-bar a,.lib-bar button{font-family:'Archivo',sans-serif;font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:12px 18px;border:2px solid var(--black);background:var(--ivory);color:var(--black);cursor:pointer;text-decoration:none}
+  .lib-bar button{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
+
+  @media(max-width:1000px){
+    .lb-grid{display:block}
+    .look{margin:0 0 26px !important}
+    .look img{height:380px !important;filter:none !important}
+    .drop-grid{grid-template-columns:1fr;gap:50px}
+    .stock-grid{grid-template-columns:1fr 1fr}
+    .stock:nth-child(2n){border-right:none}
+    .stock:nth-child(4n){border-right:2px solid var(--black)}
+    .stock:nth-child(n+5){border-bottom:2px solid var(--black)}
+    .stock:last-child{border-bottom:none}
+    .hero .media-strip img{height:240px}
+    .nav{display:none}
+    .mega{font-size:clamp(60px,17vw,120px)}
+  }
+  @media(max-width:620px){
+    .wrap{padding:0 22px}
+    .stock-grid{grid-template-columns:1fr}
+    .stock{border-right:none !important;border-bottom:2px solid var(--black) !important}
+    .stock:last-child{border-bottom:none !important}
+    .dd{flex-wrap:wrap}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="topbar">
+    <div class="logo">Maison Étude</div>
+    <nav class="nav">
+      <a href="#lookbook">Drop 07</a>
+      <a href="#drop">Stockists</a>
+      <a href="#news">Archive</a>
+    </nav>
+    <div class="cart">Cart (2)</div>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="row1">
+      <div>Drop <b>07</b> / Autumn 26</div>
+      <div>Paris — Tokyo — New York</div>
+      <div>48 pieces · <b>2-week window</b></div>
+    </div>
+    <div class="mega black">
+      <span class="l1">Étude</span>
+      <span class="l2">Autumn</span>
+      <span class="l3">07</span>
+    </div>
+    <div class="media-strip">
+      <img src="https://picsum.photos/seed/me-h1/620/760" alt="">
+      <img src="https://picsum.photos/seed/me-h2/620/760" alt="">
+      <img src="https://picsum.photos/seed/me-h3/620/760" alt="">
+      <img src="https://picsum.photos/seed/me-h4/620/760" alt="">
+    </div>
+    <div class="under">
+      <div>Twelve looks shot in one afternoon, no retouching.</div>
+      <a href="#lookbook">View the drop ↓</a>
+    </div>
+  </div>
+</section>
+
+<div class="marquee">
+  <div class="track">
+    <span>Drop 07 live</span><span>48 pieces</span><span>2-week window</span><span>Numbered, never restocked</span><span>Wool from Biella</span>
+    <span>Drop 07 live</span><span>48 pieces</span><span>2-week window</span><span>Numbered, never restocked</span><span>Wool from Biella</span>
+  </div>
+</div>
+
+<section class="lookbook" id="lookbook">
+  <div class="wrap">
+    <div class="lb-head">
+      <h2 class="black">The looks</h2>
+      <span>photographed as worn — nothing styled twice</span>
+    </div>
+    <div class="lb-grid">
+      <div class="look a"><img src="https://picsum.photos/seed/me-l1/900/940" alt=""><div class="lab">Look 01 — The Overcoat</div></div>
+      <div class="look b"><img src="https://picsum.photos/seed/me-l2/800/820" alt=""><div class="lab">Look 02 — Split Trouser</div></div>
+      <div class="look c"><img src="https://picsum.photos/seed/me-l3/640/700" alt=""><div class="lab">Look 03</div></div>
+      <div class="look d"><img src="https://picsum.photos/seed/me-l4/700/760" alt=""><div class="lab">Look 04 — Knit Study</div></div>
+      <div class="look e"><img src="https://picsum.photos/seed/me-l5/1200/760" alt=""><div class="lab">Look 05 — The Full Line</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="drop" id="drop">
+  <div class="wrap drop-grid">
+    <div>
+      <h2 class="black">Numbered.<br><span class="co">Never restocked.</span></h2>
+      <p>Each piece carries its number inside the collar. When the window closes, the pattern is retired to the archive — we don't do seasons, we do events.</p>
+      <div class="dd">
+        <div class="cell"><b id="ddD">05</b><small>days</small></div>
+        <div class="cell"><b id="ddH">14</b><small>hrs</small></div>
+        <div class="cell"><b id="ddM">22</b><small>min</small></div>
+        <div class="cell"><b id="ddS">08</b><small>sec</small></div>
+      </div>
+      <div class="facts">
+        <div><b>48</b> pieces</div>
+        <div><b>€90 — €890</b></div>
+        <div><b>Wool</b> from Biella</div>
+      </div>
+    </div>
+    <div>
+      <a class="btn" href="#">Enter the drop</a>
+      <p style="margin-top:26px;font-size:13px;color:#B7B2A6">Members get the door 24 hours early. Membership is free and closes when each drop does.</p>
+    </div>
+  </div>
+</section>
+
+<section class="stockists">
+  <div class="wrap">
+    <h2 class="black">Also on the rail at <em>forty-one</em> shops that edit hard.</h2>
+    <div class="stock-grid">
+      <div class="stock"><h3>La Rive</h3><p>Paris, 3e — the Marais flagship</p></div>
+      <div class="stock"><h3>Dover West</h3><p>London, W1 — menswear floor</p></div>
+      <div class="stock"><h3>Kinoko</h3><p>Tokyo, Shibuya — archive corner</p></div>
+      <div class="stock"><h3>Form &amp; Fold</h3><p>New York, LES — by appointment</p></div>
+      <div class="stock"><h3>Nordlys</h3><p>Oslo — the glass annex</p></div>
+      <div class="stock"><h3>Camera Obscura</h3><p>Berlin, Mitte — ground floor</p></div>
+      <div class="stock"><h3>Antelo</h3><p>Milan, Brera — courtyard room</p></div>
+      <div class="stock"><h3>The Rail</h3><p>Seoul, Hannam — apt. 4F</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="news" id="news">
+  <div class="wrap">
+    <h2 class="black">First through the door</h2>
+    <div class="form">
+      <input type="email" placeholder="your@email" aria-label="Email">
+      <button>Join</button>
+    </div>
+    <div class="micro">One email per drop. Unsubscribe survives us.</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 Maison Étude, Paris</div>
+    <div><a href="#">Returns</a> · <a href="#">Care</a> · <a href="#">Instagram</a></div>
+    <div>Drop 07 — window closes Dec 2</div>
+  </div>
+</footer>
+
+<div class="lib-bar">
+  <a href="../../index.html">← Gallery</a>
+  <button id="copyPrompt" type="button">Copy prompt</button>
+</div>
+
+<script type="text/plain" id="design-prompt">Fashion editorial drop page — oversized type as the layout engine.
+
+SYSTEM: Warm ivory (#EFECE5) + ink black (#0D0C0A) + one cobalt blue (#2233CC). Faces: Archivo Black for the enormous uppercase display (used at up to 290px), Italiana (a thin fashion serif) for the wordmark and soft accents, Archivo for body/labels. Photos are mostly grayscale (selective color on a few tiles is the styling trick). Structure comes from heavy 2px black rules and giant type — no shadows, no rounded corners, no gradients except the outline-stroke treatment.
+
+SECTIONS: topbar (Italiana letterspaced wordmark, uppercase nav, cart count) with a 2px rule → hero: a tiny uppercase meta row (drop number / cities / "48 pieces · 2-week window" in cobalt), then a THREE-LINE MEGA HEADLINE stacked full-bleed-center: line 1 solid black, line 2 outline-only (transparent with -webkit-text-stroke), line 3 solid cobalt; below, a 4-photo filmstrip flush to the grid (two grayscale, one full color, one sepia); under it a 2px rule with uppercase footnote + "VIEW THE DROP ↓" link with cobalt underline → black marquee band scrolling drop facts with ✦ separators in cobalt → lookbook: asymmetric 12-column grid where tiles deliberately MISALIGN (one pushed down 70px, two grayscale, color-on-hover), each labeled with a white bordered tag that overhangs the photo corner → black drop band: giant two-line display (second line cobalt), scarcity copy ("numbered, never restocked"), a boxed live countdown (4 cells with 2px dividers), facts row, cobalt ENTER THE DROP button, member-early-access note → stockists: bordered 4×2 grid of shop cells that invert to black on hover, Italiana shop names → newsletter: bordered form strip (input + black JOIN button) → 2px-rule footer with the drop deadline.
+
+MOTION: marquee scrolls; lookbook photos gain color on hover; countdown ticks live. The type is the design.
+
+ADAPT: any drop-model brand (streetwear, objects, print runs). Keep: the solid/outline/cobalt mega-headline stack, the misaligned lookbook grid, and the boxed countdown in the black band.</script>
+
+<script>
+  const btn=document.getElementById('copyPrompt');
+  btn.addEventListener('click',async()=>{
+    const txt=document.getElementById('design-prompt').textContent.trim();
+    try{await navigator.clipboard.writeText(txt);btn.textContent='Copied ✓';}
+    catch(e){btn.textContent='Press ⌘C';}
+    setTimeout(()=>btn.textContent='Copy prompt',1800);
+  });
+  // live drop countdown (drop closes Dec 2, 2026 10:00 UTC)
+  const end=new Date('2026-12-02T10:00:00Z');
+  function tick(){
+    let s=Math.max(0,Math.floor((end-Date.now())/1000));
+    const d=Math.floor(s/86400);s-=d*86400;
+    const h=Math.floor(s/3600);s-=h*3600;
+    const m=Math.floor(s/60);s-=m*60;
+    document.getElementById('ddD').textContent=String(d).padStart(2,'0');
+    document.getElementById('ddH').textContent=String(h).padStart(2,'0');
+    document.getElementById('ddM').textContent=String(m).padStart(2,'0');
+    document.getElementById('ddS').textContent=String(s).padStart(2,'0');
+  }
+  tick();setInterval(tick,1000);
+</script>
+</body>
+</html>

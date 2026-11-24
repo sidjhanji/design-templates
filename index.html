@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Layout Library — 12 original design templates with AI prompts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0C0C0E;
+    --panel:#141417;
+    --line:#232329;
+    --text:#EDEDEF;
+    --dim:#9A9AA6;
+    --accent:#8B85F8;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;font-size:15px;line-height:1.6}
+  .tight{font-family:'Inter Tight',sans-serif;font-weight:700;letter-spacing:-.03em;line-height:1.05}
+  .mono{font-family:'JetBrains Mono',monospace}
+  .wrap{max-width:1400px;margin:0 auto;padding:0 44px}
+  a{color:inherit}
+
+  /* ticker */
+  .ticker{background:#7B1E1E;color:#fff;overflow:hidden;padding:10px 0;font-family:'JetBrains Mono';font-size:12.5px;font-weight:700}
+  .ticker .track{display:flex;white-space:nowrap;animation:scroll 30s linear infinite}
+  .ticker span{padding:0 18px;display:inline-flex;align-items:center;gap:18px}
+  .ticker span::after{content:"✦";color:#FFD2D2}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  /* header */
+  header{padding:70px 0 40px}
+  header .eyebrow{font-family:'JetBrains Mono';font-size:12.5px;color:var(--accent);margin-bottom:18px}
+  header h1{font-size:clamp(44px,6vw,84px);max-width:900px}
+  header h1 .ol{color:transparent;-webkit-text-stroke:1.5px var(--text)}
+  header p{color:var(--dim);max-width:640px;margin-top:22px;font-size:16px}
+  header p b{color:var(--text);font-weight:600}
+
+  /* filters */
+  .filters{display:flex;gap:10px;flex-wrap:wrap;padding:10px 0 36px}
+  .pill{font-family:'JetBrains Mono';font-weight:700;font-size:12.5px;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--dim);cursor:pointer;transition:all .15s}
+  .pill:hover{color:var(--text);border-color:#3A3A44}
+  .pill.on{background:var(--text);color:var(--bg);border-color:var(--text)}
+
+  /* grid */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;padding-bottom:90px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
+  .card:hover{transform:translateY(-5px);border-color:#3F3F4B}
+  .card .thumb{height:230px;background:linear-gradient(135deg,#1A1A20,#232331);display:block;overflow:hidden;border-bottom:1px solid var(--line)}
+  .card .thumb img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+  .card .body{padding:20px 22px 22px;flex:1;display:flex;flex-direction:column}
+  .card .cat{font-family:'JetBrains Mono';font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+  .card h2{font-family:'Inter Tight';font-weight:600;font-size:20px;letter-spacing:-.01em}
+  .card .desc{font-size:13.5px;color:var(--dim);margin-top:8px;flex:1}
+  .card .meta{display:flex;justify-content:space-between;align-items:center;margin-top:18px}
+  .dots{display:flex;gap:5px}
+  .dots i{width:13px;height:13px;border-radius:50%;border:1px solid rgba(255,255,255,.14)}
+  .card .go{font-family:'JetBrains Mono';font-size:11.5px;font-weight:700;color:var(--dim);letter-spacing:.1em;text-transform:uppercase}
+  .card:hover .go{color:var(--accent)}
+  .card.hidden{display:none}
+  .empty{display:none;padding:60px 0;text-align:center;color:var(--dim)}
+
+  /* how-to */
+  .howto{border-top:1px solid var(--line);padding:70px 0 90px}
+  .howto-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:44px}
+  .how{border:1px solid var(--line);border-radius:14px;padding:30px;background:var(--panel)}
+  .how .n{font-family:'JetBrains Mono';font-weight:700;color:var(--accent);font-size:13px;margin-bottom:14px}
+  .how h3{font-family:'Inter Tight';font-weight:600;font-size:18px;margin-bottom:10px}
+  .how p{font-size:14px;color:var(--dim)}
+  .how code{font-family:'JetBrains Mono';font-size:12.5px;background:#1D1D24;border:1px solid var(--line);border-radius:7px;padding:3px 8px;color:#C9C9D6}
+
+  footer{border-top:1px solid var(--line);padding:30px 0;font-size:13px;color:var(--dim)}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+  @media(max-width:1100px){.grid{grid-template-columns:1fr 1fr}.howto-grid{grid-template-columns:1fr}}
+  @media(max-width:680px){
+    .wrap{padding:0 20px}
+    .grid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<div class="ticker">
+  <div class="track">
+    <span>12 original layout systems</span><span>every template ships an AI prompt</span><span>MIT licensed — steal the systems</span><span>zero build tools, pure HTML/CSS</span><span>swap 3 tokens, make it yours</span>
+    <span>12 original layout systems</span><span>every template ships an AI prompt</span><span>MIT licensed — steal the systems</span><span>zero build tools, pure HTML/CSS</span><span>swap 3 tokens, make it yours</span>
+  </div>
+</div>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">// the layout library</div>
+    <h1 class="tight">Twelve design systems,<br><span class="ol">ready to steal.</span></h1>
+    <p>Each template below is a complete landing page built from <b>one strict design system</b> — two or three colors, one display face, one repeating skeleton. Open any of them, hit <b>“Copy prompt”</b>, and any AI coding tool can regenerate the same grammar for your brand. Pure HTML/CSS, MIT licensed, placeholder images via picsum.</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="filters" id="filters">
+    <button class="pill on" data-cat="all">All · 12</button>
+    <button class="pill" data-cat="agency">Agency &amp; Consulting</button>
+    <button class="pill" data-cat="portfolio">Portfolio</button>
+    <button class="pill" data-cat="saas">SaaS &amp; Dev</button>
+    <button class="pill" data-cat="commerce">Commerce</button>
+    <button class="pill" data-cat="events">Events</button>
+    <button class="pill" data-cat="hospitality">Hospitality</button>
+    <button class="pill" data-cat="food">Food</button>
+  </div>
+
+  <div class="grid" id="grid">
+
+    <a class="card" data-cat="agency" href="templates/neubrutalist-poster/index.html" target="_blank" rel="noopener">
+      <span class="thumb"><img src="thumbs/neubrutalist-poster.png" alt="" loading="lazy"></span>
+      <span class="body">
+        <span class="cat">Agency &amp; Consulting</span>
+        <h2>Neubrutalist Poster</h2>
+        <span class="desc">Electric blue + cream Swiss poster with numbered index cards and giant tinted dividers. Professional services that refuse to be boring.</span>
+        <span class="meta"><span class="dots"><i style="background:#1428E0"></i><i style="background:#EFEAE3"></i><i style="background:#101014"></i></span><span class="go">Open ↗</span></span>
+      </span>
+    </a>
+
+    <a class="card" data-cat="portfolio" href="templates/cinema-poster-folio/index.html" target="_blank" rel="noopener">
+      <span class="thumb"><img src="thumbs/cinema-poster-folio.png" alt="" loading="lazy"></span>
+      <span class="body">
+        <span class="cat">Portfolio</span>
+        <h2>Cinema Poster Folio</h2>
+        <span class="desc">Duotone cinematic hero, condensed-caps type, split-around-media headline and a hover-highlight service list. For creatives who ship loud work.</span>
+        <span class="meta"><span class="dots"><i style="background:#FF4D12"></i><i style="background:#EDE6DE"></i><i style="background:#141414"></i></span><span class="go">Open ↗</span></span>
+      </span>
+    </a>
+
+    <a class="card" data-cat="events" href="templates/ticket-event/index.html" target="_blank" rel="noopener">
+      <span class="thumb"><img src="thumbs/ticket-event.png" alt="" loading="lazy"></span>
+      <span class="body">
+        <span class="cat">Events</span>
+        <h2>Ticket Stub Event</h2>
+        <span class="desc">Bubblegum pink + violet + lime, mono type, and the signature: a full concert-ticket booking card with perforations, QR stub and flip-clock countdown.</span>
+        <span class="meta"><span class="dots"><i style="background:#FFAEC2"></i><i style="background:#5B2EE5"></i><i style="background:#C6F53F"></i></span><span class="go">Open ↗</span></span>
+      </span>
+    </a>
+
+    <a class="card" data-cat="saas" href="templates/cinematic-fintech/index.html" target="_blank" rel="noopener">
+      <span class="thumb"><img src="thumbs/cinematic-fintech.png" alt="" loading="lazy"></span>
+      <span class="body">
+        <span class="cat">SaaS &amp; Dev</span>
+        <h2>Cinematic Fintech</h2>
+        <span class="desc">Night-navy + gold, a breathing particle ring over a twilight horizon, gold-ring preloader, 3D flip card. One metaphor carried through every line.</span>
+        <span class="meta"><span class="dots"><i style="background:#0B1030"></i><i style="background:#D8B36A"></i><i style="background:#EEF1FA"></i></span><span class="go">Open ↗</span></span>
+      </span>
+    </a>
+
+    <a class="card" data-cat="commerce" href="templates/script-luxury-commerce/index.html" target="_blank" rel="noopener">
+      <span class="thumb"><img src="thumbs/script-luxury-commerce.png" alt="" loading="lazy"></span>
+      <span class="body">
+        <span class="cat">Commerce</span>
+        <h2>Script Luxury Commerce</h2>
+        <span class="desc">Black + cream + rust with huge script headlines, a rotating circle badge, and feature cards floating on a ghosted product photo. Tactile products only.</span>
+        <span class="meta"><span class="dots"><i style="background:#0B0B0B"></i><i style="background:#F4EFE8"></i><i style="background:#B4552D"></i></span><span class="go">Open ↗</span></span>
+      </span>
+    </a>
+
+    <a class="card" data-cat="hospitality" href="templates/editorial-resort/index.html" target="_blank" rel="noopener">
+      <span class="thumb"><img src="thumbs/editorial-resort.png" alt="" loading="lazy"></span>
+      <span class="body">
+        <span class="cat">Hospitality</span>
+        <h2>Editorial Resort</h2>
+        <span class="desc">Forest green + sand + brass, literary serif display, hairline rules instead of cards. A resort page that reads like a magazine.</span>
+        <span class="meta"><span class="dots"><i style="background:#152019"></i><i style="background:#E9E2D2"></i><i style="background:#B99B5E"></i></span><span class="go">Open ↗</span></span>
+      </span>
+    </a>
+
+    <a class="card" data-cat="saas" href="templates/clean-saas/index.html" target="_blank" rel="noopener">
+      <span class="thumb"><img src="thumbs/clean-saas.png" alt="" loading="lazy"></span>
+      <span class="body">
+        <span class="cat">SaaS &amp; Dev</span>
+        <h2>Clean SaaS OS</h2>
+        <span class="desc">Warm ivory + one indigo, an in-browser product mock as hero proof, bento features, and per-resolution pricing. The 2026 product-marketing look.</span>
+        <span class="meta"><span class="dots"><i style="background:#FAF8F4"></i><i style="background:#4F46E5"></i><i style="background:#17151F"></i></span><span class="go">Open ↗</span></span>
+      </span>
+    </a>
+
+    <a class="card" data-cat="saas" href="templates/stickerzine-creator/index.html" target="_blank" rel="noopener">
+      <span class="thumb"><img src="thumbs/stickerzine-creator.png" alt="" loading="lazy"></span>
+      <span class="body">
+        <span class="cat">SaaS &amp; Dev</span>
+        <h2>Stickerzine Creator</h2>
+        <span class="desc">Everything rotated, bordered and stickered — lime/purple zine energy with a highlighter-swipe headline and a giant overflowing footer word.</span>
+        <span class="meta"><span class="dots"><i style="background:#D8F34A"></i><i style="background:#7A3BFF"></i><i style="background:#FFD1E0"></i></span><span class="go">Open ↗</span></span>
+      </span>
+    </a>
+
+    <a class="card" data-cat="agency" href="templates/swiss-agency/index.html" target="_blank" rel="noopener">
+      <span class="thumb"><img src="thumbs/swiss-agency.png" alt="" loading="lazy"></span>
+      <span class="body">
+        <span class="cat">Agency &amp; Consulting</span>
+        <h2>Swiss Grid Agency</h2>
+        <span class="desc">Paper + ink + one red accent used as punctuation. Hairline bands, inverted table rows, manifesto block. Discipline as an aesthetic.</span>
+        <span class="meta"><span class="dots"><i style="background:#F2F0EB"></i><i style="background:#111111"></i><i style="background:#E63121"></i></span><span class="go">Open ↗</span></span>
+      </span>
+    </a>
+
+    <a class="card" data-cat="saas" href="templates/terminal-devtool/index.html" target="_blank" rel="noopener">
+      <span class="thumb"><img src="thumbs/terminal-devtool.png" alt="" loading="lazy"></span>
+      <span class="body">
+        <span class="cat">SaaS &amp; Dev</span>
+        <h2>Terminal Devtool</h2>
+        <span class="desc">Green-on-black TUI energy: a typed incident session in the hero, log-row console, comment-style labels, and a pricing table with syntax colors.</span>
+        <span class="meta"><span class="dots"><i style="background:#0A0E0D"></i><i style="background:#46E08C"></i><i style="background:#FFC24B"></i></span><span class="go">Open ↗</span></span>
+      </span>
+    </a>
+
+    <a class="card" data-cat="food" href="templates/warm-bakery/index.html" target="_blank" rel="noopener">
+      <span class="thumb"><img src="thumbs/warm-bakery.png" alt="" loading="lazy"></span>
+      <span class="body">
+        <span class="cat">Food</span>
+        <h2>Warm Neighbourhood Bakery</h2>
+        <span class="desc">Butter cream + terracotta + cocoa, arched photos, hard butter shadows, and honest funny microcopy (“Monday: resting, so is the starter”).</span>
+        <span class="meta"><span class="dots"><i style="background:#FBF3E6"></i><i style="background:#C4552F"></i><i style="background:#3E2A20"></i></span><span class="go">Open ↗</span></span>
+      </span>
+    </a>
+
+    <a class="card" data-cat="commerce" href="templates/fashion-editorial/index.html" target="_blank" rel="noopener">
+      <span class="thumb"><img src="thumbs/fashion-editorial.png" alt="" loading="lazy"></span>
+      <span class="body">
+        <span class="cat">Commerce</span>
+        <h2>Fashion Drop Editorial</h2>
+        <span class="desc">290px stacked display type (solid / outline / cobalt), misaligned lookbook grid, black drop band with a boxed live countdown. Scarcity as design.</span>
+        <span class="meta"><span class="dots"><i style="background:#EFECE5"></i><i style="background:#0D0C0A"></i><i style="background:#2233CC"></i></span><span class="go">Open ↗</span></span>
+      </span>
+    </a>
+
+  </div>
+  <div class="empty" id="empty">Nothing in this category yet.</div>
+</div>
+
+<section class="howto">
+  <div class="wrap">
+    <span class="mono" style="color:var(--accent);font-size:12.5px">// how to use the library</span>
+    <h2 class="tight" style="font-size:clamp(30px,3.6vw,48px);margin-top:14px">Steal the system,<br>not the pixels.</h2>
+    <div class="howto-grid">
+      <div class="how"><div class="n">01 / OPEN</div><h3>Pick a grammar, not a color</h3><p>Open any template and scroll it end to end. What you're choosing is the <b>skeleton</b> — section rhythm, type discipline, hover behavior — not the specific copy or palette.</p></div>
+      <div class="how"><div class="n">02 / COPY THE PROMPT</div><h3>Let your tool regenerate it</h3><p>Hit <code>Copy prompt</code> in any template's corner bar. The prompt encodes the full system: tokens, fonts, section-by-section grammar, motion rules, and adaptation instructions for your brand.</p></div>
+      <div class="how"><div class="n">03 / SWAP THREE TOKENS</div><h3>Make it yours in one file</h3><p>Every template's CSS starts with a <code>:root</code> token block — accent, paper, ink. Change those three values, replace the picsum placeholders with real photos, ship.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>The Layout Library · MIT licensed · images via picsum.photos</div>
+    <div>Original layout systems — no third-party assets</div>
+  </div>
+</footer>
+
+<script>
+  const pills=document.querySelectorAll('#filters .pill');
+  const cards=document.querySelectorAll('#grid .card');
+  const empty=document.getElementById('empty');
+  pills.forEach(p=>p.addEventListener('click',()=>{
+    pills.forEach(x=>x.classList.remove('on'));p.classList.add('on');
+    const cat=p.dataset.cat;let shown=0;
+    cards.forEach(c=>{
+      const show=cat==='all'||c.dataset.cat===cat;
+      c.classList.toggle('hidden',!show);if(show)shown++;
+    });
+    empty.style.display=shown?'none':'block';
+  }));
+</script>
+</body>
+</html>

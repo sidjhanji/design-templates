@@ -310,8 +310,8 @@ ADAPT: keep exactly one metaphor and repeat it in copy ("pass through", "the qui
 <script>
   // preloader counter
   const loader=document.getElementById('loader'),num=document.getElementById('loadNum');
-  let n=0;const iv=setInterval(()=>{n=Math.min(99,n+Math.ceil(Math.random()*7));num.textContent=n;
-    if(n>=99){clearInterval(iv);setTimeout(()=>loader.classList.add('done'),450);}},90);
+  let n=0;const iv=setInterval(()=>{n=Math.min(99,n+9);num.textContent=n;
+    if(n>=99){clearInterval(iv);setTimeout(()=>loader.classList.add('done'),450);}},80);
   // card flip
   const card=document.getElementById('card3d');
   card.addEventListener('click',()=>card.classList.toggle('turned'));

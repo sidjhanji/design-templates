@@ -1,0 +1,11 @@
+# Design prompt — HEXDIAL — API incident observability
+
+Dark terminal-grade developer tool landing page — the product IS a terminal, so the page behaves like one.
+
+SYSTEM: Near-black green-tinted background (#0A0E0D) + panels (#101614/#151D1A) + hairline borders (#22302B) + traffic-light syntax colors: terminal green (#46E08C) as primary, amber and red for warning/error, dim gray-green (#7C8C85) for meta text. Fonts: JetBrains Mono for ALL product text, labels, numbers and buttons; Inter only for marketing prose and headlines. Radii 9–13px; one deep soft shadow on hero panels. Rows highlight on hover like a TUI list.
+
+SECTIONS: topbar (boxed glyph logo with trailing cursor underscore, mono nav, green mono CTA + ghost sign-in) → split hero: left = pulsing-dot status pill ("v2.4.1 · SOC2 · 99 local regions"), two-line headline with the money line in green, dim subcopy, green install-command CTA + ghost anchor link; right = a full terminal window (three traffic dots, tab title "hexdial — live tail") that TYPES a real-looking incident session line by line with a blinking block cursor — prompt, attach command, colored log lines (green/amber/red spans), and a final green verdict → install strip between hairlines: copyable command with a copy button → incident console: header split (green // comment-style label + headline left, quiet paragraph right-aligned) above a console panel with a "● tailing 214 services" header and log rows — timestamp, severity pill (OK/SEV3/SEV1 in tinted colors), message with inline `code` tokens, and a right-aligned action (rollback ready ↗) → features as 3 doc-cards with green "01 / attach" comment headers → metrics band: three huge mono numerals in green with quiet labels → pricing comparison TABLE (mono cells, green yes / amber partial / dim dash, price row highlighted green) → hairline footer with a live "● all systems nominal" status.
+
+MOTION: blinking cursor + pulse dot + typed terminal session (10–14 lines, 12ms/char). Log rows highlight on hover. Everything else is still.
+
+ADAPT: any dev tool (CI, observability, security, databases). Keep: terminal-as-hero with typing, syntax-color discipline (green=good, amber=warn, red=bad), comment-style section labels ("// how it works"), and mono-first typography.

@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CRUMB &amp; CO — Neighbourhood bakery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FBF3E6;
+    --terra:#C4552F;
+    --cocoa:#3E2A20;
+    --butter:#F2D38C;
+    --rose:#E8B4A0;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--cream);color:var(--cocoa);font-family:'Inter',sans-serif;font-size:16px;line-height:1.65}
+  .serif{font-family:'Fraunces',serif;font-weight:500;line-height:1.08;letter-spacing:-.01em}
+  .serif i{font-style:italic;color:var(--terra)}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 44px}
+  a{color:inherit}
+
+  /* topbar */
+  .topbar{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+  .logo{display:flex;align-items:center;gap:10px;font-family:'Fraunces';font-weight:600;font-size:21px}
+  .logo .roll{width:38px;height:38px;background:var(--butter);border:2px solid var(--cocoa);border-radius:50% 50% 46% 54%/60% 55% 45% 40%;display:grid;place-items:center;font-size:16px}
+  .nav{display:flex;gap:26px;font-size:14.5px;font-weight:500}
+  .nav a{text-decoration:none;padding:5px 0;border-bottom:2px solid transparent}
+  .nav a:hover{border-bottom-color:var(--terra)}
+  .btn{display:inline-block;background:var(--terra);color:#FFF6EA;font-weight:600;font-size:15px;padding:13px 26px;border-radius:999px;text-decoration:none;border:none;cursor:pointer;font-family:inherit;transition:transform .15s,background .15s}
+  .btn:hover{background:var(--cocoa)}
+  .btn.dark{background:var(--cocoa)}
+  .btn.dark:hover{background:var(--terra)}
+
+  /* hero */
+  .hero{padding:30px 0 90px}
+  .hero-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:center}
+  .hero .open{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:600;background:#fff;border:1.5px solid #EAD9C2;border-radius:999px;padding:8px 16px;margin-bottom:26px}
+  .hero .open i{width:9px;height:9px;border-radius:50%;background:#3FA65C;animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  .hero h1{font-size:clamp(50px,6.2vw,92px)}
+  .hero p{max-width:440px;margin:24px 0 36px;color:#6E5A4E;font-size:16.5px}
+  .hero .cta{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  .hero .note{font-size:13px;color:#8A7668}
+  .hero-art{position:relative}
+  .arch{width:100%;height:520px;object-fit:cover;display:block;border-radius:300px 300px 26px 26px;border:2px solid var(--cocoa)}
+  .float-card{position:absolute;left:-34px;bottom:44px;background:#fff;border:2px solid var(--cocoa);border-radius:18px;padding:18px 22px;box-shadow:6px 8px 0 var(--butter);font-family:'Fraunces';font-weight:600;font-size:16px;transform:rotate(-3deg)}
+  .float-card small{display:block;font-family:'Inter';font-weight:500;font-size:12.5px;color:#8A7668;margin-top:3px}
+  .stamp{position:absolute;right:-6px;top:26px;width:110px;height:110px;border-radius:50%;background:var(--terra);color:#FFF6EA;display:grid;place-items:center;text-align:center;font-family:'Fraunces';font-style:italic;font-size:15px;line-height:1.2;transform:rotate(8deg);box-shadow:0 10px 22px rgba(62,42,32,.25)}
+
+  /* menu */
+  .menu{background:var(--cocoa);color:#F4E8D8;padding:100px 0}
+  .menu-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:56px}
+  .menu h2{font-size:clamp(38px,4.6vw,64px)}
+  .menu h2 i{font-style:italic;color:var(--butter)}
+  .menu-head span{font-size:13px;color:#BCA48E}
+  .m-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .m-card{background:#46302350;border:1px solid #5C4433;border-radius:18px;overflow:hidden;transition:transform .2s,border-color .2s;background:#4A3526}
+  .m-card:hover{transform:translateY(-5px);border-color:var(--butter)}
+  .m-card img{width:100%;height:200px;object-fit:cover;display:block;filter:saturate(.95)}
+  .m-card .mi{padding:20px 22px 24px}
+  .m-card h3{font-family:'Fraunces';font-weight:500;font-size:21px;color:#FBF3E6}
+  .m-card p{font-size:13.5px;color:#C9B39D;margin:6px 0 14px;min-height:40px}
+  .m-card .pr{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#BCA48E}
+  .m-card .pr b{font-family:'Fraunces';font-size:19px;color:var(--butter);font-weight:600}
+  .m-card .pr button{background:transparent;color:var(--butter);border:1.5px solid var(--butter);border-radius:999px;font-weight:600;font-size:12px;padding:7px 14px;cursor:pointer;font-family:inherit}
+  .m-card .pr button:hover{background:var(--butter);color:var(--cocoa)}
+  .menu .foot-note{text-align:center;margin-top:44px;font-size:14px;color:#BCA48E}
+  .menu .foot-note b{color:var(--butter)}
+
+  /* story */
+  .story{padding:110px 0}
+  .story-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:80px;align-items:center}
+  .story .imgs{position:relative}
+  .story .imgs img{border:2px solid var(--cocoa);display:block;object-fit:cover}
+  .story .imgs .a1{width:78%;height:340px;border-radius:200px 200px 20px 20px}
+  .story .imgs .a2{position:absolute;right:0;bottom:-50px;width:46%;height:220px;border-radius:16px;transform:rotate(3deg);box-shadow:-8px -8px 0 var(--rose)}
+  .story .lbl{font-size:12.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--terra);margin-bottom:20px}
+  .story h2{font-size:clamp(36px,4.2vw,58px);margin-bottom:22px}
+  .story p{color:#6E5A4E;margin-bottom:18px;max-width:520px}
+  .story .sig{font-family:'Fraunces';font-style:italic;font-size:19px;color:var(--terra)}
+
+  /* hours */
+  .hours{background:#fff;border:2px solid var(--cocoa);border-radius:26px;padding:50px;margin:20px 0 110px;display:grid;grid-template-columns:1fr 1fr;gap:50px;box-shadow:10px 12px 0 var(--butter)}
+  .hours h3{font-family:'Fraunces';font-weight:500;font-size:26px;margin-bottom:20px}
+  .hours table{width:100%;border-collapse:collapse;font-size:14.5px}
+  .hours td{padding:10px 0;border-bottom:1px dashed #E4D4BE}
+  .hours td:last-child{text-align:right;font-weight:600}
+  .hours td.off{color:#B3A08E}
+  .hours .addr p{font-size:14.5px;color:#6E5A4E;margin-bottom:14px;line-height:1.7}
+  .hours .map{margin-top:18px;background:var(--rose);border-radius:14px;height:150px;display:grid;place-items:center;font-family:'Fraunces';font-style:italic;font-size:17px;color:var(--cocoa)}
+
+  /* quote */
+  .quote{background:var(--butter);padding:90px 0;text-align:center}
+  .quote blockquote{font-family:'Fraunces';font-weight:500;font-style:italic;font-size:clamp(26px,3.4vw,42px);max-width:860px;margin:0 auto 24px;line-height:1.25}
+  .quote cite{font-style:normal;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#8A6B33}
+
+  /* cta */
+  .end{padding:100px 0;text-align:center}
+  .end h2{font-size:clamp(40px,5vw,68px)}
+  .end p{max-width:440px;margin:18px auto 36px;color:#6E5A4E}
+
+  footer{border-top:1.5px solid #E4D4BE;padding:40px 0;font-size:13.5px;color:#8A7668}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
+  footer a{text-decoration:none}
+  footer a:hover{color:var(--terra)}
+
+  /* library bar */
+  .lib-bar{position:fixed;right:22px;bottom:22px;z-index:99;display:flex;gap:10px}
+  .lib-bar a,.lib-bar button{font-family:'Inter',sans-serif;font-weight:600;font-size:13px;padding:12px 18px;border:1.5px solid var(--cocoa);background:#fff;color:var(--cocoa);cursor:pointer;text-decoration:none;border-radius:999px;box-shadow:3px 4px 0 var(--butter)}
+  .lib-bar button{background:var(--terra);color:#FFF6EA;border-color:var(--terra)}
+
+  @media(max-width:1000px){
+    .hero-grid,.story-grid,.hours{grid-template-columns:1fr;gap:44px}
+    .m-grid{grid-template-columns:1fr 1fr}
+    .nav{display:none}
+    .story .imgs .a2{bottom:-30px}
+    .float-card{left:0}
+  }
+  @media(max-width:620px){
+    .wrap{padding:0 22px}
+    .m-grid{grid-template-columns:1fr}
+    .hours{padding:30px}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="topbar">
+    <div class="logo"><span class="roll">🥐</span> Crumb &amp; Co.</div>
+    <nav class="nav">
+      <a href="#menu">Today's bake</a>
+      <a href="#story">Our story</a>
+      <a href="#hours">Find us</a>
+    </nav>
+    <a class="btn" href="#menu">Order for pickup</a>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="open"><i></i> Open — 12 sourdoughs left at 9am</span>
+      <h1 class="serif">Slow bread,<br><i>fast friendships.</i></h1>
+      <p>We ferment for 24 hours and open at seven. By eight, the queue knows each other's names. Everything is mixed by hand, baked in a 60-year-old oven, and gone by noon.</p>
+      <div class="cta">
+        <a class="btn" href="#menu">See today's bake</a>
+        <a class="btn dark" href="#hours">Visit the shop</a>
+        <span class="note">Pickup from 7am · gone by noon</span>
+      </div>
+    </div>
+    <div class="hero-art">
+      <img class="arch" src="https://picsum.photos/seed/crumb-hero/900/1100" alt="Fresh loaves">
+      <div class="stamp">baked<br>daily<br>since '09</div>
+      <div class="float-card">Today's loaf — Field 7 rye<small>house starter, 24h ferment · $9</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="menu" id="menu">
+  <div class="wrap">
+    <div class="menu-head">
+      <h2>The daily <i>bake.</i></h2>
+      <span>menu changes with the flour delivery</span>
+    </div>
+    <div class="m-grid">
+      <div class="m-card"><img src="https://picsum.photos/seed/crumb-m1/640/400" alt=""><div class="mi"><h3>Field 7 Rye</h3><p>Dark rye, house starter, a crust that argues back.</p><div class="pr"><b>$9</b><button>Reserve</button></div></div></div>
+      <div class="m-card"><img src="https://picsum.photos/seed/crumb-m2/640/400" alt=""><div class="mi"><h3>Morning Bun</h3><p>Orange sugar, laminated over three days. Sells out first.</p><div class="pr"><b>$5.5</b><button>Reserve</button></div></div></div>
+      <div class="m-card"><img src="https://picsum.photos/seed/crumb-m3/640/400" alt=""><div class="mi"><h3>Miso Cultured Loaf</h3><p>Our obsession this month — savoury, umami, wrong in the right way.</p><div class="pr"><b>$11</b><button>Reserve</button></div></div></div>
+      <div class="m-card"><img src="https://picsum.photos/seed/crumb-m4/640/400" alt=""><div class="mi"><h3>Cardamom Knot</h3><p>Swedish-style, hand-knotted, shamelessly buttery.</p><div class="pr"><b>$5</b><button>Reserve</button></div></div></div>
+      <div class="m-card"><img src="https://picsum.photos/seed/crumb-m5/640/400" alt=""><div class="mi"><h3>Seeded Country</h3><p>Sunflower, flax, and sesame in a gentle sourdough.</p><div class="pr"><b>$8.5</b><button>Reserve</button></div></div></div>
+      <div class="m-card"><img src="https://picsum.photos/seed/crumb-m6/640/400" alt=""><div class="mi"><h3>Friday Fougasse</h3><p>Olive and rosemary, only on Fridays. Plan accordingly.</p><div class="pr"><b>$9.5</b><button>Reserve</button></div></div></div>
+    </div>
+    <div class="foot-note">Everything contains <b>gluten</b> (it's bread) · nut-free kitchen · <b>pre-orders close 6pm the day before</b></div>
+  </div>
+</section>
+
+<section class="story" id="story">
+  <div class="wrap story-grid">
+    <div class="imgs">
+      <img class="a1" src="https://picsum.photos/seed/crumb-s1/800/620" alt="">
+      <img class="a2" src="https://picsum.photos/seed/crumb-s2/600/440" alt="">
+    </div>
+    <div>
+      <div class="lbl">Our story — Est. 2009</div>
+      <h2 class="serif">Started with one oven<br>and <i>stubborn yeast.</i></h2>
+      <p>Maya quit a consulting job, bought a broken deck oven at auction, and spent a year learning what our starter — "Bubbles", still alive and still the boss — wanted. The first customer queued before we had a sign.</p>
+      <p>Sixteen years later we still mix by hand, still bake in that same oven, and still run out. On purpose. Bread is better fresh, and queues are where the neighbourhood talks.</p>
+      <div class="sig">— Maya &amp; the 4am shift</div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="hours">
+  <div class="hours">
+    <div>
+      <h3>Hours that honesty built</h3>
+      <table>
+        <tr><td>Tuesday — Friday</td><td>7:00 — sold out</td></tr>
+        <tr><td>Saturday</td><td>7:00 — sold out (earlier)</td></tr>
+        <tr><td>Sunday</td><td>8:00 — 13:00</td></tr>
+        <tr><td class="off">Monday</td><td class="off">resting (so is the starter)</td></tr>
+      </table>
+    </div>
+    <div class="addr">
+      <h3>Find the queue</h3>
+      <p>44 Larkspur Lane, Riverside<br>Two minutes from the green bridge, follow the smell.</p>
+      <p>Pre-orders hold until <b>10am</b>. After that, fair game.</p>
+      <div class="map">▲ the good corner of the map</div>
+    </div>
+  </div>
+</section>
+
+<section class="quote">
+  <div class="wrap">
+    <blockquote>“I've queued here through two winters and one pregnancy. The rye is worth every scarified morning.”</blockquote>
+    <cite>— Devi, customer #0041 (she has a tab)</cite>
+  </div>
+</section>
+
+<section class="end">
+  <div class="wrap">
+    <h2 class="serif">Tomorrow's loaf is<br><i>already fermenting.</i></h2>
+    <p>Pre-order by 6pm and skip the queue heartbreak. Pay at pickup, no app, no account.</p>
+    <a class="btn" href="#menu">Reserve for 7am</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 Crumb &amp; Co. Bakery</div>
+    <div><a href="#">Instagram</a> · <a href="#">Wholesale</a> · <a href="#">Baking classes</a></div>
+    <div>44 Larkspur Lane, Riverside</div>
+  </div>
+</footer>
+
+<div class="lib-bar">
+  <a href="../../index.html">← Gallery</a>
+  <button id="copyPrompt" type="button">Copy prompt</button>
+</div>
+
+<script type="text/plain" id="design-prompt">Warm neighbourhood bakery landing page — soft, human, slightly homemade.
+
+SYSTEM: Butter cream (#FBF3E6) + terracotta (#C4552F) + cocoa (#3E2A20) + butter yellow (#F2D38C) + blush (#E8B4A0). Display face: Fraunces (soft old-style serif with character; use italic terracotta phrases inside headlines). Body: Inter. Radii are BIG and uneven on purpose — arches (border-radius: 300px 300px 26px 26px), wobbly circles for the logo roll, pill buttons. Borders are 1.5–2px cocoa; shadows are hard butter-yellow offsets. Zero corporate energy.
+
+SECTIONS: friendly topbar (round bread-bun logo mark, 3 links with terracotta underline hover, terracotta pill CTA) → split hero: left = green-pulse "Open — 12 sourdoughs left at 9am" chip, two-line serif headline with an italic phrase, warm body copy, two pill CTAs + tiny note; right = a photo in an ARCH mask with a rotated round terracotta "baked daily since '09" stamp and a floating white info card ("Today's loaf — Field 7 rye") casting a butter shadow → dark cocoa menu section: serif headline with italic butter word, 3×2 menu cards (photo, serif name, one-line description, butter price + outline Reserve pill that fills butter on hover), tiny honesty footnote under the grid ("Everything contains gluten (it's bread)") → story split: arched photo stack (second photo rotated with blush shadow) beside drop-in copy ending in an italic serif signature → hours card: big white rounded card with cocoa border and butter hard shadow — left = dashed-rule hours table with a charming "Monday: resting (so is the starter)", right = address + a blush map placeholder → butter quote band: large italic serif testimonial with an uppercase citation that includes a personality detail ("customer #0041 — she has a tab") → centered CTA: "Tomorrow's loaf is already fermenting." → cream footer.
+
+MOTION: pulse dots on open-status, 5px card lifts, stamp stays rotated. Cozy, not slick.
+
+ADAPT: any local shop (florist, bookshop, barbershop). Keep: Fraunces-with-italics, the arch photo, the hard butter shadows, and the honest, funny microcopy tone.</script>
+
+<script>
+  const btn=document.getElementById('copyPrompt');
+  btn.addEventListener('click',async()=>{
+    const txt=document.getElementById('design-prompt').textContent.trim();
+    try{await navigator.clipboard.writeText(txt);btn.textContent='Copied ✓';}
+    catch(e){btn.textContent='Press ⌘C';}
+    setTimeout(()=>btn.textContent='Copy prompt',1800);
+  });
+</script>
+</body>
+</html>
