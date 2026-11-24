@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KOA RIVERA — Motion Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --orange:#FF4D12;
+    --cream:#EDE6DE;
+    --ink:#141414;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--cream);color:var(--ink);font-family:'Inter',sans-serif;font-size:16px;line-height:1.6}
+  .display{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;line-height:.92;letter-spacing:.005em}
+  .wrap{max-width:1320px;margin:0 auto;padding:0 44px}
+  a{color:inherit}
+
+  /* topbar */
+  .topbar{position:fixed;top:0;left:0;right:0;z-index:60;mix-blend-mode:normal;background:linear-gradient(to bottom,rgba(20,20,20,.35),transparent);padding:22px 0}
+  .topbar-in{display:flex;justify-content:space-between;align-items:center}
+  .logo{font-family:'Anton';font-size:20px;letter-spacing:.06em;color:#fff;text-transform:uppercase}
+  .topbar .links{display:flex;gap:30px;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#fff}
+  .topbar .links a{text-decoration:none;opacity:.85}
+  .topbar .links a:hover{opacity:1;color:var(--orange)}
+  .chip-btn{background:var(--ink);color:#fff;font-family:'Anton';font-size:13px;letter-spacing:.1em;text-transform:uppercase;padding:12px 20px;text-decoration:none;display:inline-flex;align-items:center;gap:10px}
+  .chip-btn:hover{background:var(--orange)}
+
+  /* hero */
+  .hero{height:100vh;min-height:640px;position:relative;overflow:hidden;background:var(--orange)}
+  .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.15) brightness(.9);mix-blend-mode:multiply}
+  .hero .veil{position:absolute;inset:0;background:radial-gradient(120% 90% at 70% 30%,transparent 40%,rgba(20,10,5,.55) 100%)}
+  .hero .tagline{position:absolute;left:6vw;bottom:9vh;color:#fff;max-width:560px}
+  .hero .tagline .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;margin-bottom:18px}
+  .hero .tagline .eyebrow::before{content:"";width:9px;height:9px;background:var(--orange);border-radius:50%}
+  .hero .tagline h1{font-size:clamp(44px,4.6vw,74px);margin-bottom:26px}
+  .hero .tagline p{opacity:.85;font-size:17px}
+  .hero .bigname{position:absolute;right:4vw;top:14vh;color:var(--orange);font-size:clamp(90px,14vw,220px);-webkit-text-stroke:2px rgba(255,255,255,.9);color:transparent;opacity:.9;pointer-events:none}
+  .hero .scroll-cue{position:absolute;left:6vw;top:46vh;color:#fff;font-size:12px;letter-spacing:.3em;text-transform:uppercase;writing-mode:vertical-rl;opacity:.7}
+
+  /* marquee */
+  .marquee{background:var(--ink);color:var(--cream);overflow:hidden;padding:18px 0;border-top:4px solid var(--orange)}
+  .marquee .track{display:flex;gap:0;white-space:nowrap;animation:scroll 28s linear infinite}
+  .marquee span{font-family:'Anton';font-size:26px;text-transform:uppercase;letter-spacing:.04em;padding:0 30px;display:inline-flex;align-items:center;gap:30px}
+  .marquee span::after{content:"✳";color:var(--orange);font-size:22px}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  /* offer */
+  .offer{padding:130px 0}
+  .offer-grid{display:grid;grid-template-columns:1fr 460px 1fr;gap:44px;align-items:center}
+  .offer h2{font-size:clamp(58px,6.5vw,108px)}
+  .offer h2 .rt{text-align:right}
+  .offer .step{font-family:'Anton';font-size:15px;letter-spacing:.15em;color:var(--ink);opacity:.6;margin-bottom:34px}
+  .offer .step b{color:var(--orange);opacity:1}
+  .offer .photo{border:5px solid var(--ink)}
+  .offer .photo img{display:block;width:100%;height:560px;object-fit:cover}
+  .offer .photo .cap{background:var(--ink);color:var(--cream);font-family:'Anton';font-size:13px;letter-spacing:.14em;text-transform:uppercase;padding:12px 16px}
+  .svc-list{list-style:none}
+  .svc-list li{border-top:1px solid rgba(20,20,20,.25);padding:20px 6px;font-family:'Anton';font-size:30px;text-transform:uppercase;color:rgba(20,20,20,.35);transition:color .15s,padding-left .15s;cursor:default}
+  .svc-list li:last-child{border-bottom:1px solid rgba(20,20,20,.25)}
+  .svc-list li:hover,.svc-list li.on{color:var(--orange);padding-left:18px}
+  .svc-list li small{display:block;font-family:'Inter';font-size:13px;font-weight:500;letter-spacing:0;text-transform:none;margin-top:4px;color:rgba(20,20,20,.55)}
+
+  /* work */
+  .work{background:var(--ink);color:var(--cream);padding:120px 0}
+  .work .head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:56px}
+  .work h2{font-size:clamp(44px,5vw,76px)}
+  .work .head p{max-width:340px;font-size:14px;opacity:.7}
+  .work-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+  .tile{position:relative;overflow:hidden;background:#000}
+  .tile img{display:block;width:100%;height:340px;object-fit:cover;filter:grayscale(.7) contrast(1.1);transition:filter .3s,transform .5s}
+  .tile:hover img{filter:grayscale(0) contrast(1);transform:scale(1.03)}
+  .tile .lab{position:absolute;left:0;bottom:0;background:var(--orange);color:#fff;font-family:'Anton';font-size:15px;letter-spacing:.08em;text-transform:uppercase;padding:10px 16px}
+  .tile .yr{position:absolute;right:14px;top:12px;font-size:12px;font-weight:600;letter-spacing:.14em;color:#fff;opacity:.8}
+
+  /* stats */
+  .stats{background:var(--ink);color:var(--cream);padding:80px 0;border-top:4px solid var(--orange)}
+  .stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:44px}
+  .stat .n{font-family:'Anton';font-size:clamp(64px,7vw,110px);color:transparent;-webkit-text-stroke:2px var(--cream)}
+  .stat .n.fill{color:var(--orange);-webkit-text-stroke:0}
+  .stat .l{font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;margin-top:12px;opacity:.75}
+
+  /* contact */
+  .contact{padding:140px 0 120px;text-align:left}
+  .contact .eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;border:2px solid var(--ink);padding:9px 16px;margin-bottom:36px}
+  .contact h2{font-size:clamp(70px,11vw,180px)}
+  .contact h2 a{text-decoration:none;transition:color .15s}
+  .contact h2 a:hover{color:var(--orange)}
+  .contact .cols{display:flex;justify-content:space-between;margin-top:50px;font-size:14px;font-weight:600;letter-spacing:.05em;text-transform:uppercase}
+  .contact .cols a{text-decoration:none;border-bottom:2px solid var(--orange)}
+
+  footer{background:var(--ink);color:var(--cream);padding:26px 0;font-size:12px;letter-spacing:.1em;text-transform:uppercase;opacity:.9}
+  footer .wrap{display:flex;justify-content:space-between}
+
+  /* library bar */
+  .lib-bar{position:fixed;right:22px;bottom:22px;z-index:99;display:flex;gap:10px}
+  .lib-bar a,.lib-bar button{font-family:'Inter',sans-serif;font-weight:700;font-size:13px;padding:12px 18px;border:2px solid var(--ink);background:var(--cream);color:var(--ink);cursor:pointer;box-shadow:4px 4px 0 var(--ink);text-decoration:none}
+  .lib-bar button{background:var(--orange);color:#fff}
+  .lib-bar a:active,.lib-bar button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+
+  @media(max-width:1020px){
+    .offer-grid{grid-template-columns:1fr}
+    .offer h2 .rt{text-align:left}
+    .offer .photo img{height:420px}
+    .work-grid{grid-template-columns:1fr}
+    .stats-grid{grid-template-columns:1fr 1fr}
+    .topbar .links{display:none}
+  }
+  @media(max-width:620px){
+    .wrap{padding:0 22px}
+    .stats-grid{grid-template-columns:1fr}
+    .contact .cols{flex-direction:column;gap:18px}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap topbar-in">
+    <div class="logo">Koa Rivera</div>
+    <nav class="links">
+      <a href="#offer">Services</a>
+      <a href="#work">Work</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="chip-btn" href="#contact">Book me ↗</a>
+  </div>
+</div>
+
+<section class="hero">
+  <img src="https://picsum.photos/seed/koa-hero/1800/1100" alt="">
+  <div class="veil"></div>
+  <div class="display bigname">KOA</div>
+  <div class="scroll-cue">Scroll — 2026 reel inside</div>
+  <div class="tagline">
+    <span class="eyebrow">Motion designer · Amsterdam</span>
+    <h1 class="display">I make brands<br>move like they mean it.</h1>
+    <p>Eight years of title sequences, product films, and brand systems for studios that refuse static.</p>
+  </div>
+</section>
+
+<div class="marquee">
+  <div class="track">
+    <span>Motion design</span><span>3D animation</span><span>Visual effects</span><span>Title sequences</span><span>Creative direction</span>
+    <span>Motion design</span><span>3D animation</span><span>Visual effects</span><span>Title sequences</span><span>Creative direction</span>
+  </div>
+</div>
+
+<section class="offer" id="offer">
+  <div class="wrap">
+    <div class="offer-grid">
+      <h2 class="display">What</h2>
+      <div>
+        <div class="photo">
+          <img src="https://picsum.photos/seed/koa-offer/920/1120" alt="">
+          <div class="cap">On set — “Signal &amp; Noise”, 2026</div>
+        </div>
+      </div>
+      <div>
+        <h2 class="display rt">I offer</h2>
+        <div class="step"><b>02</b> / 05 — Capabilities</div>
+        <ul class="svc-list" id="svcList">
+          <li class="on">Motion design<small>Brand systems that move — logos, idents, toolkits.</small></li>
+          <li>3D animation<small>Product and abstract renders, Blender + C4D.</small></li>
+          <li>Visual effects<small>Compositing and cleanup that stays invisible.</small></li>
+          <li>Title sequences<small>Opens and stings for film and series.</small></li>
+          <li>Creative direction<small>End-to-end visual direction for campaigns.</small></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="work" id="work">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="display">Selected work</h2>
+      <p>A cut of recent films and systems. Full archive on request — most client work ships under NDA.</p>
+    </div>
+    <div class="work-grid">
+      <div class="tile"><img src="https://picsum.photos/seed/koa-w1/1100/680" alt=""><span class="yr">2026</span><div class="lab">Signal &amp; Noise — Titles</div></div>
+      <div class="tile"><img src="https://picsum.photos/seed/koa-w2/1100/680" alt=""><span class="yr">2025</span><div class="lab">Volt Motors — Product film</div></div>
+      <div class="tile"><img src="https://picsum.photos/seed/koa-w3/1100/680" alt=""><span class="yr">2025</span><div class="lab">Halcyon Bank — Ident system</div></div>
+      <div class="tile"><img src="https://picsum.photos/seed/koa-w4/1100/680" alt=""><span class="yr">2024</span><div class="lab">Nocturne Fest — Campaign</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="wrap stats-grid">
+    <div class="stat"><div class="n fill">12+</div><div class="l">Years experience</div></div>
+    <div class="stat"><div class="n">86</div><div class="l">Films delivered</div></div>
+    <div class="stat"><div class="n">19</div><div class="l">Awards &amp; selections</div></div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <span class="eyebrow">Available Q2 2026</span>
+    <h2 class="display"><a href="mailto:studio@koarivera.example">Let's move.</a></h2>
+    <div class="cols">
+      <div>studio@koarivera.example</div>
+      <div><a href="#">Vimeo</a> · <a href="#">Instagram</a> · <a href="#">Are.na</a></div>
+      <div>Amsterdam, NL — works worldwide</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><div>© 2026 Koa Rivera</div><div>Built loud · Hosted quiet</div></div>
+</footer>
+
+<div class="lib-bar">
+  <a href="../../index.html">← Gallery</a>
+  <button id="copyPrompt" type="button">Copy prompt</button>
+</div>
+
+<script type="text/plain" id="design-prompt">Cinematic poster portfolio for a motion designer / creative.
+
+SYSTEM: One hot accent (e.g. #FF4D12 orange) + warm cream (#EDE6DE) + ink black. Display face: Anton (condensed caps, tight leading). Body: Inter. Photography is treated as duotone — grayscale images multiplied over the accent color, high contrast. No rounded corners; edges are hard; borders are solid ink.
+
+SECTIONS: fixed transparent topbar over the hero (logo, uppercase links, black chip CTA that turns accent on hover) → 100vh full-bleed duotone hero portrait with a huge outlined display name behind the subject, vertical scroll cue, and bottom-left eyebrow ("● City / Role") + oversized two-line headline + quiet support copy → black marquee strip of uppercase capabilities separated by ✳ glyphs with an accent top border → offer section: three-column split headline ("WHAT" left-aligned, "I OFFER" right-aligned) flanking a bordered photo column with a black caption bar; beside it a numbered step marker ("02 / 05") and a service list in condensed caps where items are gray and the active/hovered one turns accent and indents, each with a small sans explanation → dark work grid (2-col, grayscale → color + slight zoom on hover, accent label chip bottom-left) → stats band with outlined numerals (one numeral solid accent) → contact section with pill eyebrow and a giant headline that IS the email link → black footer.
+
+MOTION: marquee scrolls continuously; hover states swap grayscale to color; list items indent 18px on hover.
+
+ADAPT: keep the duotone treatment (grayscale image multiplied over accent), the split-around-media headline, and the hover-highlight service list — they are the identity. Any hot accent works; never use pastels.</script>
+
+<script>
+  const btn=document.getElementById('copyPrompt');
+  btn.addEventListener('click',async()=>{
+    const txt=document.getElementById('design-prompt').textContent.trim();
+    try{await navigator.clipboard.writeText(txt);btn.textContent='Copied ✓';}
+    catch(e){btn.textContent='Press ⌘C';}
+    setTimeout(()=>btn.textContent='Copy prompt',1800);
+  });
+  const items=document.querySelectorAll('#svcList li');
+  items.forEach(li=>li.addEventListener('mouseenter',()=>{items.forEach(x=>x.classList.remove('on'));li.classList.add('on');}));
+</script>
+</body>
+</html>
