@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HEARTHLINE — Residential property group</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --slate:#161E28;
+    --slate2:#1E2835;
+    --copper:#C87F4F;
+    --mist:#F2F0EC;
+    --ink:#12161C;
+    --line:#DDD8D0;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--mist);color:var(--ink);font-family:'Inter',sans-serif;font-size:16px;line-height:1.6}
+  .tight{font-family:'Inter Tight',sans-serif;font-weight:700;letter-spacing:-.025em;line-height:1.05}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 44px}
+  a{color:inherit}
+
+  /* nav */
+  .nav{position:absolute;top:0;left:0;right:0;z-index:10;padding:26px 0}
+  .nav .wrap{display:flex;justify-content:space-between;align-items:center}
+  .logo{display:flex;align-items:center;gap:11px;color:#fff;font-family:'Inter Tight';font-weight:700;font-size:19px;letter-spacing:-.01em}
+  .logo .m{width:32px;height:32px;border-radius:9px;background:var(--copper);display:grid;place-items:center;color:#fff;font-size:15px}
+  .nav .links{display:flex;gap:28px;font-size:14px;font-weight:500;color:rgba(255,255,255,.85)}
+  .nav .links a{text-decoration:none}
+  .nav .links a:hover{color:#fff}
+  .btn{display:inline-block;background:var(--copper);color:#fff;font-weight:600;font-size:14.5px;padding:13px 26px;border-radius:12px;text-decoration:none;border:none;cursor:pointer;font-family:inherit;transition:filter .15s}
+  .btn:hover{filter:brightness(1.08)}
+  .btn.dark{background:var(--ink);color:#fff}
+  .btn.dark:hover{background:var(--copper)}
+
+  /* hero */
+  .hero{position:relative;min-height:88vh;display:flex;align-items:flex-end;overflow:hidden}
+  .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .hero .scrim{position:absolute;inset:0;background:linear-gradient(to top,rgba(22,30,40,.92) 12%,rgba(22,30,40,.4) 55%,rgba(22,30,40,.35))}
+  .hero-in{position:relative;z-index:2;width:100%;padding-bottom:80px}
+  .hero .pill{display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.14);backdrop-filter:blur(6px);color:#fff;font-size:13px;font-weight:500;padding:9px 18px;border-radius:999px;margin-bottom:26px}
+  .hero .pill i{width:8px;height:8px;border-radius:50%;background:var(--copper)}
+  .hero h1{font-size:clamp(48px,6vw,92px);color:#fff;max-width:820px;margin-bottom:22px}
+  .hero p{color:rgba(255,255,255,.8);max-width:460px;margin-bottom:36px}
+  .hero .cta{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  .play{position:absolute;right:6vw;top:24vh;width:96px;height:96px;border-radius:50%;background:rgba(255,255,255,.14);backdrop-filter:blur(8px);border:1.5px solid rgba(255,255,255,.35);display:grid;place-items:center;color:#fff;font-size:22px;cursor:pointer;z-index:3;transition:transform .2s,background .2s}
+  .play:hover{transform:scale(1.06);background:var(--copper)}
+  .play small{position:absolute;top:104px;white-space:nowrap;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+  .hero .chips{position:absolute;left:0;right:0;bottom:-26px;z-index:5}
+  .hero .chips .wrap{display:flex;gap:14px}
+  .chip{flex:1;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 22px;box-shadow:0 18px 40px rgba(18,22,28,.12)}
+  .chip b{font-family:'Inter Tight';font-weight:700;font-size:20px;display:block}
+  .chip span{font-size:12.5px;color:#8A8578}
+
+  /* search */
+  .search{padding:80px 0 30px}
+  .search-bar{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;display:grid;grid-template-columns:1.2fr 1fr 1fr auto;gap:10px;box-shadow:0 24px 50px rgba(18,22,28,.08)}
+  .sb{display:flex;flex-direction:column;gap:3px;padding:10px 16px;border-right:1px solid var(--line)}
+  .sb label{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#8A8578}
+  .sb select{border:none;background:transparent;font-family:'Inter';font-weight:600;font-size:15px;color:var(--ink);outline:none;cursor:pointer}
+
+  /* listings */
+  .listings{padding:60px 0 100px}
+  .sec-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:44px}
+  .sec-head h2{font-size:clamp(30px,3.6vw,46px)}
+  .sec-head a{font-size:13.5px;font-weight:600;color:var(--copper);text-decoration:none}
+  .sec-head a:hover{text-decoration:underline}
+  .l-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .l-card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:transform .2s,box-shadow .2s}
+  .l-card:hover{transform:translateY(-5px);box-shadow:0 24px 48px rgba(18,22,28,.1)}
+  .l-card .ph{position:relative}
+  .l-card img{width:100%;height:230px;object-fit:cover;display:block}
+  .l-card .tag{position:absolute;left:12px;top:12px;background:var(--copper);color:#fff;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;border-radius:7px}
+  .l-card .tag.open{background:var(--ink)}
+  .l-card .body{padding:20px 22px 22px}
+  .l-card .pr{font-family:'Inter Tight';font-weight:700;font-size:22px}
+  .l-card .ad{font-size:14px;color:#57534A;margin:4px 0 14px}
+  .l-card .spec{display:flex;gap:18px;font-size:13px;color:#57534A;border-top:1px dashed var(--line);padding-top:13px}
+  .l-card .spec b{color:var(--ink);font-weight:600}
+
+  /* areas */
+  .areas{background:var(--mist);padding:90px 0;border-top:1px solid var(--line)}
+  .a-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:44px}
+  .a-tile{border:1px solid var(--line);background:#fff;border-radius:14px;padding:26px 24px;transition:transform .18s}
+  .a-tile:hover{transform:translateY(-4px)}
+  .a-tile .nm{font-family:'Inter Tight';font-weight:700;font-size:19px;margin-bottom:4px}
+  .a-tile .avg{font-size:13px;color:var(--copper);font-weight:600;margin-bottom:12px}
+  .a-tile p{font-size:13.5px;color:#57534A}
+
+  /* agents */
+  .agents{padding:90px 0;background:var(--slate);color:#fff}
+  .agents .sec-head h2{color:#fff}
+  .agents .sec-head span{color:rgba(255,255,255,.5);font-size:13.5px}
+  .ag-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px}
+  .ag{background:var(--slate2);border-radius:16px;padding:28px;display:flex;gap:20px;align-items:center}
+  .ag img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:2px solid var(--copper)}
+  .ag .nm{font-family:'Inter Tight';font-weight:700;font-size:17px}
+  .ag .rl{font-size:13px;color:rgba(255,255,255,.6);margin:3px 0 8px}
+  .ag .ln{font-size:12.5px;font-weight:600;color:var(--copper);text-decoration:none}
+  .ag .ln:hover{text-decoration:underline}
+
+  /* valuation */
+  .val{padding:100px 0}
+  .val-card{background:var(--ink);color:#fff;border-radius:22px;padding:70px;display:grid;grid-template-columns:1.2fr 1fr;gap:60px;align-items:center}
+  .val h2{font-size:clamp(32px,4vw,52px)}
+  .val p{color:#B8B4AC;margin:16px 0 0;max-width:420px}
+  .val form{display:flex;flex-direction:column;gap:12px}
+  .val input{background:var(--slate2);border:1px solid #2E3A48;border-radius:12px;padding:16px 20px;color:#fff;font-family:'Inter';font-size:15px;outline:none}
+  .val input:focus{border-color:var(--copper)}
+  .val .btn{width:100%;text-align:center;padding:16px}
+  .val .trust{font-size:12.5px;color:#8A8578;text-align:center}
+
+  footer{background:var(--slate);color:rgba(255,255,255,.55);padding:44px 0;font-size:13.5px}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
+  footer a{text-decoration:none;color:rgba(255,255,255,.7)}
+  footer a:hover{color:#fff}
+
+  /* library bar */
+  .lib-bar{position:fixed;right:22px;bottom:22px;z-index:99;display:flex;gap:10px}
+  .lib-bar a,.lib-bar button{font-family:'Inter',sans-serif;font-weight:600;font-size:13px;padding:12px 18px;border-radius:12px;border:none;background:#fff;color:var(--ink);cursor:pointer;text-decoration:none;box-shadow:0 10px 24px rgba(18,22,28,.25)}
+  .lib-bar button{background:var(--copper);color:#fff}
+
+  @media(max-width:1000px){
+    .l-grid,.a-grid,.ag-grid{grid-template-columns:1fr 1fr}
+    .search-bar{grid-template-columns:1fr 1fr}
+    .sb{border-right:none;border-bottom:1px solid var(--line)}
+    .search-bar .btn-cell{grid-column:span 2}
+    .val-card{grid-template-columns:1fr;padding:40px;gap:36px}
+    .hero .chips .wrap{flex-wrap:wrap}
+    .chip{min-width:44%}
+    .nav .links{display:none}
+    .play{display:none}
+  }
+  @media(max-width:620px){
+    .wrap{padding:0 22px}
+    .l-grid,.a-grid,.ag-grid{grid-template-columns:1fr}
+    .search-bar{grid-template-columns:1fr}
+    .search-bar .btn-cell{grid-column:span 1}
+    .chip{min-width:100%}
+  }
+</style>
+</head>
+<body>
+
+<div class="nav">
+  <div class="wrap">
+    <div class="logo"><span class="m">⌂</span> Hearthline</div>
+    <nav class="links">
+      <a href="#listings">Buy</a>
+      <a href="#areas">Areas</a>
+      <a href="#agents">Our agents</a>
+    </nav>
+    <a class="btn" href="#val">Book a valuation</a>
+  </div>
+</div>
+
+<section class="hero">
+  <img src="https://picsum.photos/seed/hearth-hero/1900/1200" alt="">
+  <div class="scrim"></div>
+  <div class="play" title="Play the film">▶<small>2-min film</small></div>
+  <div class="wrap hero-in">
+    <span class="pill"><i></i> Family-run since 1998 · 4 offices along the coast</span>
+    <h1 class="tight">Homes that hold<br>their value.</h1>
+    <p>We list fewer homes than the portals, sell them faster, and tell you the truth about the ones you shouldn't buy.</p>
+    <div class="cta">
+      <a class="btn" href="#listings">Browse the 41 open homes</a>
+      <a class="btn dark" style="background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35)" href="#val">Book a valuation</a>
+    </div>
+  </div>
+  <div class="chips">
+    <div class="wrap">
+      <div class="chip"><b>18 days</b><span>median time to sale-agreed, 2025</span></div>
+      <div class="chip"><b>£412M</b><span>coastal property sold last year</span></div>
+      <div class="chip"><b>98.4%</b><span>of asking achieved at sale</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="search">
+  <div class="wrap">
+    <div class="search-bar">
+      <div class="sb"><label>Area</label><select><option>Anywhere coastal</option><option>Bay Quarter</option><option>Lantern Hill</option><option>The Ferryside</option></select></div>
+      <div class="sb"><label>Beds</label><select><option>Any</option><option>2+</option><option>3+</option><option>4+</option></select></div>
+      <div class="sb" style="border-right:none"><label>Max price</label><select><option>Any</option><option>To £500K</option><option>To £750K</option><option>To £1M</option><option>£1M+</option></select></div>
+      <div class="btn-cell"><button class="btn" style="width:100%;padding:16px">Search 41 open homes</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="listings" id="listings">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="tight">Fresh to the market</h2>
+      <a href="#">View all 41 →</a>
+    </div>
+    <div class="l-grid">
+      <div class="l-card">
+        <div class="ph"><img src="https://picsum.photos/seed/hearth-l1/700/480" alt=""><span class="tag">New</span></div>
+        <div class="body"><div class="pr">£685,000</div><div class="ad">17 Lantern Hill, Bay Quarter</div><div class="spec"><span><b>4</b> beds</span><span><b>2</b> baths</span><span><b>1,640</b> sq ft</span></div></div>
+      </div>
+      <div class="l-card">
+        <div class="ph"><img src="https://picsum.photos/seed/hearth-l2/700/480" alt=""><span class="tag open">Offers over</span></div>
+        <div class="body"><div class="pr">£412,000</div><div class="ad">The Boathouse, Ferryside Lane</div><div class="spec"><span><b>3</b> beds</span><span><b>1</b> bath</span><span><b>1,120</b> sq ft</span></div></div>
+      </div>
+      <div class="l-card">
+        <div class="ph"><img src="https://picsum.photos/seed/hearth-l3/700/480" alt=""><span class="tag">New</span></div>
+        <div class="body"><div class="pr">£1,150,000</div><div class="ad">Cliff Cottage, Old Coast Road</div><div class="spec"><span><b>5</b> beds</span><span><b>3</b> baths</span><span><b>2,380</b> sq ft</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="areas">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="tight">Know the street before the viewing</h2>
+      <span style="font-size:13.5px;color:#57534A">Our area guides get updated quarterly from actual sales — not portal estimates</span>
+    </div>
+    <div class="a-grid">
+      <div class="a-tile"><div class="nm">Bay Quarter</div><div class="avg">avg £586K · 24 days</div><p>Victorian terraces and new-builds by the marina. Schools are the reason prices hold.</p></div>
+      <div class="a-tile"><div class="nm">Lantern Hill</div><div class="avg">avg £742K · 19 days</div><p>The hill everyone wants and few sell. Moving here means waiting for the right house, not searching.</p></div>
+      <div class="a-tile"><div class="nm">The Ferryside</div><div class="avg">avg £398K · 31 days</div><p>Best value with the shortest commute. Flood-zone checks matter — we do them before you view.</p></div>
+      <div class="a-tile"><div class="nm">Old Coast Road</div><div class="avg">avg £910K · 15 days</div><p>Cliffside cottages, rarely advertised. Half our sales here never reach the portals.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="agents" id="agents">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="tight">The people who'll actually show up</h2>
+      <span>No junior handoffs — the agent who values your home sells it</span>
+    </div>
+    <div class="ag-grid">
+      <div class="ag"><img src="https://picsum.photos/seed/hearth-a1/200/200" alt=""><div><div class="nm">Deniz Aydin</div><div class="rl">Partner · Bay Quarter &amp; Lantern Hill</div><a class="ln" href="#">Message Deniz →</a></div></div>
+      <div class="ag"><img src="https://picsum.photos/seed/hearth-a2/200/200" alt=""><div><div class="nm">Ruth Kelleher</div><div class="rl">Partner · The Ferryside</div><a class="ln" href="#">Message Ruth →</a></div></div>
+      <div class="ag"><img src="https://picsum.photos/seed/hearth-a3/200/200" alt=""><div><div class="nm">Sam Whitcombe</div><div class="rl">Valuations · Old Coast Road</div><a class="ln" href="#">Message Sam →</a></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="val" id="val">
+  <div class="wrap">
+    <div class="val-card">
+      <div>
+        <h2 class="tight">What's your home actually worth?</h2>
+        <p>Our valuations are written by a partner, based on the last 40 real sales on your street — not an algorithm's guess. Free, and honest even when it's not the number you hoped for.</p>
+      </div>
+      <form onsubmit="this.querySelector('.btn').textContent='Request received ✓';return false">
+        <input type="text" placeholder="Your postcode" required>
+        <input type="email" placeholder="Email for your valuation" required>
+        <button class="btn" type="submit">Book my free valuation</button>
+        <div class="trust">No obligation · valuation visit within 5 days</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 Hearthline Property Group</div>
+    <div><a href="#">Offices</a> · <a href="#">Complaints</a> · <a href="#">RLA PRS number 2041</a></div>
+    <div>Selling properly since 1998</div>
+  </div>
+</footer>
+
+<div class="lib-bar">
+  <a href="../../index.html">← Gallery</a>
+  <button id="copyPrompt" type="button">Copy prompt</button>
+</div>
+
+<script type="text/plain" id="design-prompt">Real-estate agency landing page that sells trust, not portals — the agency as the product.
+
+SYSTEM: Dark slate (#161E28 / #1E2835 panels) + copper (#C87F4F) as the single accent + warm mist (#F2F0EC) + hairline (#DDD8D0). Faces: Inter Tight bold with tight letter-spacing for display, Inter body. Radii 12–16px; soft tall shadows; copper always marks action and local pride (tags, links, agent photo rings).
+
+SECTIONS: transparent nav over the hero (white logo with copper house-mark, links, copper valuation CTA) → full-bleed photo hero with dark scrim: pill of quiet credentials ("Family-run since 1998 · 4 offices"), giant two-line headline ("Homes that hold their value."), blunt positioning ("We list fewer homes than the portals... tell you the truth about the ones you shouldn't buy"), dual CTA, and a floating glass ▶ circle ("2-min film") top-right; BELOW the hero, three white stat chips overlap the seam (18 days median / £412M sold / 98.4% of asking) → search bar: white pill-bar with labeled selects (Area / Beds / Max price) + full copper search button → listings: 3 white cards (photo with copper "NEW" tag or ink "OFFERS OVER", Inter Tight price, address, dashed-rule spec row of beds/baths/sqft) → area guides: 4 tiles with average price + honest one-liners ("flood-zone checks matter — we do them before you view") → agents on slate: 3 rows with copper-ringed portraits, partner titles, "no junior handoffs" note → valuation: INK rounded mega-card, split — left the pitch ("written by a partner, based on the last 40 real sales... honest even when it's not the number you hoped for"), right a minimal form (postcode, email, copper submit with JS success state) → slate footer with regulatory line (RLA PRS number).
+
+MOTION: 5px card lifts, chip shadow, play-button scale. The voice ("moving here means waiting for the right house, not searching") is the differentiator.
+
+ADAPT: any agency or brokerage. Keep: stat chips overlapping the hero seam, honest area-guide copy, partner-faced agents with "no handoffs", and the free-valuation mega-card as the conversion module.</script>
+
+<script>
+  const btn=document.getElementById('copyPrompt');
+  btn.addEventListener('click',async()=>{
+    const txt=document.getElementById('design-prompt').textContent.trim();
+    try{await navigator.clipboard.writeText(txt);btn.textContent='Copied ✓';}
+    catch(e){btn.textContent='Press ⌘C';}
+    setTimeout(()=>btn.textContent='Copy prompt',1800);
+  });
+</script>
+</body>
+</html>
