@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MARA VANCE — coaching for the quietly ambitious</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --mustard:#F0C42A;
+    --ink:#141310;
+    --paper:#FAF7F0;
+    --gray:#6E6A60;
+    --line:#E2DCCF;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--paper);color:var(--ink);font-family:'Inter',sans-serif;font-size:16px;line-height:1.65}
+  .display{font-family:'Archivo Black',sans-serif;font-weight:400;text-transform:uppercase;line-height:.95;letter-spacing:-.005em}
+  .serif{font-family:'Fraunces',serif;font-weight:500;line-height:1.15}
+  .serif i{font-style:italic;font-weight:400}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 44px}
+  a{color:inherit}
+
+  /* masthead */
+  .masthead{border-bottom:3px solid var(--ink)}
+  .mast-in{display:flex;justify-content:space-between;align-items:center;padding:26px 0}
+  .brand{font-family:'Archivo Black';font-size:20px;text-transform:uppercase;letter-spacing:.02em}
+  .brand em{font-family:'Fraunces';font-style:italic;font-weight:400;text-transform:none;color:var(--gray);letter-spacing:0;margin-left:12px;font-size:15px}
+  .nav{display:flex;gap:26px;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+  .nav a{text-decoration:none;color:var(--gray)}
+  .nav a:hover{color:var(--ink);border-bottom:2px solid var(--mustard)}
+  .btn{display:inline-block;background:var(--ink);color:var(--paper);font-weight:600;font-size:14.5px;padding:13px 26px;text-decoration:none;border:none;cursor:pointer;font-family:'Inter';transition:background .15s}
+  .btn:hover{background:var(--mustard);color:var(--ink)}
+  .btn.light{background:var(--mustard);color:var(--ink)}
+  .btn.light:hover{background:var(--ink);color:var(--paper)}
+
+  /* hero */
+  .hero{padding:90px 0 100px;border-bottom:1px solid var(--line)}
+  .hero-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:70px;align-items:center}
+  .kicker{font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gray);margin-bottom:26px;display:inline-flex;align-items:center;gap:10px}
+  .kicker::before{content:"";width:26px;height:2px;background:var(--mustard)}
+  .hero h1{font-size:clamp(54px,6.8vw,104px)}
+  .hero h1 .hl{background:linear-gradient(transparent 58%,var(--mustard) 58% 92%,transparent 92%)}
+  .hero h1 i{font-family:'Fraunces';font-style:italic;font-weight:400;text-transform:none;font-size:.72em;letter-spacing:0}
+  .hero p{max-width:480px;margin:28px 0 36px;color:var(--gray);font-size:17px}
+  .hero-cta{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  .hero .note{font-size:13px;color:var(--gray)}
+  .hero-photo{position:relative}
+  .hero-photo img{width:100%;height:520px;object-fit:cover;display:block;filter:saturate(.85)}
+  .hero-photo::after{content:"";position:absolute;inset:18px -18px -18px 18px;border:3px solid var(--mustard);z-index:-1}
+  .hero-photo .cap{position:absolute;left:-14px;bottom:34px;background:var(--mustard);padding:10px 16px;font-family:'Fraunces';font-style:italic;font-size:16px;color:var(--ink);transform:rotate(-2deg)}
+
+  /* the work */
+  .work{padding:100px 0;border-bottom:1px solid var(--line)}
+  .work .sec-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:46px}
+  .work h2{font-size:clamp(38px,4.6vw,62px)}
+  .work .sec-top span{font-family:'Fraunces';font-style:italic;font-size:18px;color:var(--gray)}
+  .wrow{display:grid;grid-template-columns:80px 1.2fr 1fr auto;gap:40px;padding:34px 6px;border-top:1.5px solid var(--ink);align-items:baseline}
+  .wrow:last-child{border-bottom:1.5px solid var(--ink)}
+  .wrow .n{font-family:'Archivo Black';font-size:15px;color:var(--gray)}
+  .wrow h3{font-size:clamp(24px,2.6vw,34px);font-family:'Fraunces';font-weight:500}
+  .wrow p{color:var(--gray);font-size:14.5px;max-width:420px}
+  .wrow .pr{font-family:'Archivo Black';font-size:14px;text-transform:uppercase;white-space:nowrap}
+  .wrow .pr small{display:block;font-family:'Inter';font-weight:500;font-size:11.5px;color:var(--gray);letter-spacing:.04em;margin-top:4px;text-transform:none}
+
+  /* quote */
+  .quote{background:var(--mustard);padding:100px 0}
+  .quote blockquote{font-family:'Fraunces';font-weight:500;font-style:italic;font-size:clamp(28px,3.6vw,48px);max-width:900px;margin:0 auto;line-height:1.3;text-align:center}
+  .quote cite{display:block;text-align:center;margin-top:30px;font-style:normal;font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#4A3E08}
+
+  /* about */
+  .about{padding:110px 0;border-bottom:1px solid var(--line)}
+  .about-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:80px;align-items:center}
+  .about img{width:100%;height:480px;object-fit:cover;display:block;filter:saturate(.8)}
+  .about h2{font-size:clamp(34px,4vw,54px);margin-bottom:24px}
+  .about p{color:var(--gray);margin-bottom:18px;max-width:520px}
+  .cred{list-style:none;margin-top:26px}
+  .cred li{padding:10px 0;font-size:14px;font-weight:600;border-bottom:1px dashed var(--line);display:flex;justify-content:space-between;gap:20px}
+  .cred li span{color:var(--gray);font-weight:400}
+
+  /* programs detail */
+  .detail{padding:100px 0}
+  .d-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:50px}
+  .d-card{background:#fff;border:1.5px solid var(--ink);padding:36px 30px;transition:transform .18s,box-shadow .18s}
+  .d-card:hover{transform:translate(-4px,-4px);box-shadow:7px 7px 0 var(--mustard)}
+  .d-card .t{font-family:'Archivo Black';font-size:13px;text-transform:uppercase;color:var(--gray);letter-spacing:.1em}
+  .d-card h3{font-family:'Fraunces';font-weight:500;font-size:26px;margin:14px 0 12px}
+  .d-card p{font-size:14.5px;color:var(--gray);margin-bottom:20px}
+  .d-card .meta{font-size:12.5px;font-weight:600;letter-spacing:.06em;border-top:1px solid var(--line);padding-top:16px;display:flex;justify-content:space-between}
+
+  /* cta */
+  .end{background:var(--ink);color:var(--paper);padding:110px 0;text-align:center}
+  .end h2{font-size:clamp(40px,5.4vw,76px)}
+  .end h2 i{font-family:'Fraunces';font-style:italic;font-weight:400;text-transform:none;color:var(--mustard)}
+  .end p{color:#B8B4A8;max-width:440px;margin:22px auto 40px}
+  .end .btn.light{padding:18px 40px;font-size:16px}
+
+  footer{padding:40px 0;font-size:13px;color:var(--gray)}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
+  footer a{text-decoration:none}
+  footer a:hover{color:var(--ink)}
+
+  /* library bar */
+  .lib-bar{position:fixed;right:22px;bottom:22px;z-index:99;display:flex;gap:10px}
+  .lib-bar a,.lib-bar button{font-family:'Inter',sans-serif;font-weight:600;font-size:13px;padding:12px 18px;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer;text-decoration:none}
+  .lib-bar button{background:var(--mustard)}
+
+  @media(max-width:1000px){
+    .hero-grid,.about-grid{grid-template-columns:1fr;gap:50px}
+    .wrow{grid-template-columns:50px 1fr;row-gap:8px}
+    .wrow p,.wrow .pr{grid-column:2}
+    .d-grid{grid-template-columns:1fr}
+    .nav{display:none}
+    .hero-photo img{height:400px}
+  }
+  @media(max-width:620px){
+    .wrap{padding:0 22px}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap masthead">
+  <div class="mast-in">
+    <div class="brand">Mara Vance<em>coach</em></div>
+    <nav class="nav">
+      <a href="#work">The work</a>
+      <a href="#about">About</a>
+      <a href="#detail">Ways in</a>
+    </nav>
+    <a class="btn" href="#end">Book a call</a>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="kicker">Coaching for the quietly ambitious</span>
+      <h1 class="display">Live your<br><span class="hl"><i>one</i></span> life<br>on purpose.</h1>
+      <p>You're not lost — you're over-committed to a version of success you never chose. Twelve weeks with me and you'll have a plan that's actually yours, and the receipts to prove it.</p>
+      <div class="hero-cta">
+        <a class="btn light" href="#end">Book a free 20-min call</a>
+        <span class="note">Tuesdays &amp; Thursdays only</span>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <img src="https://picsum.photos/seed/mara-hero/900/1100" alt="Mara Vance">
+      <div class="cap">that's me, mid-question</div>
+    </div>
+  </div>
+</section>
+
+<section class="work" id="work">
+  <div class="wrap">
+    <div class="sec-top">
+      <h2 class="display">The work</h2>
+      <span>three ways clients arrive, none of them vague</span>
+    </div>
+    <div class="wrow">
+      <div class="n">01</div>
+      <h3>Clarity intensive</h3>
+      <p>One day, one decision. We map the thing you've been circling for a year and you leave with it decided.</p>
+      <div class="pr">£480<small>single day · remote or Copenhagen</small></div>
+    </div>
+    <div class="wrow">
+      <div class="n">02</div>
+      <h3>The season</h3>
+      <p>Twelve weeks of structured change — fortnightly sessions, written briefs between them, one honest metric.</p>
+      <div class="pr">£2,400<small>per season · most clients start here</small></div>
+    </div>
+    <div class="wrow">
+      <div class="n">03</div>
+      <h3>Team sessions</h3>
+      <p>For leadership groups that keep having the same meeting. Half-day formats, real agendas, follow-through.</p>
+      <div class="pr">from £1,800<small>half day · up to 8 people</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="quote">
+  <div class="wrap">
+    <blockquote>“I came for a career decision and left with a different definition of enough. Six months on, I still use the brief she wrote.”</blockquote>
+    <cite>— Jonas K. · product lead · Season client, 2025</cite>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <img src="https://picsum.photos/seed/mara-about/860/960" alt="">
+    <div>
+      <span class="kicker">About Mara</span>
+      <h2 class="serif">Ten years in strategy. <i>Now I ask the questions your board won't.</i></h2>
+      <p>I spent a decade as a strategy director watching capable people build careers they didn't want, politely. In 2019 I retrained as a coach — the work is different, the honesty isn't.</p>
+      <p>My method is unromantic: structured conversations, written briefs, and one metric per season. No vision boards. If you want someone to tell you to quit your job and open a bakery, I'll ask you to price the sourdough first.</p>
+      <ul class="cred">
+        <li>ICF PCC certified <span>2019 · renewed 2025</span></li>
+        <li>240+ clients coached <span>strategy, founder, leadership</span></li>
+        <li>Former strategy director <span>media &amp; consumer tech</span></li>
+        <li>Supervision <span>monthly, never skipped</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="detail" id="detail">
+  <div class="wrap">
+    <div class="sec-top">
+      <h2 class="display">What a season includes</h2>
+      <span>the honest inventory</span>
+    </div>
+    <div class="d-grid">
+      <div class="d-card">
+        <div class="t">Sessions</div>
+        <h3>Six real conversations</h3>
+        <p>Fortnightly, 75 minutes, video or Copenhagen studio. Recorded if you want; the notes are yours either way.</p>
+        <div class="meta"><span>75 min × 6</span><span>fortnightly</span></div>
+      </div>
+      <div class="d-card">
+        <div class="t">Between</div>
+        <h3>Written briefs, not homework</h3>
+        <p>After each session you get a one-page brief: what we decided, what you're testing, what would change my mind.</p>
+        <div class="meta"><span>1 page</span><span>every session</span></div>
+      </div>
+      <div class="d-card">
+        <div class="t">Proof</div>
+        <h3>One honest metric</h3>
+        <p>We pick a single measure at kickoff — decisions made, hours reclaimed, hard conversations had — and we count it.</p>
+        <div class="meta"><span>your call</span><span>reviewed week 12</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="end" id="end">
+  <div class="wrap">
+    <h2 class="display">The calendar opens <i>Mondays, 9am.</i></h2>
+    <p>Twenty free minutes, no forms beyond your email. We'll both know inside twenty minutes whether it's a fit.</p>
+    <a class="btn light" href="#">Book a free call</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 Mara Vance Coaching</div>
+    <div>Copenhagen &amp; remote</div>
+    <div><a href="#">Newsletter</a> · <a href="#">LinkedIn</a> · <a href="#">Ethics</a></div>
+  </div>
+</footer>
+
+<div class="lib-bar">
+  <a href="../../index.html">← Gallery</a>
+  <button id="copyPrompt" type="button">Copy prompt</button>
+</div>
+
+<script type="text/plain" id="design-prompt">Editorial personal-brand page for a coach / consultant — reads like a serious magazine profile, not a funnel.
+
+SYSTEM: Warm paper (#FAF7F0) + ink (#141310) + mustard yellow (#F0C42A) used exactly three ways: the highlighter-swipe in the headline, the offset photo frame, and the full-bleed quote band. Faces: Archivo Black for uppercase display, Fraunces (serif with italic) for human asides and titles, Inter for body. Hard 3px ink rule under the masthead; 1.5px ink rules structure the "work" list; hairlines elsewhere. Photos slightly desaturated; mustard offset-frame trick (pseudo-element border shifted behind the photo).
+
+SECTIONS: masthead (Archivo Black name + small italic serif "coach", uppercase nav, ink CTA button that turns mustard on hover) → split hero: eyebrow with a mustard dash, giant uppercase headline where ONE word sits on a mustard highlighter swipe and another is set in italic serif lowercase (contrast of shout + whisper), honest subcopy with a specific promise ("you'll have a plan that's actually yours, and the receipts"), CTA + availability micro-note ("Tuesdays & Thursdays only"); right = portrait with the mustard offset frame and a rotated italic caption chip ("that's me, mid-question") → THE WORK: numbered editorial rows separated by 1.5px ink rules (number, serif title, honest description, bold price + tiny context line) → full-bleed mustard quote band: large italic serif testimonial with an uppercase specific citation → about split: photo + "Ten years in strategy. Now I ask the questions your board won't." + anti-hype copy ("No vision boards... I'll ask you to price the sourdough first") + dashed-rule credentials list → season detail: 3 bordered white cards that offset-shadow in mustard on hover (Sessions / Between / Proof) → ink closing band: "The calendar opens Mondays, 9am." with the day in mustard italic + scarcity-by-process CTA → paper footer.
+
+MOTION: card hover = hard mustard shadow; links underline. The page's confidence is in the copy specifics, not animation.
+
+ADAPT: any coach, advisor, or principal-led consultancy. Keep: highlighter word in the display headline, numbered editorial service rows with real prices, the anti-romance copy voice, and the availability note ("opens Mondays") as the scarcity device.</script>
+
+<script>
+  const btn=document.getElementById('copyPrompt');
+  btn.addEventListener('click',async()=>{
+    const txt=document.getElementById('design-prompt').textContent.trim();
+    try{await navigator.clipboard.writeText(txt);btn.textContent='Copied ✓';}
+    catch(e){btn.textContent='Press ⌘C';}
+    setTimeout(()=>btn.textContent='Copy prompt',1800);
+  });
+</script>
+</body>
+</html>

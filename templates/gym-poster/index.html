@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IRONLINE — Strength studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#0C0C0C;
+    --acid:#D9F522;
+    --white:#F4F4F0;
+    --gray:#8B8B85;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--black);color:var(--white);font-family:'Inter',sans-serif;font-size:16px;line-height:1.6;overflow-x:clip}
+  html{overflow-x:clip}
+  .display{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;line-height:.94;letter-spacing:.01em}
+  .wrap{max-width:1300px;margin:0 auto;padding:0 44px}
+  a{color:inherit}
+  img{display:block}
+
+  /* topbar */
+  .topbar{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:1px solid #1F1F1D}
+  .logo{font-family:'Anton';font-size:22px;letter-spacing:.04em;text-transform:uppercase}
+  .logo .ac{color:var(--acid)}
+  .nav{display:flex;gap:30px;font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+  .nav a{text-decoration:none;color:var(--gray)}
+  .nav a:hover{color:var(--acid)}
+  .btn{display:inline-block;background:var(--acid);color:var(--black);font-family:'Anton';font-size:15px;letter-spacing:.06em;text-transform:uppercase;padding:15px 32px;text-decoration:none;border:none;cursor:pointer;font-family:'Anton';transition:transform .12s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn.ghost{background:transparent;color:var(--white);border:2px solid #33332F}
+  .btn.ghost:hover{border-color:var(--acid);color:var(--acid)}
+
+  /* hero */
+  .hero{padding:80px 0 90px;display:grid;grid-template-columns:1.25fr 1fr;gap:60px;align-items:center}
+  .hero h1{font-size:clamp(58px,7.6vw,124px)}
+  .hero h1 .ac{color:var(--acid)}
+  .hero p{color:var(--gray);max-width:440px;margin:28px 0 38px;font-size:16.5px}
+  .hero .cta{display:flex;gap:14px;flex-wrap:wrap}
+  .hero .pics{display:grid;grid-template-rows:1fr 1fr;gap:14px;height:520px}
+  .hero .pics img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.15) brightness(.9);border:1px solid #26262C}
+  .hero .pics img:hover{filter:none}
+
+  /* stats */
+  .stats{border-top:1px solid #1F1F1D;border-bottom:1px solid #1F1F1D;padding:34px 0}
+  .stats .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+  .stats div{font-family:'Anton';font-size:15px;letter-spacing:.1em;text-transform:uppercase}
+  .stats b{color:var(--acid);font-size:26px;margin-right:10px;vertical-align:-2px}
+
+  /* programs */
+  .programs{padding:100px 0}
+  .sec-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:50px}
+  .sec-head h2{font-size:clamp(40px,5vw,68px)}
+  .sec-head span{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gray)}
+  .prog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .prog{border:1px solid #26262C;background:#121210;padding:36px 32px;position:relative;transition:border-color .15s,transform .15s}
+  .prog:hover{border-color:var(--acid);transform:translateY(-4px)}
+  .prog .lv{font-family:'Anton';font-size:13px;letter-spacing:.14em;color:var(--acid);text-transform:uppercase}
+  .prog h3{font-family:'Anton';font-size:30px;text-transform:uppercase;margin:14px 0 12px}
+  .prog>p{color:var(--gray);font-size:14.5px;margin-bottom:22px;min-height:66px}
+  .prog ul{list-style:none;margin-bottom:26px}
+  .prog li{padding:10px 0;border-top:1px solid #222220;font-size:14px;font-weight:500;display:flex;justify-content:space-between}
+  .prog li span{color:var(--gray);font-size:12.5px}
+  .prog .pr{font-family:'Anton';font-size:24px;color:var(--acid);margin-bottom:22px}
+  .prog .pr small{font-family:'Inter';font-size:12px;color:var(--gray);letter-spacing:.06em}
+  .prog .btn{width:100%;text-align:center}
+
+  /* coaches */
+  .coaches{padding:80px 0;background:#101010;border-top:1px solid #1F1F1D;border-bottom:1px solid #1F1F1D}
+  .coach-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:46px}
+  .coach{position:relative}
+  .coach img{width:100%;height:300px;object-fit:cover;filter:grayscale(1) contrast(1.1)}
+  .coach:hover img{filter:none}
+  .coach .tag{position:absolute;left:0;bottom:0;background:var(--acid);color:var(--black);font-family:'Anton';font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:9px 14px}
+  .coach .tag small{display:block;font-family:'Inter';font-weight:600;font-size:10px;letter-spacing:.12em}
+
+  /* timetable */
+  .timetable{padding:90px 0}
+  .tt-row{display:grid;grid-template-columns:130px 1fr 200px 120px;gap:26px;padding:18px 8px;border-bottom:1px solid #1F1F1D;font-size:14.5px;align-items:center}
+  .tt-row.head{color:var(--gray);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;border-bottom:2px solid #33332F}
+  .tt-row .cl{font-family:'Anton';font-size:17px;text-transform:uppercase}
+  .tt-row .co{color:var(--gray)}
+  .tt-row .lv{color:var(--acid);font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;text-align:right}
+
+  /* pricing */
+  .pricing{padding:100px 0;background:var(--acid);color:var(--black)}
+  .price-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:52px}
+  .plan{background:var(--black);color:var(--white);padding:44px 40px;display:flex;flex-direction:column}
+  .plan .nm{font-family:'Anton';font-size:16px;letter-spacing:.1em;text-transform:uppercase;color:var(--acid)}
+  .plan .amt{font-family:'Anton';font-size:64px;margin:16px 0 2px}
+  .plan .amt small{font-family:'Inter';font-size:14px;color:var(--gray);font-weight:500}
+  .plan ul{list-style:none;margin:24px 0 32px}
+  .plan li{padding:10px 0;border-bottom:1px solid #26262C;font-size:14.5px;color:#C9C9C2}
+  .plan .btn{margin-top:auto}
+  .pricing h2{font-size:clamp(38px,4.6vw,64px);color:var(--black)}
+  .pricing .sub{color:#3A3D1A;margin-top:10px;font-weight:600;max-width:520px}
+
+  /* cta */
+  .endband{padding:110px 0;text-align:center}
+  .endband h2{font-size:clamp(48px,7vw,100px)}
+  .endband h2 .ac{color:var(--acid)}
+  .endband p{color:var(--gray);max-width:420px;margin:20px auto 36px}
+
+  footer{border-top:1px solid #1F1F1D;padding:30px 0;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gray)}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  footer a{text-decoration:none}
+  footer a:hover{color:var(--acid)}
+
+  /* library bar */
+  .lib-bar{position:fixed;right:22px;bottom:22px;z-index:99;display:flex;gap:10px}
+  .lib-bar a,.lib-bar button{font-family:'Inter',sans-serif;font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:12px 18px;border:1px solid #33332F;background:var(--black);color:var(--white);cursor:pointer;text-decoration:none}
+  .lib-bar button{background:var(--acid);border-color:var(--acid);color:var(--black)}
+
+  @media(max-width:1000px){
+    .hero{grid-template-columns:1fr}
+    .hero .pics{height:380px}
+    .prog-grid,.price-grid{grid-template-columns:1fr}
+    .coach-grid{grid-template-columns:1fr 1fr}
+    .tt-row{grid-template-columns:90px 1fr;row-gap:4px}
+    .tt-row .co,.tt-row .lv{grid-column:2}
+    .tt-row .lv{text-align:left}
+    .nav{display:none}
+  }
+  @media(max-width:620px){
+    .wrap{padding:0 22px}
+    .coach-grid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="topbar">
+    <div class="logo">Iron<span class="ac">line</span></div>
+    <nav class="nav">
+      <a href="#programs">Programs</a>
+      <a href="#coaches">Coaches</a>
+      <a href="#join">Pricing</a>
+    </nav>
+    <a class="btn" href="#join">Start trial</a>
+  </div>
+</div>
+
+<section class="hero">
+  <div>
+    <h1 class="display">Stop planning.<br><span class="ac">Start</span><br>lifting.</h1>
+    <p>A strength studio, not a leisure centre. Barbells, coaches who count your reps, and a floor that runs at 6am the same way it runs at 9pm.</p>
+    <div class="cta">
+      <a class="btn" href="#join">Claim free week</a>
+      <a class="btn ghost" href="#programs">See programs ↓</a>
+    </div>
+  </div>
+  <div class="pics">
+    <img src="https://picsum.photos/seed/iron-h1/900/560" alt="">
+    <img src="https://picsum.photos/seed/iron-h2/900/560" alt="">
+  </div>
+</section>
+
+<div class="stats">
+  <div class="wrap">
+    <div><b>14</b> years on the same floor</div>
+    <div><b>912</b> members, 84% stay a year</div>
+    <div><b>12</b> coaches, zero desk trainers</div>
+    <div><b>05:30</b> doors open — every day</div>
+  </div>
+</div>
+
+<section class="programs" id="programs">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="display">Pick your program</h2>
+      <span>Coach-led · capped at 12 per class</span>
+    </div>
+    <div class="prog-grid">
+      <div class="prog">
+        <div class="lv">Level 01</div>
+        <h3>Barbell 101</h3>
+        <p>Squat, hinge, press, carry. Eight weeks to a barbell you trust.</p>
+        <ul>
+          <li>3 coached sessions / week <span>55 min</span></li>
+          <li>Technique video review <span>weekly</span></li>
+          <li>Open-floor access <span>included</span></li>
+        </ul>
+        <div class="pr">£89<small>/month</small></div>
+        <a class="btn" href="#join">Start 101</a>
+      </div>
+      <div class="prog">
+        <div class="lv">Level 02</div>
+        <h3>Hybrid Engine</h3>
+        <p>Strength plus a motor. Barbell work and conditioning without the junk miles.</p>
+        <ul>
+          <li>4 coached sessions / week <span>60 min</span></li>
+          <li>Heart-rate zones set <span>per athlete</span></li>
+          <li>Sauna + recovery room <span>included</span></li>
+        </ul>
+        <div class="pr">£119<small>/month</small></div>
+        <a class="btn" href="#join">Start Hybrid</a>
+      </div>
+      <div class="prog">
+        <div class="lv">Level 03</div>
+        <h3>Comp Prep</h3>
+        <p>For a platform: powerlifting or strongman. Peaked, weighed, and coached to the bar.</p>
+        <ul>
+          <li>5 sessions / week <span>90 min</span></li>
+          <li>Meet-day handling <span>included</span></li>
+          <li>Nutrition periodisation <span>included</span></li>
+        </ul>
+        <div class="pr">£169<small>/month</small></div>
+        <a class="btn" href="#join">Talk to a coach</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="coaches" id="coaches">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="display">The coaches</h2>
+      <span>Every rep counted · every program written for you</span>
+    </div>
+    <div class="coach-grid">
+      <div class="coach"><img src="https://picsum.photos/seed/iron-c1/520/600" alt=""><div class="tag">Dana Kim<small>Head coach · 11 yrs</small></div></div>
+      <div class="coach"><img src="https://picsum.photos/seed/iron-c2/520/600" alt=""><div class="tag">Marcus Bell<small>Powerlifting · 3 national records</small></div></div>
+      <div class="coach"><img src="https://picsum.photos/seed/iron-c3/520/600" alt=""><div class="tag">Sofia Reyes<small>Hybrid · ex-national rower</small></div></div>
+      <div class="coach"><img src="https://picsum.photos/seed/iron-c4/520/600" alt=""><div class="tag">Joe Okafor<small>Strongman · 2× regional champ</small></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="timetable">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="display">This week on the floor</h2>
+      <span>Full timetable in the member app</span>
+    </div>
+    <div class="tt-row head"><div>Time</div><div>Class</div><div>Coach</div><div style="text-align:right">Spots</div></div>
+    <div class="tt-row"><div class="cl">06:00</div><div>Barbell 101 — squat focus</div><div class="co">Dana Kim</div><div class="lv">4 left</div></div>
+    <div class="tt-row"><div class="cl">07:15</div><div>Hybrid Engine — engine day</div><div class="co">Sofia Reyes</div><div class="lv">2 left</div></div>
+    <div class="tt-row"><div class="cl">12:15</div><div>Lunch press club</div><div class="co">Marcus Bell</div><div class="lv">6 left</div></div>
+    <div class="tt-row"><div class="cl">17:45</div><div>Comp Prep — open platform night</div><div class="co">Joe Okafor</div><div class="lv">waitlist</div></div>
+    <div class="tt-row"><div class="cl">19:00</div><div>Barbell 101 — hinge focus</div><div class="co">Dana Kim</div><div class="lv">5 left</div></div>
+  </div>
+</section>
+
+<section class="pricing" id="join">
+  <div class="wrap">
+    <h2 class="display">One price. Everything on the floor.</h2>
+    <p class="sub">No sign-up fee, no lock-in, cancel any month. Your first week is free and coached — not a self-guided tour.</p>
+    <div class="price-grid">
+      <div class="plan">
+        <div class="nm">Monthly</div>
+        <div class="amt">£89<small>/mo</small></div>
+        <ul>
+          <li>All coached classes</li>
+          <li>Open floor 05:30–22:00</li>
+          <li>Program review every 8 weeks</li>
+          <li>Pause up to 2 months a year</li>
+        </ul>
+        <a class="btn" href="#">Start with a free week</a>
+      </div>
+      <div class="plan">
+        <div class="nm">Annual — 2 months free</div>
+        <div class="amt">£890<small>/yr</small></div>
+        <ul>
+          <li>Everything in Monthly</li>
+          <li>One 1-on-1 session a month</li>
+          <li>Guest passes ×6</li>
+          <li>Comp-day coaching included</li>
+        </ul>
+        <a class="btn" href="#">Go annual</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="endband">
+  <div class="wrap">
+    <h2 class="display">The bar doesn't care<br>how you <span class="ac">feel.</span></h2>
+    <p>It goes up or it doesn't. First week free, coached, no card taken.</p>
+    <a class="btn" href="#join">Claim free week</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 Ironline Strength Studio</div>
+    <div>Unit 9, Ironworks Yard</div>
+    <div><a href="#">Instagram</a> · <a href="#">Programs</a> · <a href="#">Contact</a></div>
+  </div>
+</footer>
+
+<div class="lib-bar">
+  <a href="../../index.html">← Gallery</a>
+  <button id="copyPrompt" type="button">Copy prompt</button>
+</div>
+
+<script type="text/plain" id="design-prompt">Gym / strength-studio landing page that reads like a lifting poster, not a spa brochure.
+
+SYSTEM: Near-black (#0C0C0C) + acid yellow (#D9F522) + off-white (#F4F4F0) + warm gray. Display: Anton condensed uppercase everywhere headlines appear. Body: Inter. The acid yellow is the ONLY color and it always means action: prices, CTAs, stats numbers, hover accents, coach name tags. Photos are grayscale with hard contrast and gain color on hover. One-pixel warm-gray borders structure the dark sections; no shadows, no radii.
+
+SECTIONS: black topbar (logo with acid suffix, uppercase tracked nav, acid Anton CTA) → split hero: giant three-line Anton headline ("STOP PLANNING. / START / LIFTING.") with the verb in acid, blunt subcopy ("a strength studio, not a leisure centre"), acid + ghost CTAs; right = stacked grayscale photo tiles → stats strip between hairlines: Anton numbers in acid with blunt labels ("912 members, 84% stay a year") → programs: 3 dark bordered cards that gain acid borders on hover; each has a LEVEL tag (01/02/03), Anton title, honest description, spec list (sessions/week + duration as two-column rows), acid price, full-width acid button → coaches: 4-up grayscale portraits with acid name tags bottom-left (name + credential line, e.g. "3 national records") → timetable: hairline rows (Anton time, class, coach, acid spots-left column with "waitlist") → pricing on a FULL ACID section: black intro type on yellow, then two black plan cards inside it (acid plan names, huge Anton prices, gray feature lists) → dark closing band: giant two-line headline with the punchline word in acid ("The bar doesn't care how you feel.") + no-card-needed CTA → micro footer.
+
+MOTION: grayscale→color photo hovers, 4px card lifts, button translateY-2. Zero animation elsewhere — the yellow does the moving.
+
+ADAPT: any gym, combat sport, or performance brand. Keep: acid-as-action color discipline, blunt copy tone ("no desk trainers", "cancel any month"), LEVEL-tagged programs, and the inverted pricing section on the full acid background.</script>
+
+<script>
+  const btn=document.getElementById('copyPrompt');
+  btn.addEventListener('click',async()=>{
+    const txt=document.getElementById('design-prompt').textContent.trim();
+    try{await navigator.clipboard.writeText(txt);btn.textContent='Copied ✓';}
+    catch(e){btn.textContent='Press ⌘C';}
+    setTimeout(()=>btn.textContent='Copy prompt',1800);
+  });
+</script>
+</body>
+</html>
