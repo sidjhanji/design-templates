@@ -1,0 +1,11 @@
+# Design prompt — MARA VANCE — coaching for the quietly ambitious
+
+Editorial personal-brand page for a coach / consultant — reads like a serious magazine profile, not a funnel.
+
+SYSTEM: Warm paper (#FAF7F0) + ink (#141310) + mustard yellow (#F0C42A) used exactly three ways: the highlighter-swipe in the headline, the offset photo frame, and the full-bleed quote band. Faces: Archivo Black for uppercase display, Fraunces (serif with italic) for human asides and titles, Inter for body. Hard 3px ink rule under the masthead; 1.5px ink rules structure the "work" list; hairlines elsewhere. Photos slightly desaturated; mustard offset-frame trick (pseudo-element border shifted behind the photo).
+
+SECTIONS: masthead (Archivo Black name + small italic serif "coach", uppercase nav, ink CTA button that turns mustard on hover) → split hero: eyebrow with a mustard dash, giant uppercase headline where ONE word sits on a mustard highlighter swipe and another is set in italic serif lowercase (contrast of shout + whisper), honest subcopy with a specific promise ("you'll have a plan that's actually yours, and the receipts"), CTA + availability micro-note ("Tuesdays & Thursdays only"); right = portrait with the mustard offset frame and a rotated italic caption chip ("that's me, mid-question") → THE WORK: numbered editorial rows separated by 1.5px ink rules (number, serif title, honest description, bold price + tiny context line) → full-bleed mustard quote band: large italic serif testimonial with an uppercase specific citation → about split: photo + "Ten years in strategy. Now I ask the questions your board won't." + anti-hype copy ("No vision boards... I'll ask you to price the sourdough first") + dashed-rule credentials list → season detail: 3 bordered white cards that offset-shadow in mustard on hover (Sessions / Between / Proof) → ink closing band: "The calendar opens Mondays, 9am." with the day in mustard italic + scarcity-by-process CTA → paper footer.
+
+MOTION: card hover = hard mustard shadow; links underline. The page's confidence is in the copy specifics, not animation.
+
+ADAPT: any coach, advisor, or principal-led consultancy. Keep: highlighter word in the display headline, numbered editorial service rows with real prices, the anti-romance copy voice, and the availability note ("opens Mondays") as the scarcity device.

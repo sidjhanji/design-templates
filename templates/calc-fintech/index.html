@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NUMA — calculators that close</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0D1117;
+    --panel:#151B23;
+    --panel2:#1A212B;
+    --line:#243040;
+    --blue:#4D9FFF;
+    --mint:#3DDC97;
+    --text:#DCE6F2;
+    --dim:#8A99AB;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;font-size:16px;line-height:1.6}
+  .tight{font-family:'Inter Tight',sans-serif;font-weight:700;letter-spacing:-.025em;line-height:1.06}
+  .mono{font-family:'JetBrains Mono',monospace}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 44px}
+  a{color:inherit}
+
+  /* topbar */
+  .topbar{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:1px solid var(--line)}
+  .logo{display:flex;align-items:center;gap:11px;font-family:'Inter Tight';font-weight:700;font-size:19px}
+  .logo .m{width:32px;height:32px;border-radius:9px;background:var(--blue);display:grid;place-items:center;color:#06121F;font-family:'JetBrains Mono';font-weight:700;font-size:16px}
+  .nav{display:flex;gap:28px;font-size:14px;color:var(--dim)}
+  .nav a{text-decoration:none}
+  .nav a:hover{color:var(--text)}
+  .btn{display:inline-block;background:var(--blue);color:#06121F;font-family:'JetBrains Mono';font-weight:700;font-size:14px;padding:13px 24px;border-radius:9px;text-decoration:none;border:none;cursor:pointer;font-family:'JetBrains Mono';transition:filter .15s}
+  .btn:hover{filter:brightness(1.12)}
+  .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+  .btn.ghost:hover{border-color:var(--blue);color:var(--blue)}
+
+  /* hero */
+  .hero{padding:80px 0 90px;display:grid;grid-template-columns:1fr 1.05fr;gap:70px;align-items:center}
+  .hero .lbl{font-family:'JetBrains Mono';font-size:12.5px;color:var(--mint);border:1px solid var(--line);border-radius:999px;padding:7px 14px;display:inline-block;margin-bottom:26px;background:var(--panel)}
+  .hero h1{font-size:clamp(42px,4.8vw,68px);margin-bottom:22px}
+  .hero h1 .b{color:var(--blue)}
+  .hero p{color:var(--dim);max-width:440px;margin-bottom:36px}
+  .hero .cta{display:flex;gap:14px;flex-wrap:wrap}
+
+  /* the widget */
+  .calc{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:34px 36px;box-shadow:0 40px 80px rgba(0,0,0,.45)}
+  .calc .ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
+  .calc .ch b{font-family:'JetBrains Mono';font-size:13px;letter-spacing:.08em;color:var(--dim)}
+  .calc .ch .live{font-size:11px;color:var(--mint);font-weight:700}
+  .calc .ch .live::before{content:"● ";animation:pulse 1.8s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  .field{margin-bottom:26px}
+  .field .fr{display:flex;justify-content:space-between;margin-bottom:10px}
+  .field label{font-size:13px;font-weight:600;color:var(--dim);letter-spacing:.04em}
+  .field .val{font-family:'JetBrains Mono';font-weight:700;font-size:16px;color:var(--text)}
+  input[type=range]{width:100%;-webkit-appearance:none;appearance:none;height:6px;border-radius:4px;background:linear-gradient(to right,var(--blue) 0%,var(--blue) var(--fill,50%),var(--line) var(--fill,50%));outline:none}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;border:6px solid var(--blue);cursor:pointer}
+  .out{border-top:1px dashed var(--line);padding-top:24px;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:16px;margin-top:6px}
+  .out .cell b{display:block;font-family:'JetBrains Mono';font-weight:700;font-size:26px;color:var(--blue);white-space:nowrap}
+  .out .cell.lead b{color:var(--mint);font-size:30px}
+  .out .cell span{font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+  .out .cta-cell{grid-column:1/-1;display:flex;gap:12px;margin-top:10px}
+  .out .cta-cell .btn{flex:1;text-align:center}
+  .out .cta-cell .btn.ghost{flex:0 0 auto}
+
+  /* trust */
+  .trust{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--panel)}
+  .trust .wrap{display:flex;justify-content:space-between;gap:30px;padding:20px 44px;flex-wrap:wrap}
+  .trust span{font-family:'JetBrains Mono';font-size:12.5px;color:var(--dim)}
+  .trust b{color:var(--text);font-weight:500}
+
+  /* stats */
+  .stats{padding:100px 0}
+  .sec-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:56px}
+  .sec-head h2{font-size:clamp(30px,3.6vw,46px);max-width:560px}
+  .sec-head .mono{font-size:12.5px;color:var(--mint)}
+  .st-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .st{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:34px 32px;transition:border-color .15s}
+  .st:hover{border-color:var(--blue)}
+  .st .n{font-family:'JetBrains Mono';font-weight:700;font-size:44px;color:var(--blue)}
+  .st:nth-child(2) .n{color:var(--mint)}
+  .st:nth-child(3) .n{color:#E8B04B}
+  .st h3{font-size:16.5px;font-weight:600;margin:14px 0 8px}
+  .st p{font-size:14px;color:var(--dim)}
+
+  /* catalog */
+  .catalog{padding:90px 0;background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:50px}
+  .cat{background:var(--bg);border:1px solid var(--line);border-radius:13px;padding:28px 26px;transition:border-color .15s,transform .15s}
+  .cat:hover{border-color:var(--mint);transform:translateY(-3px)}
+  .cat .ic{font-family:'JetBrains Mono';font-weight:700;color:var(--mint);font-size:13px;margin-bottom:14px}
+  .cat h3{font-size:17px;font-weight:600;margin-bottom:8px}
+  .cat p{font-size:13.5px;color:var(--dim)}
+  .cat p code{font-family:'JetBrains Mono';font-size:12px;color:var(--blue)}
+
+  /* embed */
+  .embed{padding:100px 0}
+  .embed .wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:70px;align-items:center}
+  .embed h2{font-size:clamp(30px,3.6vw,46px);margin-bottom:20px}
+  .embed p{color:var(--dim);max-width:420px;margin-bottom:32px}
+  .codebox{background:var(--panel);border:1px solid var(--line);border-radius:13px;overflow:hidden}
+  .codebox .cb{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);font-family:'JetBrains Mono';font-size:12px;color:var(--dim)}
+  .codebox .cb button{background:none;border:1px solid var(--line);border-radius:6px;color:var(--blue);font-family:'JetBrains Mono';font-size:11px;padding:6px 12px;cursor:pointer}
+  .codebox pre{padding:22px;font-family:'JetBrains Mono';font-size:13px;line-height:1.8;color:var(--text);overflow-x:auto}
+  .codebox .tg{color:var(--blue)}
+  .codebox .at{color:#E8B04B}
+  .codebox .cm{color:#5A6B7D}
+
+  /* pricing */
+  .pricing{padding:90px 0 110px}
+  .p-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:50px}
+  .plan{border:1px solid var(--line);border-radius:15px;padding:40px 38px;background:var(--panel)}
+  .plan.hot{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue), 0 30px 60px rgba(77,159,255,.1)}
+  .plan .nm{font-family:'JetBrains Mono';font-size:13px;letter-spacing:.12em;color:var(--dim)}
+  .plan.hot .nm{color:var(--blue)}
+  .plan .amt{font-family:'Inter Tight';font-weight:700;font-size:52px;margin:18px 0 4px}
+  .plan .amt small{font-size:15px;color:var(--dim);font-weight:500;font-family:'Inter'}
+  .plan ul{list-style:none;margin:26px 0 30px}
+  .plan li{padding:10px 0 10px 26px;font-size:14.5px;color:#B9C4D0;border-top:1px dashed var(--line);position:relative}
+  .plan li::before{content:"✓";position:absolute;left:2px;color:var(--mint);font-weight:700}
+  .plan .btn{width:100%;text-align:center}
+
+  footer{border-top:1px solid var(--line);padding:40px 0;font-size:13px;color:var(--dim)}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  footer a{text-decoration:none}
+  footer a:hover{color:var(--text)}
+
+  /* library bar */
+  .lib-bar{position:fixed;right:22px;bottom:22px;z-index:99;display:flex;gap:10px}
+  .lib-bar a,.lib-bar button{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:12.5px;padding:12px 18px;border:1px solid var(--line);background:var(--panel);color:var(--text);cursor:pointer;text-decoration:none;border-radius:9px}
+  .lib-bar button{background:var(--blue);border-color:var(--blue);color:#06121F}
+
+  @media(max-width:1020px){
+    .hero{grid-template-columns:1fr}
+    .st-grid,.cat-grid{grid-template-columns:1fr}
+    .p-grid,.embed .wrap{grid-template-columns:1fr}
+    .out{grid-template-columns:1fr 1fr}
+    .nav{display:none}
+    .trust .wrap{flex-direction:column;gap:8px}
+  }
+  @media(max-width:620px){
+    .wrap{padding:0 22px}
+    .out{grid-template-columns:1fr 1fr}
+    .out .cta-cell{flex-direction:column}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="topbar">
+    <div class="logo"><span class="m">∑</span> numa</div>
+    <nav class="nav">
+      <a href="#stats">Why it converts</a>
+      <a href="#catalog">Calculators</a>
+      <a href="#embed">Embed</a>
+    </nav>
+    <div style="display:flex;gap:12px">
+      <a class="btn ghost" href="#">Sign in</a>
+      <a class="btn" href="#pricing">Try free</a>
+    </div>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="wrap" style="display:grid;grid-template-columns:inherit;gap:inherit;align-items:inherit">
+    <div>
+      <span class="lbl">live widget · try it — it's the product</span>
+      <h1 class="tight">The calculator<br>that <span class="b">closes</span> the deal.</h1>
+      <p>NUMA calculators sit on your pricing page, answer the question before sales does, and hand you the lead with the numbers attached. The widget on the right is real — drag it.</p>
+      <div class="cta">
+        <a class="btn" href="#embed">Embed in 2 minutes</a>
+        <a class="btn ghost" href="#stats">See the numbers ↓</a>
+      </div>
+    </div>
+    <div class="calc" id="calc">
+      <div class="ch"><b>NUMA · LOAN</b><span class="live">LIVE</span></div>
+      <div class="field">
+        <div class="fr"><label>Amount</label><span class="val" id="vAmt">$25,000</span></div>
+        <input type="range" id="rAmt" min="5000" max="100000" step="1000" value="25000">
+      </div>
+      <div class="field">
+        <div class="fr"><label>APR</label><span class="val" id="vApr">7.9%</span></div>
+        <input type="range" id="rApr" min="3" max="18" step="0.1" value="7.9">
+      </div>
+      <div class="field">
+        <div class="fr"><label>Term</label><span class="val" id="vTerm">36 months</span></div>
+        <input type="range" id="rTerm" min="6" max="60" step="3" value="36">
+      </div>
+      <div class="out">
+        <div class="cell lead"><b id="oMonthly">$780.21</b><span>monthly payment</span></div>
+        <div class="cell"><b id="oTotal">$28,087</b><span>total repaid</span></div>
+        <div class="cell"><b id="oInterest">$3,087</b><span>total interest</span></div>
+        <div class="cta-cell">
+          <a class="btn" href="#">Get this rate →</a>
+          <a class="btn ghost" href="#">Save quote</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="trust">
+  <div class="wrap">
+    <span>Embedded on <b>3,400+ sites</b></span>
+    <span><b>No cookies</b> · runs client-side</span>
+    <span><b>WCAG 2.2 AA</b> accessible</span>
+    <span>Loads in <b>11kb</b>, no layout shift</span>
+  </div>
+</div>
+
+<section class="stats" id="stats">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="tight">Why a calculator outsells a pricing table.</h2>
+      <span class="mono">// measured across 41M sessions</span>
+    </div>
+    <div class="st-grid">
+      <div class="st">
+        <div class="n">2.3×</div>
+        <h3>Lead capture vs static pricing</h3>
+        <p>Visitors who complete a calculation convert to enquiries at 2.3× the rate of those who bounce off a pricing table.</p>
+      </div>
+      <div class="st">
+        <div class="n">41s</div>
+        <h3>Average time in the widget</h3>
+        <p>Dragging sliders is engagement. Forty-one seconds is longer than most visitors spend on an entire pricing page.</p>
+      </div>
+      <div class="st">
+        <div class="n">18%</div>
+        <h3>Quote completion rate</h3>
+        <p>And every completed quote arrives in your CRM with amount, term, and rate — sales calls start mid-conversation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="catalog" id="catalog">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="tight">Twelve calculators. Same 11kb widget.</h2>
+      <span class="mono">// all client-side · zero cookies</span>
+    </div>
+    <div class="cat-grid">
+      <div class="cat"><div class="ic">01 / LEND</div><h3>Loan &amp; payment</h3><p>Monthly payment from <code>P·r / (1−(1+r)^−n)</code> — the one you just used.</p></div>
+      <div class="cat"><div class="ic">02 / SAVE</div><h3>Savings goal</h3><p>Backwards-solving compound growth: "save this much monthly to hit X by Y."</p></div>
+      <div class="cat"><div class="ic">03 / ROI</div><h3>ROI &amp; payback</h3><p>Pays-for-itself date from cost and monthly savings. B2B's favourite slide.</p></div>
+      <div class="cat"><div class="ic">04 / PROPERTY</div><h3>Rent vs buy</h3><p>Breakeven year from price, rent, rate, and the fees everyone forgets.</p></div>
+      <div class="cat"><div class="ic">05 / FREELANCE</div><h3>Freelance rate</h3><p>Target salary → hourly rate after tax, holidays, and the unpaid admin.</p></div>
+      <div class="cat"><div class="ic">06 / SAAS</div><h3>Plan fit</h3><p>Usage sliders → recommended plan. Kills the pricing-page email thread.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="embed" id="embed">
+  <div class="wrap">
+    <div>
+      <h2 class="tight">Paste one line. Get the widget.</h2>
+      <p>No build step, no design system to appease — the widget inherits your CSS variables and renders where you put it. Lead events stream to your webhook or CRM.</p>
+      <a class="btn" href="#">Create my widget</a>
+    </div>
+    <div class="codebox">
+      <div class="cb"><span>your pricing page</span><button id="copyEmbed">copy</button></div>
+      <pre><span class="cm">&lt;!-- drop above the fold --&gt;</span>
+<span class="tg">&lt;script</span> <span class="at">src</span>=<span style="color:#3DDC97">"https://cdn.numa.example/w.js"</span>
+        <span class="at">data-calc</span>=<span style="color:#3DDC97">"loan"</span>
+        <span class="at">data-accent</span>=<span style="color:#3DDC97">"#4D9FFF"</span>
+        <span class="at">data-webhook</span>=<span style="color:#3DDC97">"https://yourapp.io/leads"</span><span class="tg">&gt;&lt;/script&gt;</span></pre>
+    </div>
+  </div>
+</section>
+
+<section class="pricing" id="pricing">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="tight">Free until it earns.</h2>
+      <span class="mono">// priced per completed quote, never per view</span>
+    </div>
+    <div class="p-grid">
+      <div class="plan">
+        <div class="nm">SELF-SERVE</div>
+        <div class="amt">$0<small> forever</small></div>
+        <ul>
+          <li>All 12 calculators, NUMA badge</li>
+          <li>100 completed quotes / month</li>
+          <li>Webhook or Zapier delivery</li>
+        </ul>
+        <a class="btn ghost" href="#">Start free</a>
+      </div>
+      <div class="plan hot">
+        <div class="nm">PRO — FOR TEAMS SELLING ON NUMBERS</div>
+        <div class="amt">$49<small>/mo</small></div>
+        <ul>
+          <li>White-label, your fonts &amp; tokens</li>
+          <li>Unlimited quotes + PDF quote links</li>
+          <li>CRM sync (HubSpot, Pipedrive, Salesforce)</li>
+          <li>Custom formulas, versioned</li>
+        </ul>
+        <a class="btn" href="#">Start 14-day trial</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="mono">© 2026 NUMA Labs</div>
+    <div><a href="#">Docs</a> · <a href="#">Changelog</a> · <a href="#">Status</a> · <a href="#">Privacy</a></div>
+    <div class="mono">built client-side, always</div>
+  </div>
+</footer>
+
+<div class="lib-bar">
+  <a href="../../index.html">← Gallery</a>
+  <button id="copyPrompt" type="button">Copy prompt</button>
+</div>
+
+<script type="text/plain" id="design-prompt">Interactive fintech/devtool SaaS page where the HERO IS THE PRODUCT — a working calculator.
+
+SYSTEM: Dark slate-navy (#0D1117 / #151B23 panels) + hairlines (#243040) + two syntax accents: electric blue (#4D9FFF) for primary actions and mint (#3DDC97) for results/good states. Faces: Inter Tight bold for display, Inter body, JetBrains Mono for ALL numbers, labels and buttons — numbers-as-identity. The hero widget casts a deep soft shadow like it's floating above the page.
+
+SECTIONS: mono topbar (∑ glyph logo, links, blue CTA + ghost sign-in) → split hero: left = a mono pill that says "live widget · try it — it's the product", two-line headline with the verb in blue, honest subcopy ("The widget on the right is real — drag it"), CTAs; right = THE CALCULATOR: panel with header (mono title + pulsing "● LIVE"), three slider fields (Amount / APR / Term) with mono values and blue-filled range tracks, then an output row — monthly payment in LARGE MINT, total repaid and total interest in blue — plus CTA pair; all computed live in JS → mono trust strip between hairlines (3,400+ sites · no cookies · WCAG AA · 11kb) → stats: 3 cards with huge mono numerals in three accent colors, each answering "why a calculator outsells a pricing table" (2.3× leads, 41s engagement, 18% quote completion) → catalog on a panel band: 6 calculator-type cards with mono index tags ("01 / LEND"), plain-English descriptions that INCLUDE the formula in code → embed section: split with a real syntax-highlighted one-line <script> embed snippet in a terminal-styled codebox with a working copy button → pricing: 2 plans, PRO highlighted by a blue double-ring; "priced per completed quote, never per view" → hairline footer.
+
+MOTION: pulsing LIVE dot, slider thumbs dragging with live mono output recompute, hover border-colors. The interaction is the demo; nothing decorative moves.
+
+ADAPT: any tool whose value is a number (loan, insurance, ROI, salary, energy savings). Keep: hero-as-working-widget, mono-for-numbers typography, the "try it, it's the product" pill, and formula-in-description cards.</script>
+
+<script>
+  const btn=document.getElementById('copyPrompt');
+  btn.addEventListener('click',async()=>{
+    const txt=document.getElementById('design-prompt').textContent.trim();
+    try{await navigator.clipboard.writeText(txt);btn.textContent='Copied ✓';}
+    catch(e){btn.textContent='Press ⌘C';}
+    setTimeout(()=>btn.textContent='Copy prompt',1800);
+  });
+  document.getElementById('copyEmbed').addEventListener('click',async(e)=>{
+    try{await navigator.clipboard.writeText('<script src="https://cdn.numa.example/w.js" data-calc="loan"><\/script>');e.target.textContent='copied ✓';}
+    catch(err){e.target.textContent='⌘C';}
+    setTimeout(()=>e.target.textContent='copy',1500);
+  });
+  const $=id=>document.getElementById(id);
+  const fmt=n=>'$'+n.toLocaleString('en-US',{maximumFractionDigits:0});
+  function calc(){
+    const P=+$('rAmt').value, apr=+$('rApr').value, n=+$('rTerm').value;
+    const r=apr/1200;
+    const m=r===0?P/n:P*r/(1-Math.pow(1+r,-n));
+    const total=m*n;
+    $('vAmt').textContent=fmt(P);
+    $('vApr').textContent=apr.toFixed(1)+'%';
+    $('vTerm').textContent=n+' months';
+    $('oMonthly').textContent='$'+m.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+    $('oTotal').textContent=fmt(Math.round(total));
+    $('oInterest').textContent=fmt(Math.round(total-P));
+    const set=(el)=>{const pc=(el.value-el.min)/(el.max-el.min)*100;el.style.setProperty('--fill',pc+'%');};
+    ['rAmt','rApr','rTerm'].forEach(id=>set($(id)));
+  }
+  ['rAmt','rApr','rTerm'].forEach(id=>$(id).addEventListener('input',calc));
+  calc();
+</script>
+</body>
+</html>

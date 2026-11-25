@@ -1,0 +1,11 @@
+# Design prompt — TERRAFIRM — community reforestation
+
+Nonprofit / charity landing page built like documentary photojournalism — radical transparency as the fundraising engine.
+
+SYSTEM: Warm paper (#F7F5EF) + ink (#1D241C) + leaf green (#3E6B4A / deep #2C5138) + one warm red (#D64533) reserved exclusively for donate actions. Faces: Fraunces serif for display and mission statements (italics for warmth), Inter for body. Full-bleed photography with heavy scrims; white cards with hairlines; leaf-green as section inversions. No decorations — the photos and the numbers ARE the design.
+
+SECTIONS: simple topbar (leaf-shaped logo mark, plain links, red pill donate CTA) → full-bleed photo hero with scrim: tracked eyebrow with a glowing dot ("Community reforestation · East Africa & Brazil"), giant serif headline with an italic word ("Plant the forest back."), the honesty positioning ("We don't drop seedlings from drones... publish every number — including the dead ones"), red CTA priced in trees ("Plant 10 trees — €12"), vertical scroll cue → THE HONEST PITCH: a single huge serif paragraph with italic green emphasis — the differentiator as one sentence ("Most tree-planting counts seeds in the ground. We count trees alive at year three.") → deep-green numbers band: 4 serif numerals with tracked labels, one being the uncomfortable metric (87% survival; €0.86 of every euro) → programs: 3 white photo cards with serif titles + honest links → field notes on INK: two wide documentary photos with green caption bars carrying direct quotes AND a failure ("One plot failed at 41%. We published that too.") → THE DONATE MODULE: a big bordered white card, split — left copy ("Your €12 becomes ten trees we can name" + transparency assurances), right a one-time/monthly toggle + 3 selectable impact tiers (€12/€60/€600, each stating exactly what it buys, red buttons that ink when selected; tier selection via JS) → deep-green footer with an italic serif closing line and the transparency figure repeated.
+
+MOTION: card lifts on hover, tier select re-colors. The radical candor does the persuading.
+
+ADAPT: any cause-driven org. Keep: the "honest pitch" single-sentence mission, one negative metric published alongside the good ones, documentary quotes including a failure, and the priced-in-outcome donate tiers.

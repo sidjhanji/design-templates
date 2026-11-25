@@ -1,6 +1,6 @@
 # The Layout Library
 
-Twelve original landing-page **design systems** — each a complete, self-contained HTML template plus the **AI-ready design prompt** that regenerates its grammar for any brand.
+Twenty-one original landing-page **design systems** — each a complete, self-contained HTML template plus the **AI-ready design prompt** that regenerates its grammar for any brand.
 
 Built on one idea, learned from studying the best template libraries: the value of a design isn't its pixels, it's its **constraints** — 2–3 colors, one display face + one body face, one metaphor, one repeating section skeleton. Every template here encodes those constraints, and its `prompt.md` spells them out so any AI coding tool (or human) can rebuild the same grammar with different tokens and copy.
 
@@ -22,6 +22,15 @@ Built on one idea, learned from studying the best template libraries: the value 
 | [Terminal Devtool](templates/terminal-devtool/) | Dev tools | Typed terminal hero, syntax-color discipline, log-row console |
 | [Warm Bakery](templates/warm-bakery/) | Local business | Arch photos, hard butter shadows, honest-funny microcopy |
 | [Fashion Drop Editorial](templates/fashion-editorial/) | Commerce (drops) | 290px solid/outline/accent type stack, boxed live countdown |
+| [Summit Conference](templates/summit-conference/) | Events | Fact-first ticker, speaker wall, unrecorded "dark stage", hot pink tier |
+| [Gym Power Poster](templates/gym-poster/) | Fitness | Acid-on-black poster, LEVEL-tagged programs, inverted pricing |
+| [Coach Editorial Brand](templates/coach-editorial/) | Coaching | Magazine-style personal brand, numbered services, mustard highlighter |
+| [UGC Scrapbook](templates/ugc-scrapbook/) | Creator | Polaroid collage, tape + handwriting, public rate card |
+| [Architect Quiet Grid](templates/architect-grid/) | Architecture | Minimal asymmetric grid, ink opinions band, project-count scarcity |
+| [Real-Estate Trust Hero](templates/estate-hero/) | Real estate | Stat chips over hero seam, honest area guides, valuation mega-card |
+| [NGO Documentary](templates/ngo-documentary/) | Nonprofit | Photojournalism layout, published failures, outcome-priced tiers |
+| [Japanese Vertical Type](templates/yakitori-vertical/) | Restaurant | Vertical-rl JP typography, hanko seal, hairline menu rows |
+| [Calculator Fintech](templates/calc-fintech/) | Fintech | Hero IS a working calculator, mono numbers, live JS outputs |
 
 ## How to use
 

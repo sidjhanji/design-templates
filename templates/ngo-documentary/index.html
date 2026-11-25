@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TERRAFIRM — community reforestation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F7F5EF;
+    --ink:#1D241C;
+    --leaf:#3E6B4A;
+    --leaf2:#2C5138;
+    --red:#D64533;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--paper);color:var(--ink);font-family:'Inter',sans-serif;font-size:16px;line-height:1.65}
+  .serif{font-family:'Fraunces',serif;font-weight:500;line-height:1.1;letter-spacing:-.01em}
+  .serif i{font-style:italic;font-weight:400;color:var(--leaf)}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 44px}
+  a{color:inherit}
+
+  /* topbar */
+  .topbar{display:flex;justify-content:space-between;align-items:center;padding:24px 0}
+  .logo{display:flex;align-items:center;gap:11px;font-family:'Fraunces';font-weight:600;font-size:21px}
+  .logo .leaf{width:34px;height:34px;background:var(--leaf);color:#fff;border-radius:50% 50% 50% 6px;display:grid;place-items:center;font-size:15px}
+  .nav{display:flex;gap:28px;font-size:14px;font-weight:500}
+  .nav a{text-decoration:none;color:#4A5248}
+  .nav a:hover{color:var(--ink);border-bottom:2px solid var(--leaf)}
+  .btn{display:inline-block;background:var(--red);color:#fff;font-weight:700;font-size:15px;padding:14px 28px;border-radius:999px;text-decoration:none;border:none;cursor:pointer;font-family:inherit;transition:filter .15s,transform .15s}
+  .btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+  .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink);border-radius:999px}
+  .btn.ghost:hover{background:var(--ink);color:#fff}
+
+  /* hero */
+  .hero{position:relative;min-height:92vh;display:flex;align-items:flex-end;overflow:hidden}
+  .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .hero .scrim{position:absolute;inset:0;background:linear-gradient(to top,rgba(29,36,28,.94) 10%,rgba(29,36,28,.45) 50%,rgba(29,36,28,.25))}
+  .hero-in{position:relative;z-index:2;width:100%;padding-bottom:80px}
+  .hero .eyebrow{display:inline-flex;align-items:center;gap:10px;color:#D9E4D6;font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;margin-bottom:24px}
+  .hero .eyebrow::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--leaf);box-shadow:0 0 0 4px rgba(62,107,74,.3)}
+  .hero h1{font-size:clamp(52px,7vw,104px);color:#fff;max-width:860px;margin-bottom:24px}
+  .hero p{color:rgba(255,255,255,.82);max-width:520px;margin-bottom:38px;font-size:17px}
+  .hero .cta{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  .hero .cue{position:absolute;right:44px;bottom:80px;color:rgba(255,255,255,.7);font-size:11px;letter-spacing:.3em;text-transform:uppercase;writing-mode:vertical-rl}
+
+  /* mission */
+  .mission{padding:120px 0;border-bottom:1px solid #D9D4C6}
+  .mission .wrap{max-width:1000px}
+  .mission .lbl{font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--leaf);margin-bottom:30px;display:block}
+  .mission p{font-family:'Fraunces';font-weight:500;font-size:clamp(26px,3.2vw,42px);line-height:1.35}
+  .mission p em{font-style:italic;color:var(--leaf)}
+
+  /* numbers */
+  .numbers{background:var(--leaf2);color:#fff;padding:70px 0}
+  .numbers .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:40px;text-align:center}
+  .numbers .n{font-family:'Fraunces';font-weight:600;font-size:clamp(40px,4.4vw,58px)}
+  .numbers .l{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#BFDCBB;margin-top:8px}
+
+  /* programs */
+  .programs{padding:110px 0}
+  .sec-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:50px}
+  .sec-head h2{font-size:clamp(32px,4vw,52px)}
+  .sec-head span{font-family:'Fraunces';font-style:italic;font-size:18px;color:#5A6357}
+  .pg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .pg{background:#fff;border:1px solid #E3DFD2;overflow:hidden;transition:transform .2s,box-shadow .2s}
+  .pg:hover{transform:translateY(-5px);box-shadow:0 22px 44px rgba(29,36,28,.1)}
+  .pg img{width:100%;height:220px;object-fit:cover;display:block;filter:saturate(.9)}
+  .pg .b{padding:26px 26px 30px}
+  .pg h3{font-family:'Fraunces';font-weight:500;font-size:24px;margin-bottom:10px}
+  .pg p{font-size:14.5px;color:#5A6357;margin-bottom:18px}
+  .pg .ln{font-size:13.5px;font-weight:700;color:var(--leaf);text-decoration:none;border-bottom:2px solid var(--leaf);padding-bottom:2px}
+  .pg .ln:hover{color:var(--ink);border-color:var(--ink)}
+
+  /* field notes */
+  .notes{background:var(--ink);color:#fff;padding:100px 0}
+  .notes .sec-head h2{color:#fff}
+  .notes .sec-head span{color:#9AA898}
+  .n-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .n-card{position:relative}
+  .n-card img{width:100%;height:380px;object-fit:cover;display:block;filter:saturate(.85) contrast(1.02)}
+  .n-card .bar{position:absolute;left:0;bottom:0;background:var(--leaf);color:#fff;padding:14px 20px;font-family:'Fraunces';font-style:italic;font-size:17px;max-width:85%}
+
+  /* donate */
+  .donate{padding:110px 0}
+  .d-wrap{background:#fff;border:1.5px solid var(--ink);border-radius:26px;padding:60px;display:grid;grid-template-columns:1fr 1.1fr;gap:70px;align-items:center}
+  .d-copy h2{font-size:clamp(32px,3.8vw,50px);margin-bottom:20px}
+  .d-copy p{color:#5A6357;max-width:420px;margin-bottom:24px}
+  .d-copy .assure{display:flex;gap:10px;align-items:center;font-size:13.5px;font-weight:600;color:var(--leaf)}
+  .d-copy .assure::before{content:"✓";font-weight:800}
+  .tiers{display:grid;gap:14px}
+  .tier{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;border:1.5px solid #E3DFD2;border-radius:16px;padding:20px 24px;cursor:pointer;transition:border-color .15s,background .15s}
+  .tier:hover{border-color:var(--leaf)}
+  .tier.on{border-color:var(--leaf);background:#F1F6EE}
+  .tier .amt{font-family:'Fraunces';font-weight:600;font-size:26px;color:var(--leaf);min-width:74px}
+  .tier .d b{display:block;font-size:15px}
+  .tier .d small{color:#5A6357;font-size:13px}
+  .tier .rd{background:var(--red);color:#fff;font-weight:700;font-size:13px;padding:10px 18px;border-radius:999px;border:none}
+  .tier.on .rd{background:var(--ink)}
+  .donate .monthly{display:flex;justify-content:flex-end;gap:0;margin-bottom:18px;border:1.5px solid var(--ink);border-radius:999px;width:max-content;overflow:hidden}
+  .donate .monthly button{border:none;background:#fff;padding:9px 18px;font-weight:700;font-size:12.5px;letter-spacing:.06em;cursor:pointer;font-family:'Inter'}
+  .donate .monthly button.on{background:var(--ink);color:#fff}
+
+  footer{background:var(--leaf2);color:#DCE8DA;padding:60px 0 36px}
+  footer .big{font-family:'Fraunces';font-style:italic;font-size:clamp(26px,3.2vw,42px);margin-bottom:44px}
+  footer .row{display:flex;justify-content:space-between;font-size:13px;color:#9FBF9C;flex-wrap:wrap;gap:14px}
+  footer a{color:#DCE8DA;text-decoration:none}
+  footer a:hover{color:#fff}
+
+  /* library bar */
+  .lib-bar{position:fixed;right:22px;bottom:22px;z-index:99;display:flex;gap:10px}
+  .lib-bar a,.lib-bar button{font-family:'Inter',sans-serif;font-weight:600;font-size:13px;padding:12px 18px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;text-decoration:none;border-radius:999px}
+  .lib-bar button{background:var(--red);border-color:var(--red);color:#fff}
+
+  @media(max-width:1000px){
+    .pg-grid,.n-grid{grid-template-columns:1fr}
+    .d-wrap{grid-template-columns:1fr;padding:36px;gap:40px}
+    .numbers .wrap{grid-template-columns:1fr 1fr;gap:30px}
+    .nav{display:none}
+    .hero .cue{display:none}
+  }
+  @media(max-width:620px){
+    .wrap{padding:0 22px}
+    .numbers .wrap{grid-template-columns:1fr 1fr}
+    .tier{grid-template-columns:auto 1fr;row-gap:8px}
+    .tier .rd{grid-column:1/-1;justify-self:start}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="topbar">
+    <div class="logo"><span class="leaf">❧</span> Terrafirm</div>
+    <nav class="nav">
+      <a href="#programs">Programs</a>
+      <a href="#notes">Field notes</a>
+      <a href="#donate">Where money goes</a>
+    </nav>
+    <a class="btn" href="#donate">Plant trees</a>
+  </div>
+</div>
+
+<section class="hero">
+  <img src="https://picsum.photos/seed/terra-hero/1900/1200" alt="">
+  <div class="scrim"></div>
+  <div class="wrap hero-in">
+    <span class="eyebrow">Community reforestation · East Africa &amp; Brazil</span>
+    <h1 class="serif">Plant the forest <i>back.</i></h1>
+    <p>We don't drop seedlings from drones. We fund village nurseries, pay growers per surviving tree, and publish every number — including the dead ones.</p>
+    <div class="cta">
+      <a class="btn" href="#donate">Plant 10 trees — €12</a>
+      <a class="btn ghost" style="color:#fff;border-color:rgba(255,255,255,.5)" href="#programs">See how it works ↓</a>
+    </div>
+  </div>
+  <div class="cue">Scroll — numbers inside</div>
+</section>
+
+<section class="mission">
+  <div class="wrap">
+    <span class="lbl">The honest pitch</span>
+    <p>Most tree-planting counts seeds in the ground. We count <em>trees alive at year three</em> — paid for that way, audited that way, reported that way. It costs more. It actually grows a forest.</p>
+  </div>
+</section>
+
+<div class="numbers">
+  <div class="wrap">
+    <div><div class="n">1.2M</div><div class="l">Trees alive at year 3</div></div>
+    <div><div class="n">41</div><div class="l">Village nurseries funded</div></div>
+    <div><div class="n">87%</div><div class="l">3-year survival rate</div></div>
+    <div><div class="n">€0.86</div><div class="l">Of every euro to the ground</div></div>
+  </div>
+</div>
+
+<section class="programs" id="programs">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="serif">Three programs, one forest</h2>
+      <span>run with the people who live there</span>
+    </div>
+    <div class="pg-grid">
+      <div class="pg">
+        <img src="https://picsum.photos/seed/terra-p1/720/440" alt="">
+        <div class="b">
+          <h3>Village nurseries</h3>
+          <p>Native-species nurseries run by grower co-ops. Seeds collected within 15km of where they'll be planted.</p>
+          <a class="ln" href="#">How the co-ops work →</a>
+        </div>
+      </div>
+      <div class="pg">
+        <img src="https://picsum.photos/seed/terra-p2/720/440" alt="">
+        <div class="b">
+          <h3>Pay-per-surviving-tree</h3>
+          <p>Growers earn at planting, then again at year one and year three. The incentive follows the tree, not the photo op.</p>
+          <a class="ln" href="#">The payment model →</a>
+        </div>
+      </div>
+      <div class="pg">
+        <img src="https://picsum.photos/seed/terra-p3/720/440" alt="">
+        <div class="b">
+          <h3>Fire &amp; water watch</h3>
+          <p>Local ranger teams, paid year-round, with the gear they asked for — not the gear that photographs well.</p>
+          <a class="ln" href="#">Meet the rangers →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="notes" id="notes">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="serif">Field notes</h2>
+      <span>from the ground, unedited</span>
+    </div>
+    <div class="n-grid">
+      <div class="n-card"><img src="https://picsum.photos/seed/terra-n1/1000/760" alt=""><div class="bar">“The nurseries employ 34 people now. Two are my sons.” — Amina W., co-op lead, March visit</div></div>
+      <div class="n-card"><img src="https://picsum.photos/seed/terra-n2/1000/760" alt=""><div class="bar">Dry-season audit, Kenya cohort: 89% survival on the 2024 blocks. One plot failed at 41%. We published that too.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="donate" id="donate">
+  <div class="wrap">
+    <div class="d-wrap">
+      <div class="d-copy">
+        <h2 class="serif">Your €12 becomes ten trees <i>we can name.</i></h2>
+        <p>GPS plots, species lists, and survival audits — all published. If a tree you funded dies, you'll see that too, and your next euro goes to replanting it.</p>
+        <span class="assure">Annual audit published, down to failed plots</span>
+      </div>
+      <div>
+        <div class="monthly">
+          <button class="on" onclick="setMonthly(this,true)">One-time</button>
+          <button onclick="setMonthly(this,false)">Monthly</button>
+        </div>
+        <div class="tiers">
+          <div class="tier on" onclick="pick(this)">
+            <div class="amt">€12</div>
+            <div class="d"><b>10 trees planted + monitored</b><small>one seedling photo, GPS plot reference</small></div>
+            <button class="rd">Plant 10</button>
+          </div>
+          <div class="tier" onclick="pick(this)">
+            <div class="amt">€60</div>
+            <div class="d"><b>50 trees + a named grove</b><small>your name on the plot register, updates twice a year</small></div>
+            <button class="rd">Plant 50</button>
+          </div>
+          <div class="tier" onclick="pick(this)">
+            <div class="amt">€600</div>
+            <div class="d"><b>Sponsor an acre</b><small>500 trees, ranger-funded, annual audit card mailed</small></div>
+            <button class="rd">Sponsor an acre</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="big">Grow something that outlives the news cycle.</div>
+    <div class="row">
+      <div>© 2026 Terrafirm Collective · Registered charity 1184/XX</div>
+      <div><a href="#">Annual reports</a> · <a href="#">Survival data</a> · <a href="#">Contact</a></div>
+      <div>€0.86 of every €1 reaches the ground</div>
+    </div>
+  </div>
+</footer>
+
+<div class="lib-bar">
+  <a href="../../index.html">← Gallery</a>
+  <button id="copyPrompt" type="button">Copy prompt</button>
+</div>
+
+<script type="text/plain" id="design-prompt">Nonprofit / charity landing page built like documentary photojournalism — radical transparency as the fundraising engine.
+
+SYSTEM: Warm paper (#F7F5EF) + ink (#1D241C) + leaf green (#3E6B4A / deep #2C5138) + one warm red (#D64533) reserved exclusively for donate actions. Faces: Fraunces serif for display and mission statements (italics for warmth), Inter for body. Full-bleed photography with heavy scrims; white cards with hairlines; leaf-green as section inversions. No decorations — the photos and the numbers ARE the design.
+
+SECTIONS: simple topbar (leaf-shaped logo mark, plain links, red pill donate CTA) → full-bleed photo hero with scrim: tracked eyebrow with a glowing dot ("Community reforestation · East Africa & Brazil"), giant serif headline with an italic word ("Plant the forest back."), the honesty positioning ("We don't drop seedlings from drones... publish every number — including the dead ones"), red CTA priced in trees ("Plant 10 trees — €12"), vertical scroll cue → THE HONEST PITCH: a single huge serif paragraph with italic green emphasis — the differentiator as one sentence ("Most tree-planting counts seeds in the ground. We count trees alive at year three.") → deep-green numbers band: 4 serif numerals with tracked labels, one being the uncomfortable metric (87% survival; €0.86 of every euro) → programs: 3 white photo cards with serif titles + honest links → field notes on INK: two wide documentary photos with green caption bars carrying direct quotes AND a failure ("One plot failed at 41%. We published that too.") → THE DONATE MODULE: a big bordered white card, split — left copy ("Your €12 becomes ten trees we can name" + transparency assurances), right a one-time/monthly toggle + 3 selectable impact tiers (€12/€60/€600, each stating exactly what it buys, red buttons that ink when selected; tier selection via JS) → deep-green footer with an italic serif closing line and the transparency figure repeated.
+
+MOTION: card lifts on hover, tier select re-colors. The radical candor does the persuading.
+
+ADAPT: any cause-driven org. Keep: the "honest pitch" single-sentence mission, one negative metric published alongside the good ones, documentary quotes including a failure, and the priced-in-outcome donate tiers.</script>
+
+<script>
+  const btn=document.getElementById('copyPrompt');
+  btn.addEventListener('click',async()=>{
+    const txt=document.getElementById('design-prompt').textContent.trim();
+    try{await navigator.clipboard.writeText(txt);btn.textContent='Copied ✓';}
+    catch(e){btn.textContent='Press ⌘C';}
+    setTimeout(()=>btn.textContent='Copy prompt',1800);
+  });
+  function pick(el){
+    document.querySelectorAll('.tier').forEach(t=>t.classList.remove('on'));
+    el.classList.add('on');
+  }
+  function setMonthly(el,oneTime){
+    document.querySelectorAll('.monthly button').forEach(b=>b.classList.remove('on'));
+    el.classList.add('on');
+    const map=[['Plant 10','Plant 50','Sponsor an acre'],['Plant monthly','Groves monthly','Acre monthly']];
+    document.querySelectorAll('.tier .rd').forEach((b,i)=>b.textContent=map[oneTime?0:1][i]);
+  }
+</script>
+</body>
+</html>

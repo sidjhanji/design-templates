@@ -1,0 +1,11 @@
+# Design prompt — HAUS FOUR — architecture practice
+
+Quiet minimal architecture-practice portfolio — the calm end of the portfolio spectrum.
+
+SYSTEM: Warm paper (#F4F3EF) + ink (#161614) + warm gray stone (#8F8C83) + hairline (#D9D6CD). Faces: Space Grotesk for display and numbers (weight 400–700, tight letter-spacing), Inter for body. One accent-free palette — the photography IS the color. Structure: solid 1px ink rules between bands, hairlines within them, an asymmetric 12-column grid with deliberate misalignments (a tile pushed down 60–80px). Tracked uppercase 11px labels ("01 — … / 02 …") number every section. Photos sit at ~55% saturation and gain full color + 2% zoom on hover.
+
+SECTIONS: three-column topbar (left nav, letterspaced wordmark, right "Zürich · Est. 2011") → hero: section label, a large light-weight statement headline with ONE bold phrase ("age into their streets"), then a 4-fact meta row at the bottom (19 built works / 6 countries / "still four partners" / "one typology per project — no exceptions") with Space Grotesk numerals over tiny uppercase labels → projects: asymmetric grid (7/5 columns, then 4/8 with vertical offsets), each tile with a small "№ 14" index above the image, caption row above a hairline (bold name + gray specs "Zürich · 2024 · 38 units") → practice: INK band with three text columns (Approach / Materials / Delivery) written as opinions with numbers ("we take four projects a year because the fifth is where drawings start lying") → numbers strip: four Space Grotesk figures with uppercase labels → competitions list: hairline rows (year, project, status chip — "Won" gets an ink border) that indent + fill on hover → contact split: "We take on four projects a year. There is sometimes a fifth." beside hairline link rows (new projects / press / open roles) + address → micro uppercase footer.
+
+MOTION: photo desaturation→color hover, row indent hover, nothing else. Restraint is the aesthetic; the opinions are the content.
+
+ADAPT: any design-led practice (architecture, interiors, industrial design, engineering). Keep: numbered tracked section labels, asymmetric misaligned grid, the ink opinions band with specific numbers, and "we take N projects a year" as the scarcity device.

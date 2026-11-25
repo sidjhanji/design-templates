@@ -1,0 +1,11 @@
+# Design prompt — KOMORI — 炭火焼き鳥 · charcoal & quiet
+
+Japanese counter-restaurant page built around vertical typography and charcoal-dark restraint.
+
+SYSTEM: Near-black charcoal (#131110 / #1B1815 panels) + cream (#EFE6D6) + ember red (#C8402E) + muted gold (#C9A96A). Faces: Zen Old Mincho (Japanese serif) for display, headings, prices and Japanese text; Inter only for English body/labels. THE SIGNATURE DEVICE: vertical writing-mode (vertical-rl) typography — the hero headline runs top-to-bottom beside a hairline rule, a ghost vertical wordmark sits off the photo's edge, and a red hanko-style seal stamps the photo corner. Everything else is hairline-ruled dark rows; photos desaturated with warm contrast. Letter-spacing is generous (.1–.4em) — space is the luxury.
+
+SECTIONS: topbar with a bordered 串 glyph mark, gold outline RESERVE button → split hero: left = large vertical Japanese headline (one word in ember red) above a hairline, right-column English subpage ("Everything touches binchotan before it touches you."), blunt body copy ("eight-seat counter behind an unmarked door"), gold-outline CTAs; photo with vertical ghost wordmark and red seal → JP/EN marquee strip between hairlines (備長炭 · binchotan charcoal · 地鶏 · ...) with ember ◆ separators → menu as a TATELIST: full-width hairline rows, each with large JP name, small gold romaji tag, one honest sentence ("eat with your hands; we provide the towels"), Zen Old Mincho ¥ price right-aligned; a chef's-signed footnote under the list → omakase on a slightly lighter charcoal panel: giant centered JP headline with ember accent, English caption, pitch paragraph, three centered facts (¥6,800 / 90 min / 8 seats one sitting) → visit: two columns with JP+EN headings — dashed-rule hours table (Sunday-Monday: "the coals rest") and finding-the-door copy → hairline micro-footer.
+
+MOTION: the marquee scrolls slowly; everything else is stillness. Dark-on-dark, letter-spacing, and vertical type carry the entire aesthetic.
+
+ADAPT: Japanese/Asian restaurants, tea rooms, whisky bars, craft studios. Keep: vertical-rl display type with a hairline rail, the ember hanko seal, JP/EN bilingual pairing (JP display, EN explanation), and hairline menu rows with spoken-aloud menu honesty.
