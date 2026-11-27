@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SABLE — nine courses, one table</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ivory:#F5F1E8;
+    --aub:#31202F;
+    --aub2:#3E2A3C;
+    --gold:#B08D4F;
+    --ink:#241B22;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--ivory);color:var(--ink);font-family:'Inter',sans-serif;font-size:15.5px;line-height:1.7}
+  .serif{font-family:'Marcellus',serif;font-weight:400;line-height:1.15;letter-spacing:.02em}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 44px}
+  a{color:inherit}
+  .up{font-size:11px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+
+  /* topbar */
+  .topbar{text-align:center;padding:34px 0 28px;border-bottom:1px solid #DDD5C4}
+  .monogram{width:56px;height:56px;margin:0 auto 14px;border:1.5px solid var(--gold);border-radius:50%;display:grid;place-items:center;font-family:'Marcellus';font-size:22px;color:var(--aub)}
+  .topbar .name{font-family:'Marcellus';font-size:30px;letter-spacing:.34em;color:var(--aub);text-transform:uppercase;padding-left:.34em}
+  .nav{display:flex;justify-content:center;gap:34px;margin-top:18px;font-size:11px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:#6E5F6B}
+  .nav a{text-decoration:none}
+  .nav a:hover{color:var(--aub);border-bottom:1px solid var(--gold)}
+
+  /* hero */
+  .hero{text-align:center;padding:90px 0 80px;border-bottom:1px solid #DDD5C4}
+  .hero .up{display:block;margin-bottom:24px}
+  .hero h1{font-size:clamp(40px,5.4vw,72px);color:var(--aub)}
+  .hero h1 em{font-style:normal;color:var(--gold)}
+  .hero p{max-width:520px;margin:24px auto 0;color:#5E525C;font-size:15.5px}
+
+  /* menu */
+  .menu{padding:90px 0;border-bottom:1px solid #DDD5C4}
+  .menu-head{text-align:center;margin-bottom:56px}
+  .menu-head h2{font-size:clamp(28px,3.6vw,44px);color:var(--aub)}
+  .menu-head .up{display:block;margin-top:12px}
+  .course{display:grid;grid-template-columns:70px 1fr auto;gap:34px;padding:24px 6px;border-bottom:1px solid #DDD5C4;align-items:baseline}
+  .course:last-of-type{border-bottom:none}
+  .course .no{font-family:'Marcellus';font-size:22px;color:var(--gold)}
+  .course h3{font-family:'Marcellus';font-weight:400;font-size:21px;letter-spacing:.03em;color:var(--aub)}
+  .course p{font-size:13.5px;color:#6E5F6B;margin-top:4px}
+  .course .wine{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);white-space:nowrap;text-align:right}
+  .menu .note{text-align:center;margin-top:44px;font-size:12.5px;color:#6E5F6B;font-style:italic}
+
+  /* chef */
+  .chef{background:var(--aub);color:var(--ivory);padding:100px 0}
+  .chef .wrap{max-width:760px;text-align:center}
+  .chef img{width:110px;height:110px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);margin:0 auto 28px;display:block}
+  .chef blockquote{font-family:'Marcellus';font-size:clamp(21px,2.6vw,30px);line-height:1.45;color:#F0E8DC}
+  .chef cite{display:block;margin-top:26px;font-style:normal;font-size:11px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--gold)}
+
+  /* room */
+  .room{padding:90px 0;border-bottom:1px solid #DDD5C4}
+  .room-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:70px;align-items:center}
+  .room img{width:100%;height:430px;object-fit:cover;display:block;filter:saturate(.7);border:1px solid #DDD5C4}
+  .room h2{font-size:clamp(28px,3.4vw,42px);color:var(--aub);margin-bottom:20px}
+  .room p{color:#5E525C;margin-bottom:18px;max-width:420px}
+  .room .facts{list-style:none;margin-top:8px}
+  .room .facts li{padding:11px 0;border-bottom:1px dashed #DDD5C4;font-size:13.5px;display:flex;justify-content:space-between;gap:20px}
+  .room .facts li span{color:var(--gold);font-weight:600}
+
+  /* reservation */
+  .reserve{padding:100px 0;background:var(--aub2);color:var(--ivory)}
+  .r-card{max-width:720px;margin:0 auto;background:var(--ivory);color:var(--ink);padding:56px;text-align:center;border:1px solid var(--gold)}
+  .r-card h2{font-size:clamp(26px,3.2vw,40px);color:var(--aub);margin-bottom:10px}
+  .r-card .up{display:block;margin-bottom:30px;color:#8A7A45}
+  .r-row{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+  .r-chip{border:1.5px solid #D5CCBA;background:#fff;padding:12px 20px;font-size:13px;font-weight:600;cursor:pointer;border-radius:999px;font-family:'Inter';transition:all .12s;color:#4A3F48}
+  .r-chip:hover{border-color:var(--aub)}
+  .r-chip.on{background:var(--aub);color:var(--ivory);border-color:var(--aub)}
+  .r-label{font-size:10px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+  .r-btn{margin-top:26px;background:var(--aub);color:var(--ivory);border:none;font-family:'Inter';font-weight:600;font-size:14px;letter-spacing:.14em;text-transform:uppercase;padding:17px 46px;cursor:pointer;transition:background .15s}
+  .r-btn:hover{background:var(--gold);color:var(--aub)}
+  .r-card .fine{margin-top:16px;font-size:12px;color:#8A8172}
+
+  /* private + footer */
+  .private{padding:90px 0;border-bottom:1px solid #DDD5C4;text-align:center}
+  .private h2{font-size:clamp(26px,3.2vw,40px);color:var(--aub);margin-bottom:14px}
+  .private p{max-width:460px;margin:0 auto 30px;color:#5E525C}
+  .private .ln{font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--aub);text-decoration:none;border-bottom:1px solid var(--gold);padding-bottom:4px}
+  footer{padding:34px 0;font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#8A8172;text-align:center}
+  footer a{text-decoration:none;color:var(--aub)}
+  footer a:hover{color:var(--gold)}
+
+  /* library bar */
+  .lib-bar{position:fixed;right:22px;bottom:22px;z-index:99;display:flex;gap:10px}
+  .lib-bar a,.lib-bar button{font-family:'Inter',sans-serif;font-weight:600;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:12px 18px;border:1px solid var(--gold);background:var(--ivory);color:var(--aub);cursor:pointer;text-decoration:none}
+  .lib-bar button{background:var(--aub);color:var(--ivory)}
+
+  @media(max-width:900px){
+    .room-grid{grid-template-columns:1fr;gap:40px}
+    .r-card{padding:36px 24px}
+    .course{grid-template-columns:50px 1fr;row-gap:6px}
+    .course .wine{grid-column:2;text-align:left}
+    .nav{flex-wrap:wrap;gap:16px}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="topbar">
+    <div class="monogram">S</div>
+    <div class="name">Sable</div>
+    <nav class="nav">
+      <a href="#menu">The menu</a>
+      <a href="#room">The room</a>
+      <a href="#reserve">Reserve</a>
+    </nav>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="up">Fine dining · Copenhagen · est. 2016</span>
+    <h1 class="serif">Nine courses.<br>One table. <em>Eighteen seats.</em></h1>
+    <p>Sable serves a single tasting menu that changes when the market changes — usually Tuesday. There is no entrée list, no substitutions, and no rush.</p>
+  </div>
+</section>
+
+<section class="menu" id="menu">
+  <div class="wrap">
+    <div class="menu-head">
+      <h2 class="serif">This month's nine</h2>
+      <span class="up">February · written Tuesday, served until it changes</span>
+    </div>
+    <div class="course">
+      <div class="no">I</div>
+      <div><h3>Broth of toasted hay</h3><p>Dry-aged dairy cow, smoked over the farm's own hay, poured at the table.</p></div>
+      <div class="wine">riesling, 2021</div>
+    </div>
+    <div class="course">
+      <div class="no">II</div>
+      <div><h3>Oyster, elderflower, sea buckthorn</h3><p>Limfjord no. 4, dressed in nothing it didn't agree to.</p></div>
+      <div class="wine">chablis, 2022</div>
+    </div>
+    <div class="course">
+      <div class="no">III</div>
+      <div><h3>Rye bread, brown butter, smoked cod roe</h3><p>Our bread is three years old — the starter, not the loaf.</p></div>
+      <div class="wine">—</div>
+    </div>
+    <div class="course">
+      <div class="no">IV</div>
+      <div><h3>Langoustine on its own shell</h3><p>Grilled over juniper. Peel it with your hands; the towel is for your dignity.</p></div>
+      <div class="wine">champagne, blanc de blancs</div>
+    </div>
+    <div class="course">
+      <div class="no">V</div>
+      <div><h3>Celeriac baked in salt crust</h3><p>Two hours in the crust, thirty seconds of fame. Unearthed at the table.</p></div>
+      <div class="wine">jura savagnin, 2020</div>
+    </div>
+    <div class="course">
+      <div class="no">VI</div>
+      <div><h3>Monkfish, fermented white asparagus</h3><p>The asparagus is older than some of the staff's careers.</p></div>
+      <div class="wine">burgundy, 2019</div>
+    </div>
+    <div class="course">
+      <div class="no">VII</div>
+      <div><h3>Aged dairy cow, charred onion</h3><p>Forty-two days dry-aged. We serve it blue; trust us once.</p></div>
+      <div class="wine">northern rhône syrah</div>
+    </div>
+    <div class="course">
+      <div class="no">VIII</div>
+      <div><h3>Bay leaf ice, burnt honey</h3><p>The course that converted the sceptics, four years running.</p></div>
+      <div class="wine">—</div>
+    </div>
+    <div class="course">
+      <div class="no">IX</div>
+      <div><h3>Chocolate, rapeseed, flaky salt</h3><p>Dark chocolate ganache in rapeseed oil caramel. Take the last bite slowly.</p></div>
+      <div class="wine">tawny port, 20yr</div>
+    </div>
+    <div class="note">✻ &nbsp;The full menu is 2,850 kr · wine pairing 1,650 kr · juice pairing 950 kr</div>
+  </div>
+</section>
+
+<section class="chef">
+  <div class="wrap">
+    <img src="https://picsum.photos/seed/sable-chef/300/300" alt="">
+    <blockquote>“A tasting menu is a promise that tonight needs no decisions from you. We take that promise seriously — the only choice you make here is how slowly to eat.”</blockquote>
+    <cite>— Alma Skovgaard, chef &amp; owner</cite>
+  </div>
+</section>
+
+<section class="room" id="room">
+  <div class="wrap room-grid">
+    <div>
+      <h2 class="serif">The room, and the rules of the house</h2>
+      <p>One long table under low light, seated at 17:30 or 20:30 sharp — the kitchen cooks to the seating, not the clock. Dinner runs about three and a half hours.</p>
+      <p>Children over twelve are welcome. Phones on silent, photos allowed, flash never. The record plays vinyl and the staff will tell you what it is if you ask nicely.</p>
+      <ul class="facts">
+        <li>Seatings <span>17:30 &amp; 20:30</span></li>
+        <li>Duration <span>≈ 3½ hours</span></li>
+        <li>Dietaries <span>48h notice, honest limits</span></li>
+        <li>Dress <span>come as the evening, not a costume</span></li>
+      </ul>
+    </div>
+    <img src="https://picsum.photos/seed/sable-room/900/860" alt="">
+  </div>
+</section>
+
+<section class="reserve" id="reserve">
+  <div class="wrap">
+    <div class="r-card">
+      <h2 class="serif">Reserve your evening</h2>
+      <span class="up">Bookings open on the 1st for the month after next</span>
+      <div>
+        <div class="r-label">Choose a date</div>
+        <div class="r-row">
+          <button class="r-chip on" onclick="pick(this)">Fri 6 Mar</button>
+          <button class="r-chip" onclick="pick(this)">Sat 7 Mar</button>
+          <button class="r-chip" onclick="pick(this)">Thu 12 Mar</button>
+          <button class="r-chip" onclick="pick(this)">Fri 13 Mar</button>
+          <button class="r-chip" onclick="pick(this)">Sat 14 Mar</button>
+        </div>
+      </div>
+      <div>
+        <div class="r-label">Seating</div>
+        <div class="r-row">
+          <button class="r-chip on" onclick="pick(this)">17:30</button>
+          <button class="r-chip" onclick="pick(this)">20:30</button>
+        </div>
+      </div>
+      <div>
+        <div class="r-label">Guests</div>
+        <div class="r-row">
+          <button class="r-chip on" onclick="pick(this)">2</button>
+          <button class="r-chip" onclick="pick(this)">3</button>
+          <button class="r-chip" onclick="pick(this)">4</button>
+          <button class="r-chip" onclick="pick(this)">5+</button>
+        </div>
+      </div>
+      <button class="r-btn" onclick="this.textContent='Request received — we'll write back ✓'">Request this table</button>
+      <div class="fine">Requests are confirmed personally within 24 hours · card charged at the end of the evening, never before</div>
+    </div>
+  </div>
+</section>
+
+<section class="private">
+  <div class="wrap">
+    <h2 class="serif">The back room takes twelve</h2>
+    <p>For the occasions that outgrow the long table: one private seating weekly, the same nine courses, your own service team.</p>
+    <a class="ln" href="#">Enquire about the back room →</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>Groennebo 14, Copenhagen V · Wed–Sat</div>
+    <div>– <a href="#">bookings@sable.example</a> –</div>
+    <div>© 2026 Sable</div>
+  </div>
+</footer>
+
+<div class="lib-bar">
+  <a href="../../index.html">← Gallery</a>
+  <button id="copyPrompt" type="button">Copy prompt</button>
+</div>
+
+<script type="text/plain" id="design-prompt">Fine-dining tasting-menu restaurant page — quiet luxury, roman-caps elegance, one menu with no choices.
+
+SYSTEM: Warm ivory (#F5F1E8) + deep aubergine (#31202F / #3E2A3C) + gold (#B08D4F). Faces: Marcellus (roman inscription serif, letterspaced) for ALL display; Inter only for descriptions and controls. Gold is used like gilding: section labels, roman numerals, wine pairings, the monogram ring. Structure: centered composition, 1px hairlines, one aubergine inversion. Photos slightly desaturated. Tracked uppercase 11px labels (.26em) are the house style.
+
+SECTIONS: centered topbar — gold-ring monogram "S", wide-letterspaced SERIF wordmark, thin uppercase nav → centered hero: tracked label, giant serif headline with one gold-italic phrase ("Nine courses. One table. Eighteen seats."), honest positioning ("no entrée list, no substitutions, no rush") → THE MENU: serif section head + dated label ("written Tuesday, served until it changes"), then nine hairline course rows — ROMAN NUMERAL I–IX in gold, Marcellus dish name, one witty-sincere description ("the towel is for your dignity"), right-aligned tiny uppercase wine pairing; prices as a centered italic footnote line → chef inversion on aubergine: round gold-ringed portrait, large serif quote about the promise of the menu, tracked gold citation → the room: split layout (photo + prose "and the rules of the house" + dashed-rule fact rows: seatings / duration / dietaries / dress) → RESERVATION MODULE: an ivory card with gold border floating on the aubergine section; serif title, "bookings open on the 1st" label, then THREE chip-selector groups (date / seating / guests) — pill chips that fill aubergine when selected (JS) — full-width aubergine request button with JS confirmation, and a fine-print line with human terms ("card charged at the end of the evening, never before") → private dining: centered serif invitation → hairline footer with address between dashes.
+
+MOTION: chip selection state only. Elegance = restraint + the roman numerals.
+
+ADAPT: tasting-menu restaurants, chef's tables, wine bars, supper clubs. Keep: roman-numeral course rows with wine pairings, the inversion chef quote, chip-based reservation card, and copy that states the house rules plainly.</script>
+
+<script>
+  const btn=document.getElementById('copyPrompt');
+  btn.addEventListener('click',async()=>{
+    const txt=document.getElementById('design-prompt').textContent.trim();
+    try{await navigator.clipboard.writeText(txt);btn.textContent='Copied ✓';}
+    catch(e){btn.textContent='Press ⌘C';}
+    setTimeout(()=>btn.textContent='Copy prompt',1800);
+  });
+  function pick(el){
+    el.parentElement.querySelectorAll('.r-chip').forEach(c=>c.classList.remove('on'));
+    el.classList.add('on');
+  }
+</script>
+</body>
+</html>
