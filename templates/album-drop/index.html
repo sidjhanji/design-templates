@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VELVET STATIC — NEON HYMNAL, out now</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#0B090D;
+    --panel:#151017;
+    --red:#FF2E4C;
+    --text:#F2EEF4;
+    --dim:#9A93A3;
+    --line:#2A2430;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--black);color:var(--text);font-family:'Inter',sans-serif;font-size:16px;line-height:1.6;overflow-x:clip}
+  html{overflow-x:clip}
+  .black{font-family:'Archivo Black',sans-serif;font-weight:400;text-transform:uppercase;line-height:.9;letter-spacing:-.005em}
+  .wrap{max-width:1300px;margin:0 auto;padding:0 44px}
+  a{color:inherit}
+
+  /* topbar */
+  .topbar{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:1px solid var(--line)}
+  .logo{font-family:'Archivo Black';font-size:16px;letter-spacing:.06em;text-transform:uppercase}
+  .logo span{color:var(--red)}
+  .nav{display:flex;gap:26px;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+  .nav a{text-decoration:none}
+  .nav a:hover{color:var(--red)}
+  .btn{display:inline-block;background:var(--red);color:#fff;font-family:'Archivo Black';font-size:13px;text-transform:uppercase;padding:15px 30px;text-decoration:none;border:none;cursor:pointer;font-family:'Archivo Black';transition:transform .12s}
+  .btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 rgba(255,46,76,.35)}
+  .btn.ghost{background:transparent;color:var(--text);border:2px solid var(--line)}
+  .btn.ghost:hover{border-color:var(--red);color:var(--red);box-shadow:none}
+
+  /* hero */
+  .hero{position:relative;min-height:92vh;display:grid;place-items:center;overflow:hidden;text-align:center}
+  .hero .art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(1.4) contrast(1.1) brightness(.5);transform:scale(1.04)}
+  .hero .veil{position:absolute;inset:0;background:radial-gradient(90% 70% at 50% 60%,rgba(11,9,13,.25),rgba(11,9,13,.9))}
+  .hero-in{position:relative;z-index:2;padding:120px 0 90px}
+  .hero .out{display:inline-block;background:var(--red);color:#fff;font-family:'Archivo Black';font-size:13px;letter-spacing:.14em;text-transform:uppercase;padding:10px 20px;margin-bottom:34px;transform:rotate(-2deg)}
+  .hero h1{font-size:clamp(56px,9vw,150px);color:#fff;text-shadow:0 6px 40px rgba(0,0,0,.6)}
+  .hero h1 .ln2{display:block;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.85);font-size:.72em;margin-top:8px}
+  .hero .listen{display:flex;gap:12px;justify-content:center;margin-top:44px;flex-wrap:wrap}
+  .listen .lbtn{display:inline-flex;align-items:center;gap:9px;border:1.5px solid rgba(255,255,255,.35);color:#fff;font-family:'Inter Tight';font-weight:600;font-size:13.5px;letter-spacing:.08em;text-transform:uppercase;padding:13px 22px;text-decoration:none;transition:border-color .15s,color .15s}
+  .listen .lbtn:hover{border-color:var(--red);color:var(--red)}
+
+  /* tracklist */
+  .tracks{padding:100px 0;border-bottom:1px solid var(--line)}
+  .sec-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:40px}
+  .sec-head h2{font-size:clamp(32px,4vw,52px)}
+  .sec-head span{font-family:'Inter Tight';font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+  .tr-row{display:grid;grid-template-columns:60px 1fr 110px 70px;gap:26px;padding:17px 10px;border-bottom:1px solid var(--line);font-family:'Inter Tight';font-weight:600;font-size:16px;align-items:center;transition:background .12s,color .12s;cursor:pointer}
+  .tr-row .no{font-family:'Archivo Black';font-size:13px;color:var(--dim)}
+  .tr-row .dur{font-family:'Inter';font-weight:500;font-size:13px;color:var(--dim);text-align:right}
+  .tr-row .tag{font-size:10px;font-weight:700;letter-spacing:.14em;color:var(--red);text-transform:uppercase}
+  .tr-row:hover{background:var(--panel);color:var(--red)}
+  .tr-row:hover .no{color:var(--red)}
+  .tr-note{margin-top:22px;font-size:12px;color:var(--dim);font-family:'JetBrains Mono',monospace}
+
+  /* tour */
+  .tour{padding:100px 0;border-bottom:1px solid var(--line);background:var(--panel)}
+  .t-row{display:grid;grid-template-columns:150px 1fr auto;gap:34px;padding:22px 10px;border-bottom:1px solid var(--line);align-items:center}
+  .t-row .dt{font-family:'Archivo Black';font-size:15px;color:var(--red);text-transform:uppercase}
+  .t-row .ct b{font-family:'Inter Tight';font-weight:700;font-size:19px;display:block}
+  .t-row .ct span{font-size:13px;color:var(--dim)}
+  .t-row .tk{border:1.5px solid var(--line);color:var(--text);font-family:'Inter Tight';font-weight:600;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:11px 20px;text-decoration:none;transition:border-color .15s,color .15s}
+  .t-row .tk:hover{border-color:var(--red);color:var(--red)}
+  .t-row .tk.sold{color:#57505E;border-color:#2A2430;cursor:not-allowed}
+
+  /* vinyl module */
+  .vinyl{padding:110px 0}
+  .v-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+  .v-stage{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:70px;display:grid;place-items:center;position:relative;overflow:hidden}
+  .disc{width:330px;height:330px;border-radius:50%;position:relative;
+    background:repeating-radial-gradient(circle at 50% 50%, #191216 0 2px, #100B0E 2px 5px);
+    border:1px solid #332B38;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+  .v-stage:hover .disc{transform:rotate(200deg)}
+  .disc::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 20deg,var(--red) 0 40deg,#7A1E30 40deg 90deg,var(--red) 90deg 120deg,#40121F 120deg 180deg,var(--red) 180deg 210deg,#7A1E30 210deg 300deg,var(--red) 300deg 340deg,#40121F 340deg);opacity:.9;
+    -webkit-mask:radial-gradient(circle,transparent 0 34%,#000 34.5%);mask:radial-gradient(circle,transparent 0 34%,#000 34.5%)}
+  .disc::after{content:"";position:absolute;inset:38%;border-radius:50%;background:var(--black);border:1px solid #332B38}
+  .disc .lbl{position:absolute;inset:39.5%;border-radius:50%;display:grid;place-items:center;font-family:'Archivo Black';font-size:9px;color:var(--red);letter-spacing:.1em;text-transform:uppercase;text-align:center;z-index:2;background:var(--black)}
+  .v-buy .lbl{font-family:'Inter Tight';font-weight:600;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--red)}
+  .v-buy h2{font-size:clamp(30px,3.8vw,50px);margin:16px 0 12px}
+  .v-buy p{color:var(--dim);max-width:420px;margin-bottom:26px}
+  .fmt{display:grid;gap:10px;margin-bottom:28px}
+  .f-row{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;border:1.5px solid var(--line);border-radius:10px;padding:14px 18px;cursor:pointer;transition:border-color .12s}
+  .f-row:hover{border-color:#4A4152}
+  .f-row.on{border-color:var(--red)}
+  .f-row input{accent-color:var(--red);width:16px;height:16px}
+  .f-row b{font-family:'Inter Tight';font-weight:600;font-size:15px}
+  .f-row small{display:block;font-size:12.5px;color:var(--dim);font-weight:400}
+  .f-row .fp{font-family:'Archivo Black';font-size:16px}
+  .v-buy .btn{width:100%;text-align:center}
+
+  /* quote */
+  .press{padding:90px 0;border-top:1px solid var(--line);text-align:center}
+  .press blockquote{font-family:'Inter Tight';font-weight:600;font-size:clamp(22px,2.8vw,34px);max-width:840px;margin:0 auto 24px;line-height:1.35}
+  .press blockquote em{color:var(--red);font-style:normal}
+  .press cite{font-family:'Inter';font-style:normal;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+
+  footer{border-top:1px solid var(--line);padding:34px 0;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  footer a{text-decoration:none}
+  footer a:hover{color:var(--red)}
+
+  /* library bar */
+  .lib-bar{position:fixed;right:22px;bottom:22px;z-index:99;display:flex;gap:10px}
+  .lib-bar a,.lib-bar button{font-family:'Inter Tight',sans-serif;font-weight:600;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:12px 18px;border:1.5px solid var(--line);background:var(--black);color:var(--text);cursor:pointer;text-decoration:none}
+  .lib-bar button{background:var(--red);border-color:var(--red);color:#fff}
+
+  @media(max-width:1000px){
+    .v-grid{grid-template-columns:1fr;gap:44px}
+    .tr-row{grid-template-columns:44px 1fr 60px}
+    .tr-row .tag{display:none}
+    .t-row{grid-template-columns:110px 1fr;row-gap:8px}
+    .t-row .tk{grid-column:2;justify-self:start}
+    .nav{display:none}
+    .disc{width:250px;height:250px}
+  }
+  @media(max-width:620px){
+    .wrap{padding:0 22px}
+    .disc{width:210px;height:210px}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="topbar">
+    <div class="logo">Velvet Static<span>.</span></div>
+    <nav class="nav">
+      <a href="#tracks">The album</a>
+      <a href="#tour">Tour</a>
+      <a href="#vinyl">Vinyl</a>
+    </nav>
+    <a class="btn" href="#vinyl">Buy the LP</a>
+  </div>
+</div>
+
+<section class="hero">
+  <img class="art" src="https://picsum.photos/seed/velvet-art/1900/1200" alt="">
+  <div class="veil"></div>
+  <div class="wrap hero-in">
+    <span class="out">Out now — LP 03</span>
+    <h1 class="black">Neon<br><span class="ln2">Hymnal</span></h1>
+    <div class="listen">
+      <a class="lbtn" href="#">▶ Listen — 42 min</a>
+      <a class="lbtn" href="#">Spotify ↗</a>
+      <a class="lbtn" href="#">Apple Music ↗</a>
+      <a class="lbtn" href="#">Bandcamp ↗</a>
+    </div>
+  </div>
+</section>
+
+<section class="tracks" id="tracks">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="black">Side A / Side B</h2>
+      <span>11 tracks · 42:07 · recorded live to tape, Copenhagen</span>
+    </div>
+    <div class="tr-row"><span class="no">01</span><span>Vespers</span><span class="tag">single</span><span class="dur">3:41</span></div>
+    <div class="tr-row"><span class="no">02</span><span>Neon Hymnal</span><span class="tag">single</span><span class="dur">4:12</span></div>
+    <div class="tr-row"><span class="no">03</span><span>Static in the Choir</span><span></span><span class="dur">3:58</span></div>
+    <div class="tr-row"><span class="no">04</span><span>Glass Cathedral</span><span></span><span class="dur">5:06</span></div>
+    <div class="tr-row"><span class="no">05</span><span>Low Sunday</span><span></span><span class="dur">3:22</span></div>
+    <div class="tr-row"><span class="no">06</span><span>Amen, Brokers</span><span></span><span class="dur">4:47</span></div>
+    <div class="tr-row"><span class="no">07</span><span>Mercury Psalm</span><span class="tag">video</span><span class="dur">3:35</span></div>
+    <div class="tr-row"><span class="no">08</span><span>The Long Amen</span><span></span><span class="dur">6:19</span></div>
+    <div class="tr-row"><span class="no">09</span><span>Candle Data</span><span></span><span class="dur">3:03</span></div>
+    <div class="tr-row"><span class="no">10</span><span>Everyone, Eventually</span><span></span><span class="dur">2:51</span></div>
+    <div class="tr-row"><span class="no">11</span><span>Hymnal (Reprise)</span><span></span><span class="dur">1:13</span></div>
+    <div class="tr-note">// recorded to 2" tape at Holy Ghost Studio — no laptops were harmed, or used</div>
+  </div>
+</section>
+
+<section class="tour" id="tour">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="black">Tour — Spring 27</h2>
+      <span>9 cities · 4 already sold out</span>
+    </div>
+    <div class="t-row"><span class="dt">Mar 04</span><div class="ct"><b>Copenhagen</b><span>Vega — Store Sal</span></div><a class="tk sold">Sold out</a></div>
+    <div class="t-row"><span class="dt">Mar 06</span><div class="ct"><b>Berlin</b><span>Festsaal Kreuzberg</span></div><a class="tk" href="#">Tickets ↗</a></div>
+    <div class="t-row"><span class="dt">Mar 11</span><div class="ct"><b>London</b><span>Roundhouse</span></div><a class="tk sold">Sold out</a></div>
+    <div class="t-row"><span class="dt">Mar 18</span><div class="ct"><b>Paris</b><span>Le Trianon</span></div><a class="tk" href="#">Tickets ↗</a></div>
+    <div class="t-row"><span class="dt">Apr 02</span><div class="ct"><b>New York</b><span>Bowery Ballroom</span></div><a class="tk" href="#">Tickets ↗</a></div>
+    <div class="t-row"><span class="dt">Apr 09</span><div class="ct"><b>Mexico City</b><span>Lunario</span></div><a class="tk" href="#">Tickets ↗</a></div>
+  </div>
+</section>
+
+<section class="vinyl" id="vinyl">
+  <div class="wrap v-grid">
+    <div class="v-stage">
+      <div class="disc"><span class="lbl">Neon<br>Hymnal</span></div>
+    </div>
+    <div class="v-buy">
+      <span class="lbl">Physical — ships worldwide</span>
+      <h2 class="black">The red pressing</h2>
+      <p>180g vinyl in a neon-red burst, pressed from the master tapes. Runs of 1,000; restocks only if the plant forgives us.</p>
+      <div class="fmt">
+        <label class="f-row on"><input type="radio" name="fmt" checked><span><b>LP — red burst</b><small>180g · gatefold · lyric poster</small></span><span class="fp">$34</span></label>
+        <label class="f-row"><input type="radio" name="fmt"><span><b>Cassette — glow shell</b><small>hand-numbered · download code</small></span><span class="fp">$18</span></label>
+        <label class="f-row"><input type="radio" name="fmt"><span><b>CD — mini-gatefold</b><small>for the car you refuse to replace</small></span><span class="fp">$14</span></label>
+      </div>
+      <a class="btn" href="#">Pre-order — ships Mar 12</a>
+    </div>
+  </div>
+</section>
+
+<section class="press">
+  <div class="wrap">
+    <blockquote>“They rebuilt church music out of <em>broken amplifiers</em> — and somehow it works on everyone, believers included.”</blockquote>
+    <cite>— The Quietus, Album of the Week</cite>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 Velvet Static / Neon Hymnal Recordings</div>
+    <div><a href="#">Press kit</a> · <a href="#">Mailing list</a> · <a href="#">Sync enquiries</a></div>
+  </div>
+</footer>
+
+<div class="lib-bar">
+  <a href="../../index.html">← Gallery</a>
+  <button id="copyPrompt" type="button">Copy prompt</button>
+</div>
+
+<script type="text/plain" id="design-prompt">Music artist album-drop page — the record IS the product and the page sells it like a poster.
+
+SYSTEM: Near-black (#0B090D) + electric red (#FF2E4C) + off-white text. Faces: Archivo Black for display (uppercase, tight), Inter Tight semibold for UI/tracklists, Inter body. Red is reserved for singles, dates, the vinyl label, and hovers. Deep dark panels; 1px #2A2430 hairlines; buttons are red blocks that offset-shift on hover.
+
+SECTIONS: topbar (wordmark with red period, tracked uppercase nav, red LP CTA) → FULL-BLEED hero: album artwork blown up and darkened under a radial veil, centered — a rotated red "OUT NOW — LP 03" stamp, MASSIVE stacked uppercase title where the second line is outlined-stroke-only white, and a row of ghost listen buttons (▶ Listen 42 min / Spotify / Apple Music / Bandcamp) → tracklist: hairline rows (Archivo Black number, Inter Tight title, red SINGLE/VIDEO tag column, duration right) that fill dark and turn red on hover; a mono engineer's footnote under the list ("recorded to 2" tape... no laptops were harmed, or used") → tour on a slightly lighter panel: hairline rows (red Archivo date, bold city + gray venue, ghost TICKETS buttons — sold-out ones are dimmed with cursor not-allowed) → THE VINYL MODULE: split layout, left = a CSS-drawn spinning record (repeating-radial-gradient grooves + conic-gradient red-burst label mask + black center; rotates on hover); right = "The red pressing" with pressing scarcity copy ("runs of 1,000; restocks only if the plant forgives us"), radio-format selector rows (LP red burst $34 / cassette glow shell $18 / CD $14 — radio inputs, selected row gains red border), full-width red pre-order CTA with ship date → press quote centered (Inter Tight with the money phrase in red + uppercase citation) → hairline footer.
+
+MOTION: record spins on hover; buttons offset-shift; rows color on hover. The poster energy comes from the type scale, not animation.
+
+ADAPT: any music release, tour, or physical-media drop. Keep: stamped OUT NOW badge, outline-stroke second title line, numbered tracklist with mono footnote, spinning CSS record, and radio-format purchase rows.</script>
+
+<script>
+  const btn=document.getElementById('copyPrompt');
+  btn.addEventListener('click',async()=>{
+    const txt=document.getElementById('design-prompt').textContent.trim();
+    try{await navigator.clipboard.writeText(txt);btn.textContent='Copied ✓';}
+    catch(e){btn.textContent='Press ⌘C';}
+    setTimeout(()=>btn.textContent='Copy prompt',1800);
+  });
+  document.querySelectorAll('.f-row input').forEach(r=>{
+    r.addEventListener('change',()=>{
+      document.querySelectorAll('.f-row').forEach(x=>x.classList.remove('on'));
+      r.closest('.f-row').classList.add('on');
+    });
+  });
+</script>
+</body>
+</html>

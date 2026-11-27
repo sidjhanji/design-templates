@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUMEN — memory for AI agents</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#08070F;
+    --glass:rgba(255,255,255,.055);
+    --glass-line:rgba(255,255,255,.12);
+    --violet:#7C5CFF;
+    --cyan:#4DD8FF;
+    --pink:#FF5CA8;
+    --text:#EDEBF7;
+    --dim:#9D99B5;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;font-size:16px;line-height:1.6;overflow-x:clip}
+  html{overflow-x:clip}
+  .tight{font-family:'Inter Tight',sans-serif;font-weight:700;letter-spacing:-.025em;line-height:1.05}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 44px}
+  a{color:inherit}
+
+  /* aurora field */
+  .aurora{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  .aurora i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5}
+  .aurora .a1{width:620px;height:620px;background:var(--violet);top:-180px;left:-120px;animation:drift1 18s ease-in-out infinite}
+  .aurora .a2{width:540px;height:540px;background:var(--cyan);top:-140px;right:-100px;animation:drift2 22s ease-in-out infinite}
+  .aurora .a3{width:480px;height:480px;background:var(--pink);top:34%;left:38%;opacity:.28;animation:drift1 26s ease-in-out infinite reverse}
+  .aurora .a4{width:520px;height:520px;background:var(--violet);bottom:-220px;right:12%;opacity:.32;animation:drift2 20s ease-in-out infinite}
+  @keyframes drift1{0%,100%{transform:translate(0,0)}50%{transform:translate(90px,60px)}}
+  @keyframes drift2{0%,100%{transform:translate(0,0)}50%{transform:translate(-80px,70px)}}
+  .page{position:relative;z-index:1}
+
+  /* glass */
+  .glass{background:var(--glass);border:1px solid var(--glass-line);border-radius:18px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+
+  /* topbar */
+  .topbar{padding:22px 0}
+  .topbar .glass{display:flex;justify-content:space-between;align-items:center;padding:14px 22px}
+  .logo{display:flex;align-items:center;gap:11px;font-family:'Inter Tight';font-weight:700;font-size:18px}
+  .logo .m{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--violet),var(--cyan));display:grid;place-items:center;font-size:14px}
+  .nav{display:flex;gap:26px;font-size:14px;color:var(--dim)}
+  .nav a{text-decoration:none}
+  .nav a:hover{color:var(--text)}
+  .btn{display:inline-block;background:linear-gradient(135deg,var(--violet),var(--pink));color:#fff;font-weight:600;font-size:14.5px;padding:13px 26px;border-radius:12px;text-decoration:none;border:none;cursor:pointer;font-family:inherit;transition:filter .15s,transform .15s}
+  .btn:hover{filter:brightness(1.12);transform:translateY(-1px)}
+  .btn.ghost{background:rgba(255,255,255,.07);border:1px solid var(--glass-line);color:var(--text)}
+  .btn.ghost:hover{border-color:rgba(255,255,255,.3);filter:none}
+
+  /* hero */
+  .hero{text-align:center;padding:110px 0 90px}
+  .hero .pill{display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.07);border:1px solid var(--glass-line);border-radius:999px;font-size:13px;font-weight:500;padding:9px 18px;margin-bottom:30px;color:var(--dim)}
+  .hero .pill b{color:var(--text);font-weight:600}
+  .hero h1{font-size:clamp(48px,6vw,88px);max-width:900px;margin:0 auto 26px;
+    background:linear-gradient(100deg,#fff 20%,var(--cyan) 45%,var(--violet) 65%,var(--pink) 85%);
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{max-width:560px;margin:0 auto 40px;color:var(--dim);font-size:17px}
+  .hero .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .hero .micro{margin-top:18px;font-size:13px;color:var(--dim)}
+
+  /* logos */
+  .logos{padding:26px 0 70px}
+  .logos .wrap{display:flex;justify-content:center;gap:54px;flex-wrap:wrap;opacity:.75}
+  .logos span{font-family:'Inter Tight';font-weight:700;font-size:17px;color:var(--dim);letter-spacing:-.01em}
+
+  /* features */
+  .features{padding:60px 0}
+  .sec-head{text-align:center;max-width:620px;margin:0 auto 56px}
+  .sec-head .lbl{font-family:'Inter Tight';font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan)}
+  .sec-head h2{font-size:clamp(30px,3.8vw,50px);margin-top:14px}
+  .sec-head p{color:var(--dim);margin-top:14px}
+  .f-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .f-card{padding:36px 32px;transition:transform .2s,border-color .2s;position:relative;overflow:hidden}
+  .f-card:hover{transform:translateY(-4px);border-color:rgba(124,92,255,.5)}
+  .f-card::before{content:"";position:absolute;top:-60px;right:-60px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(124,92,255,.35),transparent 70%);opacity:0;transition:opacity .25s}
+  .f-card:hover::before{opacity:1}
+  .f-card .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:19px;margin-bottom:22px;background:linear-gradient(135deg,rgba(124,92,255,.3),rgba(77,216,255,.3));border:1px solid var(--glass-line)}
+  .f-card h3{font-family:'Inter Tight';font-weight:600;font-size:19px;margin-bottom:9px}
+  .f-card p{font-size:14.5px;color:var(--dim)}
+
+  /* how */
+  .how{padding:100px 0}
+  .how-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+  .steps{display:grid;gap:16px}
+  .step{padding:24px 28px;display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:start}
+  .step .n{font-family:'Inter Tight';font-weight:700;font-size:15px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--violet),var(--pink));flex:none}
+  .step h3{font-family:'Inter Tight';font-weight:600;font-size:16.5px;margin-bottom:5px}
+  .step p{font-size:14px;color:var(--dim)}
+  .codebox{padding:0;overflow:hidden}
+  .codebox .cb{display:flex;justify-content:space-between;padding:13px 18px;border-bottom:1px solid var(--glass-line);font-family:'Inter Tight';font-size:12.5px;font-weight:600;color:var(--dim)}
+  .codebox pre{padding:24px;font-family:'Inter Tight',sans-serif;font-weight:500;font-size:14.5px;line-height:1.9;color:var(--dim)}
+  .codebox .k{color:var(--pink)}
+  .codebox .s{color:var(--cyan)}
+  .codebox .c{color:#6B6785}
+
+  /* metrics */
+  .metrics{padding:30px 0 100px}
+  .metrics .glass{padding:44px;display:grid;grid-template-columns:repeat(4,1fr);gap:36px;text-align:center}
+  .metrics .n{font-family:'Inter Tight';font-weight:700;font-size:clamp(34px,3.6vw,50px);
+    background:linear-gradient(120deg,var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .metrics .l{font-size:13px;color:var(--dim);margin-top:8px}
+
+  /* pricing */
+  .pricing{padding:20px 0 110px}
+  .p-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:900px;margin:0 auto}
+  .plan{padding:44px 40px}
+  .plan.hot{border-color:rgba(124,92,255,.55);box-shadow:0 0 60px rgba(124,92,255,.18)}
+  .plan .nm{font-family:'Inter Tight';font-weight:600;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+  .plan.hot .nm{background:linear-gradient(90deg,var(--cyan),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .plan .amt{font-family:'Inter Tight';font-weight:700;font-size:48px;margin:18px 0 4px}
+  .plan .amt small{font-size:15px;color:var(--dim);font-weight:500;font-family:'Inter'}
+  .plan ul{list-style:none;margin:26px 0 30px}
+  .plan li{padding:10px 0 10px 28px;font-size:14.5px;color:#B8B4CB;border-top:1px dashed var(--glass-line);position:relative}
+  .plan li::before{content:"✦";position:absolute;left:2px;color:var(--cyan)}
+  .plan .btn{width:100%;text-align:center}
+  .plan .btn.ghost{color:var(--text)}
+
+  /* cta */
+  .end{padding:60px 0 120px;text-align:center}
+  .end .glass{padding:80px 40px;position:relative;overflow:hidden}
+  .end .glass::before{content:"";position:absolute;inset:-40%;background:radial-gradient(circle at 50% 120%,rgba(124,92,255,.4),transparent 60%)}
+  .end h2{font-size:clamp(34px,4.4vw,58px);max-width:640px;margin:0 auto 18px;position:relative}
+  .end p{color:var(--dim);margin-bottom:36px;position:relative}
+  .end .btn{position:relative;padding:17px 38px;font-size:16px}
+
+  footer{padding:40px 0;font-size:13px;color:var(--dim)}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
+  footer a{text-decoration:none}
+  footer a:hover{color:var(--text)}
+
+  /* library bar */
+  .lib-bar{position:fixed;right:22px;bottom:22px;z-index:99;display:flex;gap:10px}
+  .lib-bar a,.lib-bar button{font-family:'Inter',sans-serif;font-weight:600;font-size:13px;padding:12px 18px;border-radius:12px;border:1px solid var(--glass-line);background:rgba(10,8,20,.85);color:var(--text);cursor:pointer;text-decoration:none;backdrop-filter:blur(10px)}
+  .lib-bar button{background:linear-gradient(135deg,var(--violet),var(--pink));border:none}
+
+  @media(max-width:1000px){
+    .f-grid{grid-template-columns:1fr}
+    .how-grid{grid-template-columns:1fr;gap:44px}
+    .metrics .glass{grid-template-columns:1fr 1fr;gap:28px}
+    .p-grid{grid-template-columns:1fr}
+    .nav{display:none}
+  }
+  @media(max-width:620px){
+    .wrap{padding:0 20px}
+    .metrics .glass{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<div class="aurora"><i class="a1"></i><i class="a2"></i><i class="a3"></i><i class="a4"></i></div>
+
+<div class="page">
+<div class="wrap">
+  <div class="topbar">
+    <div class="glass">
+      <div class="logo"><span class="m">◍</span> Lumen</div>
+      <nav class="nav">
+        <a href="#features">Product</a>
+        <a href="#how">Docs</a>
+        <a href="#pricing">Pricing</a>
+      </nav>
+      <div style="display:flex;gap:12px">
+        <a class="btn ghost" href="#">Sign in</a>
+        <a class="btn" href="#pricing">Get API key</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="pill"><b>◆</b> New — temporal memory for agents</span>
+    <h1 class="tight">Memory that makes<br>AI feel personal.</h1>
+    <p>Lumen gives your agents a memory layer that remembers users across sessions, respects deletions, and forgets on schedule. One API call per turn.</p>
+    <div class="cta">
+      <a class="btn" href="#pricing">Get a free API key</a>
+      <a class="btn ghost" href="#how">Read the two-pager ↓</a>
+    </div>
+    <div class="micro">1,000 memories free · no card · GDPR erasure built in</div>
+  </div>
+</section>
+
+<div class="logos">
+  <div class="wrap">
+    <span>fieldnote</span><span>helio</span><span>pallas</span><span>oat&amp;co</span><span>meridian</span>
+  </div>
+</div>
+
+<section class="features" id="features">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="lbl">The layer</span>
+      <h2 class="tight">Three primitives. Everything else is your app.</h2>
+      <p>No vector database to babysit, no embedding pipeline to maintain. Lumen is opinions your users can feel.</p>
+    </div>
+    <div class="f-grid">
+      <div class="f-card glass">
+        <div class="ic">◍</div>
+        <h3>Remember</h3>
+        <p>Facts, preferences, and in-flight context captured from conversation — deduplicated and attributed automatically.</p>
+      </div>
+      <div class="f-card glass">
+        <div class="ic">◔</div>
+        <h3>Recall</h3>
+        <p>Relevance-ranked recall in a single call, scoped per user, with recency decay your product controls.</p>
+      </div>
+      <div class="f-card glass">
+        <div class="ic">◌</div>
+        <h3>Forget</h3>
+        <p>TTLs, user deletions, and legal holds as first-class operations. Forgetting is a feature, not a compliance chore.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <div class="wrap">
+    <div class="how-grid">
+      <div class="steps">
+        <div class="step glass">
+          <span class="n">1</span>
+          <div><h3>Send the turn</h3><p>POST the user message and the agent reply. Two fields, that's the integration.</p></div>
+        </div>
+        <div class="step glass">
+          <span class="n">2</span>
+          <div><h3>Get memory back</h3><p>One GET returns ranked memories for this user, ready to drop into your prompt.</p></div>
+        </div>
+        <div class="step glass">
+          <span class="n">3</span>
+          <div><h3>Watch it compound</h3><p>The dashboard shows what your agent remembers, forgets, and gets right — per user.</p></div>
+        </div>
+      </div>
+      <div class="codebox glass">
+        <div class="cb"><span>quickstart — 4 lines</span><span>node · python · curl</span></div>
+        <pre><span class="c">// remember</span>
+<span class="k">await</span> lumen.observe(userId, turn);
+<span class="c">// recall</span>
+<span class="k">const</span> memories = <span class="k">await</span> lumen.recall(userId, {
+  query: turn.text,
+  <span class="s">limit: 8</span>,
+});</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="metrics">
+  <div class="wrap">
+    <div class="glass">
+      <div><div class="n">2.1M</div><div class="l">memories served daily</div></div>
+      <div><div class="n">38ms</div><div class="l">p95 recall latency</div></div>
+      <div><div class="n">99.98%</div><div class="l">uptime, trailing year</div></div>
+      <div><div class="n">0</div><div class="l">retained data after erasure</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="pricing" id="pricing">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="lbl" style="color:var(--pink)">Pricing</span>
+      <h2 class="tight">Free while you prototype.</h2>
+    </div>
+    <div class="p-grid">
+      <div class="plan glass">
+        <div class="nm">Prototype</div>
+        <div class="amt">$0<small>/mo</small></div>
+        <ul>
+          <li>1,000 stored memories</li>
+          <li>10K recall calls / month</li>
+          <li>Community Slack</li>
+        </ul>
+        <a class="btn ghost" href="#">Start free</a>
+      </div>
+      <div class="plan glass hot">
+        <div class="nm">Production</div>
+        <div class="amt">$29<small>/mo + usage</small></div>
+        <ul>
+          <li>Unlimited memories &amp; recall</li>
+          <li>Erasure SLA + audit log</li>
+          <li>EU or US residency pinning</li>
+          <li>Solutions engineer on call</li>
+        </ul>
+        <a class="btn" href="#">Start 14-day trial</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="end">
+  <div class="wrap">
+    <div class="glass">
+      <h2 class="tight">Give your agent a past.</h2>
+      <p>Users forgive an agent that's wrong. They don't forgive one that forgets.</p>
+      <a class="btn" href="#">Get a free API key</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 Lumen Memory Inc.</div>
+    <div><a href="#">Docs</a> · <a href="#">Status</a> · <a href="#">Privacy</a> · <a href="#">Careers</a></div>
+    <div>Built with forgetting in mind</div>
+  </div>
+</footer>
+</div>
+
+<div class="lib-bar">
+  <a href="../../index.html">← Gallery</a>
+  <button id="copyPrompt" type="button">Copy prompt</button>
+</div>
+
+<script type="text/plain" id="design-prompt">AI product landing page in the "aurora glass" style — the 2026 AI-startup look done with discipline.
+
+SYSTEM: Near-black violet-tinted base (#08070F) with a FIELD of aurora blobs: 4 large blurred radial circles (violet #7C5CFF, cyan #4DD8FF, pink #FF5CA8, opacity .28–.5, blur 90px) drifting slowly on independent keyframes, position:fixed behind everything. All UI sits on GLASS: rgba(255,255,255,.055) fills, 1px rgba(255,255,255,.12) borders, 18px radii, backdrop-blur 18px. Faces: Inter Tight bold for display, Inter body. Gradient-clipped text for the hero headline (white→cyan→violet→pink diagonal) and metric numerals. Blue-violet gradient buttons. Glow discipline: one soft radial glow per hover, never constant.
+
+SECTIONS: glass topbar card (logo with gradient mark, links, ghost + gradient CTA) → centered hero: announcement pill, giant gradient-clipped two-line headline, quiet subcopy, gradient + ghost CTAs, micro trust line ("no card · GDPR erasure built in") → text logo wall at low opacity → features: 3 glass cards each with a gradient-tinted icon chip; on hover the card lifts and a radial violet glow fades in at its top-right corner → how-it-works: 3 numbered glass steps (gradient circle numerals) beside a glass code quickstart box with pink keywords and cyan strings → metrics: one wide glass band, 4 huge gradient-clipped numerals → pricing: 2 glass plans, the hot one with a violet border glow shadow and gradient plan name; dash bullets → closing glass panel with a radial glow rising from its base and a gradient CTA → minimal footer.
+
+MOTION: aurora blobs drift (18–26s loops), everything else is hover glow + 4px lifts. The backdrop does the drama; the glass does the structure.
+
+ADAPT: any AI/agent/infra product. Keep: fixed drifting aurora field, glass-everything with one violet hover glow, gradient-clipped hero text, and copy that names the hard problem plainly ("Users forgive an agent that's wrong. They don't forgive one that forgets.").</script>
+
+<script>
+  const btn=document.getElementById('copyPrompt');
+  btn.addEventListener('click',async()=>{
+    const txt=document.getElementById('design-prompt').textContent.trim();
+    try{await navigator.clipboard.writeText(txt);btn.textContent='Copied ✓';}
+    catch(e){btn.textContent='Press ⌘C';}
+    setTimeout(()=>btn.textContent='Copy prompt',1800);
+  });
+</script>
+</body>
+</html>

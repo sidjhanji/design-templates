@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FIELDNOTES — an essay on shipping the boring 80%</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FBF9F4;
+    --ink:#201D17;
+    --gray:#77726A;
+    --accent:#B5502A;
+    --rule:#E2DDD2;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--paper);color:var(--ink);font-family:'Inter',sans-serif;font-size:15px;line-height:1.6}
+  .serif{font-family:'Newsreader',serif}
+  a{color:inherit}
+
+  /* masthead */
+  .masthead{border-bottom:2.5px solid var(--ink)}
+  .mast-in{max-width:1060px;margin:0 auto;padding:22px 24px;display:flex;justify-content:space-between;align-items:baseline}
+  .logo{font-family:'Newsreader';font-weight:600;font-size:24px;letter-spacing:-.01em}
+  .logo span{color:var(--accent);font-style:italic}
+  .meta{font-family:'JetBrains Mono';font-size:11px;color:var(--gray);letter-spacing:.08em}
+  .subnav{border-bottom:1px solid var(--rule)}
+  .subnav-in{max-width:1060px;margin:0 auto;padding:10px 24px;display:flex;gap:24px;font-size:12px;font-weight:500;color:var(--gray)}
+  .subnav a{text-decoration:none}
+  .subnav a:hover{color:var(--accent)}
+  .subnav .live{color:var(--accent);font-weight:600}
+
+  /* layout */
+  .layout{max-width:1060px;margin:0 auto;padding:56px 24px 90px;display:grid;grid-template-columns:180px minmax(0,1fr);gap:60px}
+
+  /* TOC */
+  .toc{position:sticky;top:36px;align-self:start;font-size:12.5px}
+  .toc .lbl{font-family:'JetBrains Mono';font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--gray);margin-bottom:16px}
+  .toc a{display:block;text-decoration:none;color:var(--gray);padding:6px 0 6px 14px;border-left:2px solid var(--rule)}
+  .toc a:hover{color:var(--ink);border-left-color:var(--accent)}
+  .toc a.on{color:var(--ink);border-left-color:var(--accent);font-weight:600}
+  .toc .share{margin-top:34px;border-top:1px solid var(--rule);padding-top:20px}
+  .toc .share a{border:none;padding:5px 0;color:var(--gray)}
+  .toc .share a:hover{color:var(--accent)}
+
+  /* article */
+  .kicker{font-family:'JetBrains Mono';font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:18px}
+  h1.title{font-family:'Newsreader';font-weight:500;font-size:clamp(34px,4.6vw,54px);line-height:1.12;letter-spacing:-.015em;margin-bottom:18px}
+  .dek{font-family:'Newsreader';font-size:20px;line-height:1.45;color:var(--gray);font-style:italic;margin-bottom:26px;max-width:620px}
+  .byline{display:flex;gap:14px;align-items:center;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:14px 0;margin-bottom:40px}
+  .byline img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+  .byline .who b{display:block;font-size:13.5px}
+  .byline .who span{font-size:12px;color:var(--gray)}
+  .byline .when{margin-left:auto;font-family:'JetBrains Mono';font-size:11px;color:var(--gray);text-align:right}
+
+  .article{font-family:'Newsreader',serif;font-size:19px;line-height:1.72;color:#2A261E;max-width:640px}
+  .article p{margin-bottom:26px}
+  .article p.lead::first-letter{font-size:64px;float:left;line-height:.82;padding:6px 10px 0 0;font-weight:500;color:var(--ink)}
+  .article h2{font-family:'Inter';font-weight:600;font-size:16px;letter-spacing:.02em;margin:44px 0 16px;padding-top:26px;border-top:1px solid var(--rule)}
+  .article h2 .no{color:var(--accent);font-family:'JetBrains Mono';font-size:12px;margin-right:10px}
+  .article em{font-style:italic}
+  .article strong{font-weight:600}
+  .pull{border-top:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);padding:26px 8px;margin:38px 0;font-family:'Newsreader';font-style:italic;font-size:25px;line-height:1.35;color:var(--ink)}
+  .note{font-family:'Inter';font-size:13px;color:var(--gray);background:#F3F0E8;border-left:3px solid var(--accent);padding:14px 18px;margin:30px 0;line-height:1.55}
+  .sup{font-family:'JetBrains Mono';font-size:12px;color:var(--accent);vertical-align:super;margin-left:2px}
+  .footnote{font-family:'Inter';font-size:12.5px;color:var(--gray);border-top:1px solid var(--rule);margin-top:20px;padding-top:12px;display:flex;gap:12px}
+  .footnote b{font-family:'JetBrains Mono';font-size:11px;color:var(--accent);flex:none}
+
+  .end-matter{margin-top:50px;border-top:2.5px solid var(--ink);padding-top:30px}
+  .author-card{display:flex;gap:18px;align-items:flex-start}
+  .author-card img{width:64px;height:64px;border-radius:50%;object-fit:cover}
+  .author-card b{font-family:'Inter';font-size:14px}
+  .author-card p{font-family:'Inter';font-size:13px;color:var(--gray);margin-top:6px;max-width:440px}
+
+  /* subscribe band */
+  .band{border-top:2.5px solid var(--ink);background:#F3EFE6}
+  .band-in{max-width:1060px;margin:0 auto;padding:44px 24px;display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+  .band h3{font-family:'Newsreader';font-weight:500;font-size:24px}
+  .band h3 span{color:var(--accent);font-style:italic}
+  .band form{display:flex;gap:0;border:1.5px solid var(--ink);background:#fff}
+  .band input{border:none;padding:13px 18px;font-family:'Inter';font-size:13.5px;width:250px;outline:none;background:transparent}
+  .band button{border:none;background:var(--ink);color:var(--paper);font-weight:600;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:0 22px;cursor:pointer}
+  .band button:hover{background:var(--accent)}
+
+  footer{max-width:1060px;margin:0 auto;padding:26px 24px 60px;display:flex;justify-content:space-between;font-family:'JetBrains Mono';font-size:10.5px;color:var(--gray);letter-spacing:.08em;flex-wrap:wrap;gap:10px}
+  footer a{text-decoration:none}
+  footer a:hover{color:var(--accent)}
+
+  /* library bar */
+  .lib-bar{position:fixed;right:20px;bottom:20px;z-index:99;display:flex;gap:10px}
+  .lib-bar a,.lib-bar button{font-family:'Inter',sans-serif;font-weight:600;font-size:12px;padding:11px 16px;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer;text-decoration:none}
+  .lib-bar button{background:var(--accent);border-color:var(--accent);color:#fff}
+
+  @media(max-width:900px){
+    .layout{grid-template-columns:1fr;gap:40px;padding-top:36px}
+    .toc{position:static}
+    .byline .when{display:none}
+    .band-in{flex-direction:column;align-items:flex-start}
+    .band input{width:min(250px,58vw)}
+  }
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <div class="mast-in">
+    <div class="logo">Fieldnotes<span>.</span></div>
+    <div class="meta">NO. 14 · WINTER 26 · ESSAYS ON BUILDING THINGS SLOWLY</div>
+  </div>
+</div>
+<div class="subnav">
+  <div class="subnav-in">
+    <a href="#" class="live">● Latest essay</a>
+    <a href="#">Archive</a>
+    <a href="#">About</a>
+    <a href="#">Subscribe</a>
+  </div>
+</div>
+
+<div class="layout">
+  <aside class="toc">
+    <div class="lbl">Contents</div>
+    <a href="#s1" class="on">1 · The 80% nobody tweets</a>
+    <a href="#s2">2 · Boring is a feature</a>
+    <a href="#s3">3 · The audit</a>
+    <a href="#s4">4 · How to keep score</a>
+    <div class="share">
+      <div class="lbl">Share</div>
+      <a href="#">Copy link</a>
+      <a href="#">Post to X</a>
+      <a href="#">Email a friend</a>
+    </div>
+  </aside>
+
+  <article>
+    <div class="kicker">Essay · Process · 12 min read</div>
+    <h1 class="title">Shipping the boring 80%: the work that actually makes software feel finished.</h1>
+    <p class="dek">Everyone shows the demo. This is an essay about the other eighty percent — empty states, error messages, keyboard traps, and the unglamorous decisions that separate "works" from "done."</p>
+    <div class="byline">
+      <img src="https://picsum.photos/seed/fn-author/120/120" alt="">
+      <div class="who"><b>Jin Watanabe</b><span>Product designer, Fieldnote · formerly Helio</span></div>
+      <div class="when">JAN 12, 2026<br>1,947 words</div>
+    </div>
+
+    <div class="article">
+      <p class="lead">Every product demo you've ever watched is a lie of omission. The flow is perfect because the flow is all there is: one happy path, rehearsal data, a cursor that never hesitates. The audience never sees the empty state a new user hits first, the error they'll meet on a Tuesday, or the keyboard-only journey that ends in a dead end. That omitted territory is the boring 80% — and it is where software is actually finished, or quietly isn't.<sup class="sup">1</sup></p>
+
+      <p>I've shipped on three products over ten years. The pattern that separates the ones people trusted from the ones they tolerated was never the feature list. It was whether the team treated the unglamorous work as <em>the product</em>, rather than the tax you pay before the real product ships.</p>
+
+      <div class="pull">A polished demo hides the 80%. A finished product has nothing to hide.</div>
+
+      <h2 id="s1"><span class="no">01</span>The 80% nobody tweets</h2>
+      <p>Count what a real user touches: onboarding when the data is empty, the search that finds nothing, the form that fails validation three times, the plan downgrade, the cancellation flow, the export that takes forty seconds, the keyboard-only pass through all of it. None of this appears in a launch post, and all of it appears in a support inbox.</p>
+      <p>The industry rewards the visible 20% because it photographs well. But users don't experience your roadmap. They experience your defaults, your edge cases, and your Tuesday afternoon outages, in that order.</p>
+
+      <div class="note"><strong>A working definition:</strong> the boring 80% is everything a user encounters when the happy path isn't happening. If your team can't list those moments from memory, they haven't been designed — they've merely been postponed.</div>
+
+      <h2 id="s2"><span class="no">02</span>Boring is a feature</h2>
+      <p>When we rebuilt Fieldnote's editor, the launch metric everyone watched was latency. The metric I'm proudest of is the empty state: a first-run document that explains itself, with three honest suggestions and zero confetti. Support tickets about "I don't know what to do first" went to zero. Not down. <strong>Zero.</strong> Nobody quotes that work in a keynote. Users quote it in renewal conversations.<sup class="sup">2</sup></p>
+      <p>Boring work compounds because it removes future questions. Every empty state designed today is a support thread that never opens tomorrow — and threads are where trust quietly drains out of a product.</p>
+
+      <h2 id="s3"><span class="no">03</span>The audit</h2>
+      <p>Here is the exercise I now run in week one of any project. List every non-happy-path surface: empty, loading, partial, failed, slow, offline, permission-denied, keyboard-only, and cancelled. You will find eighteen to thirty of them. Then ask one question of each: <em>who does the user blame, and what do they do next?</em> A good answer names the state and moves the user forward. A bad answer blames "error" and moves them nowhere.</p>
+      <p>At Helio this audit took two days and killed our roadmap for a month. It was the best month we spent that year: activation rose 31% not because we added screens, but because we deleted five of seven setup screens and made the remaining two honest.</p>
+
+      <h2 id="s4"><span class="no">04</span>How to keep score</h2>
+      <p>Pick boring metrics and defend them in planning: first-session success rate, support tickets per hundred users, time-to-first-value on empty accounts, keyboard task completion. Put them next to your growth numbers and refuse to trade them. The teams that ship the boring 80% don't move slower. They stop re-shipping the same product twice — once for the demo, and once, eventually, for the users.</p>
+      <p>Finish the other eighty percent. It's the only part with a renewal attached.</p>
+
+      <div class="footnote"><b>[1]</b> I first heard the 80% framing from a support engineer, not a designer. That is itself the argument.</div>
+      <div class="footnote"><b>[2]</b> Zero tickets sustained for eleven weeks, then someone asked about dark mode. Different queue. We counted it as a win.</div>
+
+      <div class="end-matter">
+        <div class="author-card">
+          <img src="https://picsum.photos/seed/fn-author/120/120" alt="">
+          <div>
+            <b>Jin Watanabe</b>
+            <p>Product designer at Fieldnote. Writes here about process, tooling, and the unglamorous craft of software that lasts. Previous essays: "Delete the setup wizard," "Latency is a design decision."</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+</div>
+
+<div class="band">
+  <div class="band-in">
+    <h3>Fieldnotes ships one essay a month. <span>No growth hacks, we promise.</span></h3>
+    <form onsubmit="this.querySelector('button').textContent='Done ✓';return false">
+      <input type="email" placeholder="your@email" required>
+      <button type="submit">Subscribe</button>
+    </form>
+  </div>
+</div>
+
+<footer>
+  <div>© 2026 Fieldnotes Journal</div>
+  <div>Set in Newsreader &amp; Inter</div>
+  <div><a href="#">RSS</a> · <a href="#">Archive</a> · <a href="#">Pitch us</a></div>
+</footer>
+
+<div class="lib-bar">
+  <a href="../../index.html">← Gallery</a>
+  <button id="copyPrompt" type="button">Copy prompt</button>
+</div>
+
+<script type="text/plain" id="design-prompt">Longform reading template — an essay published as a designed object (newsletter/journal single-article page).
+
+SYSTEM: Warm paper (#FBF9F4) + ink (#201D17) + one burnt-orange accent (#B5502A) used for kickers, footnote markers, TOC active state, and note borders. Faces: Newsreader (text serif, real optical sizing feel) for ALL article text at a generous 19px/1.72; Inter only for functional UI (headings-as-labels, buttons, notes); JetBrains Mono for metadata (issue line, dates, word count, contents label). The measure is capped at ~640px inside a 1060px layout with a sticky left contents rail — the whitespace IS the design.
+
+SECTIONS: newspaper masthead (serif wordmark with one italic accent character, tracked mono issue line) over a thin subnav (● Latest essay / Archive / About / Subscribe) → article layout: sticky TOC (numbered section links on a 2px rule that turns accent-orange on hover/active, plus Share links) beside the article → article header: mono kicker ("ESSAY · PROCESS · 12 MIN READ"), huge Newsreader title, italic serif dek, and a byline rule-block (round avatar, name + credential, right-aligned mono date + word count) → BODY: Newsreader paragraphs with a true drop cap on the lead, h2s styled as small Inter labels with mono section numbers ("01"), a double-ruled pull quote in large italic serif, an accent-bordered aside note with a working definition, superscript footnote markers → footnotes list in mono+Inter → end-matter author card (avatar + bio of previous essays) → full-width subscribe band on a slightly darker paper field: serif statement + a bordered form (input + ink button with JS success state) → mono micro-footer ("Set in Newsreader & Inter").
+
+MOTION: almost none — hover color changes on TOC and links. The typography carries everything; this page should feel printed.
+
+ADAPT: essays, newsletters, documentation narratives, annual letters. Keep: sticky numbered contents rail, drop-cap lead, double-rule pull quote, mono byline block with word count, and the aside-note pattern for working definitions.</script>
+
+<script>
+  const btn=document.getElementById('copyPrompt');
+  btn.addEventListener('click',async()=>{
+    const txt=document.getElementById('design-prompt').textContent.trim();
+    try{await navigator.clipboard.writeText(txt);btn.textContent='Copied ✓';}
+    catch(e){btn.textContent='Press ⌘C';}
+    setTimeout(()=>btn.textContent='Copy prompt',1800);
+  });
+  // scroll-spy for the TOC
+  const links=[...document.querySelectorAll('.toc a[href^="#"]')];
+  const obs=new IntersectionObserver(es=>{
+    es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id));}});
+  },{rootMargin:'-30% 0px -60% 0px'});
+  document.querySelectorAll('.article h2[id]').forEach(h=>obs.observe(h));
+</script>
+</body>
+</html>

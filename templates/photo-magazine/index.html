@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>APERTURE REVIEW — Issue 41: The Fog Issue</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#0E0D0B;
+    --paper:#EFEDE8;
+    --gray:#8B887F;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--black);color:var(--paper);font-family:'Inter',sans-serif;font-size:15.5px;line-height:1.6;overflow-x:clip}
+  html{overflow-x:clip}
+  .serif{font-family:'Instrument Serif',serif;font-weight:400;line-height:1.05}
+  .serif i{font-style:italic}
+  .wrap{max-width:1360px;margin:0 auto;padding:0 44px}
+  a{color:inherit}
+  img{display:block}
+
+  /* topbar */
+  .topbar{display:flex;justify-content:space-between;align-items:baseline;padding:26px 0;border-bottom:1px solid #2A2822}
+  .logo{font-family:'Instrument Serif';font-size:27px;letter-spacing:.02em}
+  .logo i{color:var(--gray)}
+  .meta{font-size:11px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--gray)}
+  .nav{display:flex;gap:26px;font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gray)}
+  .nav a{text-decoration:none}
+  .nav a:hover{color:var(--paper)}
+
+  /* hero — full bleed image + overlay type */
+  .hero{position:relative;height:92vh;overflow:hidden}
+  .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.6) brightness(.8)}
+  .hero .scrim{position:absolute;inset:0;background:linear-gradient(to top,rgba(14,13,11,.95) 4%,transparent 45%)}
+  .hero-in{position:absolute;left:0;right:0;bottom:0;padding:0 44px 60px}
+  .hero-in .inner{max-width:1360px;margin:0 auto}
+  .issue{font-size:11px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--gray);margin-bottom:20px}
+  .hero h1{font-size:clamp(64px,9vw,150px);letter-spacing:-.01em}
+  .hero h1 i{color:var(--gray)}
+  .hero .dek{display:flex;justify-content:space-between;align-items:baseline;margin-top:26px;gap:30px;flex-wrap:wrap}
+  .hero .dek p{color:#B8B5AC;max-width:480px;font-size:15px}
+  .hero .dek .open{font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--paper);text-decoration:none;border-bottom:1px solid var(--paper);padding-bottom:4px;white-space:nowrap}
+  .hero .dek .open:hover{color:var(--gray);border-color:var(--gray)}
+
+  /* horizontal gallery */
+  .hgallery{padding:70px 0;border-bottom:1px solid #2A2822}
+  .hg-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:34px}
+  .hg-head h2{font-size:clamp(24px,2.8vw,36px)}
+  .hg-head span{font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gray)}
+  .rail{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:18px;scrollbar-width:thin;scrollbar-color:#3A382F transparent}
+  .rail::-webkit-scrollbar{height:5px}
+  .rail::-webkit-scrollbar-thumb{background:#3A382F;border-radius:4px}
+  .slide{flex:0 0 auto;scroll-snap-align:start;width:520px}
+  .slide img{width:100%;height:380px;object-fit:cover;filter:saturate(.55);transition:filter .35s}
+  .slide:hover img{filter:saturate(1)}
+  .slide .cap{display:flex;justify-content:space-between;margin-top:12px;font-size:12px;color:var(--gray)}
+  .slide .cap b{color:var(--paper);font-weight:500;font-family:'Instrument Serif';font-size:16px;font-style:italic}
+
+  /* essays */
+  .essays{padding:80px 0;border-bottom:1px solid #2A2822}
+  .e-row{display:grid;grid-template-columns:110px 1.5fr 1fr auto;gap:40px;padding:30px 6px;border-bottom:1px solid #2A2822;align-items:baseline;transition:background .15s}
+  .e-row:first-of-type{border-top:1px solid #2A2822}
+  .e-row:hover{background:#141310}
+  .e-row .no{font-family:'Instrument Serif';font-style:italic;font-size:24px;color:var(--gray)}
+  .e-row h3{font-family:'Instrument Serif';font-weight:400;font-size:clamp(22px,2.4vw,32px);letter-spacing:.01em}
+  .e-row h3 i{color:var(--gray)}
+  .e-row p{font-size:13.5px;color:var(--gray)}
+  .e-row .read{font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gray);white-space:nowrap}
+  .e-row:hover .read{color:var(--paper)}
+
+  /* photographers */
+  .people{padding:80px 0;border-bottom:1px solid #2A2822}
+  .people .hg-head{margin-bottom:44px}
+  .people-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .person{position:relative}
+  .person img{width:100%;height:300px;object-fit:cover;filter:grayscale(1) contrast(1.05);transition:filter .3s}
+  .person:hover img{filter:grayscale(0)}
+  .person .nm{position:absolute;left:0;bottom:0;background:var(--paper);color:var(--black);font-family:'Instrument Serif';font-style:italic;font-size:17px;padding:8px 14px}
+  .person .loc{font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gray);margin-top:10px;display:block}
+
+  /* subscribe */
+  .sub{padding:100px 0;text-align:center}
+  .sub h2{font-size:clamp(34px,4.4vw,58px);max-width:700px;margin:0 auto 16px}
+  .sub h2 i{color:var(--gray)}
+  .sub p{color:var(--gray);max-width:420px;margin:0 auto 34px}
+  .sub form{display:flex;max-width:460px;margin:0 auto;border:1px solid #3A382F}
+  .sub input{flex:1;background:transparent;border:none;color:var(--paper);font-family:'Inter';font-size:14.5px;padding:17px 20px;outline:none}
+  .sub button{background:var(--paper);color:var(--black);border:none;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;padding:0 26px;cursor:pointer}
+  .sub button:hover{background:var(--gray)}
+  .sub .micro{margin-top:14px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gray)}
+
+  footer{border-top:1px solid #2A2822;padding:30px 0;font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gray)}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  footer a{text-decoration:none}
+  footer a:hover{color:var(--paper)}
+
+  /* library bar */
+  .lib-bar{position:fixed;right:22px;bottom:22px;z-index:99;display:flex;gap:10px}
+  .lib-bar a,.lib-bar button{font-family:'Inter',sans-serif;font-weight:600;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:12px 18px;border:1px solid #3A382F;background:rgba(14,13,11,.9);color:var(--paper);cursor:pointer;text-decoration:none}
+  .lib-bar button{background:var(--paper);color:var(--black);border-color:var(--paper)}
+
+  @media(max-width:1000px){
+    .e-row{grid-template-columns:60px 1fr;row-gap:8px}
+    .e-row p,.e-row .read{grid-column:2}
+    .people-grid{grid-template-columns:1fr 1fr}
+    .slide{width:78vw}
+    .nav{display:none}
+    .meta{display:none}
+  }
+  @media(max-width:620px){
+    .wrap{padding:0 20px}
+    .people-grid{grid-template-columns:1fr}
+    .hero-in{padding:0 20px 44px}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="topbar">
+    <div class="logo">Aperture Review <i>· est. 1998</i></div>
+    <nav class="nav">
+      <a href="#essays">Essays</a>
+      <a href="#people">Photographers</a>
+      <a href="#sub">Subscribe</a>
+    </nav>
+    <div class="meta">Issue 41 — Autumn 26</div>
+  </div>
+</div>
+
+<section class="hero">
+  <img src="https://picsum.photos/seed/aperture-hero/1900/1200" alt="">
+  <div class="scrim"></div>
+  <div class="hero-in">
+    <div class="inner">
+      <div class="issue">Issue 41 · The Fog Issue · 132 pages, printed quarterly</div>
+      <h1 class="serif">The Fog <i>Issue.</i></h1>
+      <div class="dek">
+        <p>Twelve photographers chased the same weather for four months. What came back was less about fog and more about everything it hides.</p>
+        <a class="open" href="#essays">Open the issue ↓</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="hgallery">
+  <div class="wrap">
+    <div class="hg-head">
+      <h2 class="serif">Plates — drag or scroll <i style="color:var(--gray)">sideways</i></h2>
+      <span>08 of 31 plates shown</span>
+    </div>
+    <div class="rail">
+      <div class="slide"><img src="https://picsum.photos/seed/ap-g1/1040/760" alt=""><div class="cap"><b>Plate I — Harbour, 6:12am</b><span>M. Okafor</span></div></div>
+      <div class="slide"><img src="https://picsum.photos/seed/ap-g2/1040/760" alt=""><div class="cap"><b>Plate IV — The ferry never came</b><span>R. Lindqvist</span></div></div>
+      <div class="slide"><img src="https://picsum.photos/seed/ap-g3/1040/760" alt=""><div class="cap"><b>Plate VII — Pines, holding</b><span>T. Amsel</span></div></div>
+      <div class="slide"><img src="https://picsum.photos/seed/ap-g4/1040/760" alt=""><div class="cap"><b>Plate XI — Radio mast, half-gone</b><span>M. Okafor</span></div></div>
+      <div class="slide"><img src="https://picsum.photos/seed/ap-g5/1040/760" alt=""><div class="cap"><b>Plate XIV — Coast road, closed</b><span>J. Barros</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="essays" id="essays">
+  <div class="wrap">
+    <div class="hg-head">
+      <h2 class="serif">Essays in this issue</h2>
+      <span>read online or in print</span>
+    </div>
+    <div class="e-row">
+      <div class="no">i.</div>
+      <div><h3>On photographing <i>weather</i>, not places</h3></div>
+      <p>The fog isn't the subject; it's the permission. A craft essay on waiting for the sky to make the shot unmakeable.</p>
+      <span class="read">Craft · 14 min</span>
+    </div>
+    <div class="e-row">
+      <div class="no">ii.</div>
+      <div><h3>M. Okafor's <i>harbour winter</i></h3></div>
+      <p>Four months, one pier, 61 keepers. The portfolio that anchors this issue, reproduced at press scale.</p>
+      <span class="read">Portfolio · 22 plates</span>
+    </div>
+    <div class="e-row">
+      <div class="no">iii.</div>
+      <div><h3>In defence of the <i>failed</i> contact sheet</h3></div>
+      <p>What 2,400 rejected frames taught three photographers about the ones they kept.</p>
+      <span class="read">Interview · 18 min</span>
+    </div>
+    <div class="e-row">
+      <div class="no">iv.</div>
+      <div><h3>Printing fog: a <i>technical</i> nightmare</h3></div>
+      <p>Our press broke two rules and one roller to get plate VII right. Here's exactly how.</p>
+      <span class="read">Print · 9 min</span>
+    </div>
+  </div>
+</section>
+
+<section class="people" id="people">
+  <div class="wrap">
+    <div class="hg-head">
+      <h2 class="serif">In this issue</h2>
+      <span>four photographers · four cities · one weather</span>
+    </div>
+    <div class="people-grid">
+      <div class="person"><img src="https://picsum.photos/seed/ap-p1/560/600" alt=""><span class="nm">M. Okafor</span><span class="loc">Lagos — harbour winter</span></div>
+      <div class="person"><img src="https://picsum.photos/seed/ap-p2/560/600" alt=""><span class="nm">R. Lindqvist</span><span class="loc">Gothenburg — the ferry</span></div>
+      <div class="person"><img src="https://picsum.photos/seed/ap-p3/560/600" alt=""><span class="nm">T. Amsel</span><span class="loc">Freiburg — pines</span></div>
+      <div class="person"><img src="https://picsum.photos/seed/ap-p4/560/600" alt=""><span class="nm">J. Barros</span><span class="loc">Porto — coast road</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sub" id="sub">
+  <div class="wrap">
+    <h2 class="serif">Four issues a year. <i>Printed like we mean it.</i></h2>
+    <p>£68 annually — the printed quarterly plus the full online archive back to 1998.</p>
+    <form onsubmit="this.querySelector('button').textContent='Subscribed ✓';return false">
+      <input type="email" placeholder="your@email" required>
+      <button type="submit">Subscribe</button>
+    </form>
+    <div class="micro">Shipped worldwide · cancel whenever</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 Aperture Review Ltd</div>
+    <div>Printed in Lancashire on 150gsm uncoated</div>
+    <div><a href="#">Stockists</a> · <a href="#">Submissions</a> · <a href="#">Instagram</a></div>
+  </div>
+</footer>
+
+<div class="lib-bar">
+  <a href="../../index.html">← Gallery</a>
+  <button id="copyPrompt" type="button">Copy prompt</button>
+</div>
+
+<script type="text/plain" id="design-prompt">Photography magazine issue page — near-black, image-first, editorial type overlays.
+
+SYSTEM: Near-black (#0E0D0B) + warm paper (#EFEDE8) text + warm gray for metadata. Faces: Instrument Serif for display (with italic gray counter-words) + Inter for body. Photos are desaturated (~55% saturation) and gain color on hover; ALL structure is 1px #2A2822 hairlines; type is small and tracked uppercase for metadata ("ISSUE 41 · AUTUMN 26 · 132 PAGES").
+
+SECTIONS: hairline topbar (serif logo with italic "est. 1998", uppercase nav, right-aligned issue meta) → FULL-BLEED hero: photo at 80% brightness under a bottom scrim, bottom-left overlay with tracked issue line, a giant serif headline ("The Fog Issue." with the counter-word in italic gray), and a dek row: honest description + underlined "OPEN THE ISSUE ↓" → horizontal-scroll GALLERY: a snap-scrolling rail of large photo slides (520px, hover-to-color) each captioned as a numbered plate in italic serif ("Plate I — Harbour, 6:12am") with photographer credit; header admits "drag or scroll sideways" and counts the plates → essays: hairline full-width rows (roman numeral, large serif title with italic word, gray description, uppercase read-time tag) that fill #141310 on hover → photographers: 4-up grayscale portraits with paper label chips (italic serif names) + uppercase city captions; grayscale→color on hover → subscribe: centered serif statement ("Printed like we mean it."), price line ("£68 annually — the printed quarterly plus the archive"), underline-less form (transparent input + paper button with JS success state), tracked micro-note → hairline footer with a lovely physical fact ("Printed in Lancashire on 150gsm uncoated").
+
+MOTION: rail scrolls horizontally with snap; photos gain color on hover; rows fill on hover. The restraint lets the photography breathe.
+
+ADAPT: any photo journal, print magazine, gallery program, or portfolio issue. Keep: the full-bleed hero with serif-overlay title, the numbered-plate horizontal rail, roman-numeral essay rows, and the physical-print footer detail.</script>
+
+<script>
+  const btn=document.getElementById('copyPrompt');
+  btn.addEventListener('click',async()=>{
+    const txt=document.getElementById('design-prompt').textContent.trim();
+    try{await navigator.clipboard.writeText(txt);btn.textContent='Copied ✓';}
+    catch(e){btn.textContent='Press ⌘C';}
+    setTimeout(()=>btn.textContent='Copy prompt',1800);
+  });
+</script>
+</body>
+</html>

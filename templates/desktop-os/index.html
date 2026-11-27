@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JIN-OS v4 — Jin Watanabe, product designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --desk:#1D2029;
+    --desk2:#232736;
+    --win:#F7F6F2;
+    --winbar:#E9E7E0;
+    --ink:#1C1C22;
+    --dim:#6E6C66;
+    --blue:#4D7CFF;
+    --green:#3BB273;
+    --red:#E5544B;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--desk);color:var(--ink);font-family:'Space Grotesk',sans-serif;font-size:15px;line-height:1.6;overflow-x:clip;height:100vh;overflow-y:auto}
+  html{overflow-x:clip}
+  .mono{font-family:'JetBrains Mono',monospace}
+  a{color:inherit}
+
+  /* menu bar */
+  .menubar{position:sticky;top:0;z-index:400;background:rgba(20,22,30,.85);backdrop-filter:blur(14px);color:#C9CBD6;font-family:'JetBrains Mono';font-size:12px;display:flex;justify-content:space-between;align-items:center;padding:9px 18px;border-bottom:1px solid rgba(255,255,255,.08)}
+  .menubar .l{display:flex;gap:20px;align-items:center}
+  .menubar .l .apple{font-size:14px}
+  .menubar .l b{color:#fff;font-weight:700}
+  .menubar .l span{cursor:default}
+  .menubar .l span:hover{color:#fff}
+  .menubar .r{display:flex;gap:16px;align-items:center}
+  .menubar .r .batt{display:inline-flex;gap:4px;align-items:center}
+
+  /* desktop icons */
+  .desktop{position:relative;min-height:calc(100vh - 36px - 74px);padding:26px;display:block}
+  .dicons{position:fixed;left:14px;top:52px;z-index:5;display:grid;gap:18px}
+  .dicon{width:76px;text-align:center;color:#C9CBD6;font-family:'JetBrains Mono';font-size:10.5px;cursor:pointer;user-select:none}
+  .dicon .box{width:52px;height:52px;margin:0 auto 6px;background:linear-gradient(145deg,#2E3242,#242836);border:1px solid rgba(255,255,255,.14);border-radius:12px;display:grid;place-items:center;font-size:20px;transition:transform .15s,box-shadow .15s}
+  .dicon:hover .box{transform:translateY(-3px);box-shadow:0 6px 18px rgba(0,0,0,.4)}
+  .dicon span{background:rgba(20,22,30,.5);border-radius:5px;padding:1px 4px}
+
+  /* windows */
+  .win{position:absolute;background:var(--win);border-radius:12px;box-shadow:0 24px 70px rgba(0,0,0,.5),0 2px 0 rgba(255,255,255,.15) inset;width:640px;z-index:10;overflow:hidden;border:1px solid rgba(0,0,0,.4)}
+  .win.max{left:26px !important;top:26px !important;width:calc(100% - 130px) !important;z-index:300}
+  .tbar{display:flex;align-items:center;gap:8px;background:linear-gradient(var(--winbar),#DDDAD2);padding:11px 14px;cursor:grab;user-select:none;border-bottom:1px solid #CCC9BF}
+  .tbar:active{cursor:grabbing}
+  .dot{width:13px;height:13px;border-radius:50%;border:1px solid rgba(0,0,0,.15)}
+  .dot.r{background:var(--red)}.dot.y{background:#E5B93C}.dot.g{background:var(--green)}
+  .tbar .tt{flex:1;text-align:center;font-family:'JetBrains Mono';font-size:11.5px;color:#57554E;font-weight:500}
+  .wbody{padding:26px 30px 30px;max-height:64vh;overflow-y:auto}
+
+  /* window content bits */
+  .wbody h2{font-family:'Space Grotesk';font-weight:700;font-size:22px;letter-spacing:-.01em;margin-bottom:12px}
+  .wbody p{color:#3B3A42;font-size:14.5px;margin-bottom:12px}
+  .tagrow{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px}
+  .tag{font-family:'JetBrains Mono';font-size:11px;background:#E7E5DE;border:1px solid #D5D2C8;border-radius:6px;padding:5px 10px;color:#57554E}
+  .prow{display:grid;grid-template-columns:86px 1fr auto;gap:16px;padding:14px 0;border-top:1px solid #DDDAD2;align-items:center}
+  .prow img{width:86px;height:60px;object-fit:cover;border-radius:8px;border:1px solid #CCC9BF}
+  .prow b{font-size:14.5px;display:block}
+  .prow small{color:var(--dim);font-size:12.5px}
+  .prow .yr{font-family:'JetBrains Mono';font-size:11px;color:var(--dim)}
+  .mailline{display:flex;gap:10px;padding:9px 0;border-bottom:1px dashed #D5D2C8;font-size:14px}
+  .mailline .k{font-family:'JetBrains Mono';font-size:11px;color:var(--dim);width:88px;padding-top:2px;flex:none}
+  .mailbtn{display:inline-block;margin-top:16px;background:var(--blue);color:#fff;font-family:'JetBrains Mono';font-weight:700;font-size:12px;padding:10px 18px;border-radius:8px;text-decoration:none}
+  .mailbtn:hover{filter:brightness(1.1)}
+
+  /* dock */
+  .dock{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:400;background:rgba(20,22,30,.75);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:8px 10px;display:flex;gap:8px}
+  .dock .dk{width:48px;height:48px;border-radius:12px;background:linear-gradient(145deg,#31354A,#262A3A);display:grid;place-items:center;font-size:21px;cursor:pointer;transition:transform .16s}
+  .dock .dk:hover{transform:translateY(-10px) scale(1.18)}
+  .dock .sep{width:1px;background:rgba(255,255,255,.15);margin:6px 4px}
+
+  /* mobile fallback */
+  .mobile-note{display:none;padding:60px 24px;text-align:center;color:#C9CBD6}
+
+  /* library bar */
+  .lib-bar{position:fixed;right:18px;bottom:86px;z-index:500;display:flex;gap:10px}
+  .lib-bar a,.lib-bar button{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:11.5px;padding:11px 16px;border:1px solid rgba(255,255,255,.2);background:rgba(20,22,30,.9);color:#E7E7EF;cursor:pointer;text-decoration:none;border-radius:9px}
+  .lib-bar button{background:var(--blue);border-color:var(--blue)}
+
+  @media(max-width:900px){
+    .desktop{display:none}
+    .dicons{display:none}
+    .dock{display:none}
+    .mobile-note{display:block;min-height:70vh}
+    .mobile-note .card{background:var(--win);color:var(--ink);border-radius:14px;padding:30px;text-align:left;margin-top:24px}
+  }
+</style>
+</head>
+<body>
+
+<div class="menubar">
+  <div class="l">
+    <span class="apple">◉</span><b>jin-os</b>
+    <span>File</span><span>Windows</span><span>Playground</span><span>Help</span>
+  </div>
+  <div class="r">
+    <span class="batt">□□□ 84%</span><span>TKY 21:14</span>
+  </div>
+</div>
+
+<div class="desktop" id="desktop">
+  <div class="dicons">
+    <div class="dicon" onclick="focusWin('wAbout')"><div class="box">🙂</div><span>about.txt</span></div>
+    <div class="dicon" onclick="focusWin('wWork')"><div class="box">🗂</div><span>work_2026</span></div>
+    <div class="dicon" onclick="focusWin('wMail')"><div class="box">✉️</div><span>contact.mail</span></div>
+    <div class="dicon" onclick="focusWin('wPlay')"><div class="box">🎛</div><span>playground</span></div>
+  </div>
+
+  <!-- about window -->
+  <div class="win" id="wAbout" style="left:120px;top:70px;width:560px">
+    <div class="tbar" onmousedown="dragStart(event,'wAbout')">
+      <span class="dot r" onclick="closeWin('wAbout')" title="close"></span><span class="dot y"></span><span class="dot g" onclick="toggleMax('wAbout')" title="zoom"></span>
+      <span class="tt">about_me.txt — read-only</span>
+    </div>
+    <div class="wbody">
+      <h2>Jin Watanabe — product designer</h2>
+      <p>Ten years designing tools people stare at all day: developer platforms, design systems, and one haunted museum kiosk nobody talks about.</p>
+      <p>Currently at <b>Fieldnote</b>, previously Helio and Pallas. I believe in fewer modals, honest empty states, and shipping the boring 80% first.</p>
+      <div class="tagrow">
+        <span class="tag">design systems</span><span class="tag">dev tools</span><span class="tag">prototyping</span><span class="tag">motion (restrained)</span><span class="tag">keynotes</span>
+      </div>
+      <p class="mono" style="font-size:12px;color:var(--dim)">status: open to interesting problems · Tokyo / remote</p>
+    </div>
+  </div>
+
+  <!-- work window -->
+  <div class="win" id="wWork" style="left:520px;top:250px;width:680px;z-index:20">
+    <div class="tbar" onmousedown="dragStart(event,'wWork')">
+      <span class="dot r" onclick="closeWin('wWork')"></span><span class="dot y"></span><span class="dot g" onclick="toggleMax('wWork')"></span>
+      <span class="tt">work_2026 — 4 items, 2.4 GB</span>
+    </div>
+    <div class="wbody">
+      <h2>Selected work</h2>
+      <div class="prow">
+        <img src="https://picsum.photos/seed/jin-p1/240/180" alt="">
+        <div><b>Fieldnote — editor v3</b><small>Rebuilt the writing surface; typing latency down 340ms. 60K daily writers.</small></div>
+        <span class="yr">2025–26</span>
+      </div>
+      <div class="prow">
+        <img src="https://picsum.photos/seed/jin-p2/240/180" alt="">
+        <div><b>Helio — design system “Kumo”</b><small>240 components, one token source. Adoption 96% in six months.</small></div>
+        <span class="yr">2023–25</span>
+      </div>
+      <div class="prow">
+        <img src="https://picsum.photos/seed/jin-p3/240/180" alt="">
+        <div><b>Pallas — onboarding rewrite</b><small>Activation +31% by deleting 5 of 7 setup screens.</small></div>
+        <span class="yr">2022–23</span>
+      </div>
+      <div class="prow">
+        <img src="https://picsum.photos/seed/jin-p4/240/180" alt="">
+        <div><b>Museum kiosk (haunted)</b><small>Shipped on time. The ghost is a separate incident.</small></div>
+        <span class="yr">2021</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- mail window -->
+  <div class="win" id="wMail" style="left:150px;top:420px;width:520px;z-index:30">
+    <div class="tbar" onmousedown="dragStart(event,'wMail')">
+      <span class="dot r" onclick="closeWin('wMail')"></span><span class="dot y"></span><span class="dot g" onclick="toggleMax('wMail')"></span>
+      <span class="tt">contact.mail — replies within 48h</span>
+    </div>
+    <div class="wbody">
+      <div class="mailline"><span class="k">email</span><span>jin@jinos.example</span></div>
+      <div class="mailline"><span class="k">portfolio pdf</span><span>12 cases, 4MB, no NDA juice</span></div>
+      <div class="mailline"><span class="k">elsewhere</span><span>Read.cv · Are.na · GitHub</span></div>
+      <div class="mailline"><span class="k">speaking</span><span>Signal 27 — “Designing the boring 80%”</span></div>
+      <a class="mailbtn" href="#">Compose new message ↗</a>
+    </div>
+  </div>
+
+  <!-- playground window -->
+  <div class="win" id="wPlay" style="left:760px;top:80px;width:420px;z-index:25">
+    <div class="tbar" onmousedown="dragStart(event,'wPlay')">
+      <span class="dot r" onclick="closeWin('wPlay')"></span><span class="dot y"></span><span class="dot g" onclick="toggleMax('wPlay')"></span>
+      <span class="tt">playground — do not resize</span>
+    </div>
+    <div class="wbody">
+      <h2>Experiments</h2>
+      <p class="mono" style="font-size:12px;color:var(--dim);margin-bottom:14px">things built instead of sleeping</p>
+      <div class="tagrow" style="margin-top:0">
+        <span class="tag">cursor physics demo</span><span class="tag">window manager sim</span><span class="tag">this website</span><span class="tag">a sleep tracker I abandoned</span>
+      </div>
+      <p style="font-size:13px">Yes — this portfolio is itself the experiment. If you dragged this window, it worked. If you closed it, rude.</p>
+    </div>
+  </div>
+
+  <div class="mobile-note">
+    <h2 style="color:#fff;font-size:22px">Jin-OS is a desktop experience.</h2>
+    <div class="card">
+      <b>Jin Watanabe — product designer</b>
+      <p style="margin-top:10px">Ten years of dev tools, design systems, and shipping the boring 80% first. Currently at Fieldnote, Tokyo.</p>
+      <p class="mono" style="margin-top:12px;font-size:12px">jin@jinos.example · open on a bigger screen for the full OS</p>
+    </div>
+  </div>
+</div>
+
+<div class="dock">
+  <div class="dk" onclick="focusWin('wAbout')" title="about">🙂</div>
+  <div class="dk" onclick="focusWin('wWork')" title="work">🗂</div>
+  <div class="dk" onclick="focusWin('wPlay')" title="playground">🎛</div>
+  <div class="dk" onclick="focusWin('wMail')" title="contact">✉️</div>
+  <div class="sep"></div>
+  <div class="dk" onclick="location.reload()" title="restart">⏻</div>
+</div>
+
+<div class="lib-bar">
+  <a href="../../index.html">← Gallery</a>
+  <button id="copyPrompt" type="button">Copy prompt</button>
+</div>
+
+<script type="text/plain" id="design-prompt">Portfolio site built as a FAKE DESKTOP OPERATING SYSTEM — the whole page is the portfolio.
+
+SYSTEM: Dark desktop (#1D2029) with a sticky translucent MENU BAR at top (mono 12px: system logo ◉ + bold "jin-os", menus File/Windows/Playground/Help, right side battery + local time) and a floating DOCK at bottom (translucent blurred rounded bar; app icons that magnify and lift on hover; separator + restart icon). Desktop background holds fixed app ICONS in a left column (rounded squares with emoji glyphs + mono labels, click focuses windows). All content lives in MAC-STYLE WINDOWS: light paper (#F7F6F2), 12px radii, deep soft shadows, title bars with traffic lights (red closes, green zooms-maximizes, both wired to JS), a centered mono title, and a GRABBEABLE title bar — implement window dragging via mousedown/mousemove on the title bar (position:absolute, track offsets, pointer-events none on body during drag). Windows overlap with different z-indexes; clicking one brings it to front.
+
+WINDOWS: "about_me.txt — read-only" (bio, tag chips, mono status line) · "work_2026 — 4 items, 2.4 GB" (file-list rows: thumbnail, name, one-line outcome with a metric, year) · "contact.mail — replies within 48h" (dashed-rule rows: email/portfolio PDF/elsewhere/speaking + blue compose button) · "playground — do not resize" (experiment tags + a wink: "Yes — this portfolio is itself the experiment. If you dragged this window, it worked."). Types: Space Grotesk for window content, JetBrains Mono for system chrome, labels, and file names. Humor is the personality: deadpan file sizes, an item marked "(haunted)", a status line.
+
+MOBILE: replace the OS with a simple card (bio + email + "open on a bigger screen for the full OS") — the OS is desktop-only by design.
+
+MOTION: dock magnification, icon hover lifts, window drag + focus z-ordering, traffic-light close (display:none). That's it — the illusion is the motion.
+
+ADAPT: any individual's portfolio (designer, engineer, writer). Keep: menu bar + dock + draggable windows triad, file-list work rows with one-metric outcomes, deadpan system copy, and the meta joke that the site is the product.</script>
+
+<script>
+  const btn=document.getElementById('copyPrompt');
+  btn.addEventListener('click',async()=>{
+    const txt=document.getElementById('design-prompt').textContent.trim();
+    try{await navigator.clipboard.writeText(txt);btn.textContent='Copied ✓';}
+    catch(e){btn.textContent='Press ⌘C';}
+    setTimeout(()=>btn.textContent='Copy prompt',1800);
+  });
+  // window manager
+  let z=40;
+  function focusWin(id){
+    const w=document.getElementById(id);
+    if(!w)return;
+    w.style.zIndex=++z;
+    w.style.display='block';
+  }
+  function closeWin(id){const w=document.getElementById(id);if(w)w.style.display='none';}
+  function toggleMax(id){
+    const w=document.getElementById(id);
+    if(!w)return;
+    w.classList.toggle('max');
+    if(!w.classList.contains('max')){w.style.left=w.dataset.l||w.style.left;w.style.top=w.dataset.t||w.style.top;}
+    else{w.dataset.l=w.style.left;w.dataset.t=w.style.top;w.style.left='26px';w.style.top='30px';}
+  }
+  function dragStart(e,id){
+    if(e.target.classList.contains('dot'))return;
+    const w=document.getElementById(id);
+    focusWin(id);
+    const r=w.getBoundingClientRect();
+    const ox=e.clientX-r.left, oy=e.clientY-r.top;
+    w.style.width=r.width+'px';
+    function move(ev){
+      const d=document.getElementById('desktop').getBoundingClientRect();
+      let x=ev.clientX-d.left-ox, y=ev.clientY-d.top-oy;
+      x=Math.max(0,Math.min(x,d.width-r.width-10));
+      y=Math.max(0,Math.min(y,d.height-90));
+      w.style.left=x+'px';w.style.top=y+'px';
+    }
+    function up(){document.removeEventListener('mousemove',move);document.removeEventListener('mouseup',up);}
+    document.addEventListener('mousemove',move);
+    document.addEventListener('mouseup',up);
+  }
+</script>
+</body>
+</html>
