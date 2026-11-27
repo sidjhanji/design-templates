@@ -1,6 +1,6 @@
 # The Layout Library
 
-Twenty-one original landing-page **design systems** — each a complete, self-contained HTML template plus the **AI-ready design prompt** that regenerates its grammar for any brand.
+Thirty-two original landing-page **design systems** — each a complete, self-contained HTML template plus the **AI-ready design prompt** that regenerates its grammar for any brand.
 
 Built on one idea, learned from studying the best template libraries: the value of a design isn't its pixels, it's its **constraints** — 2–3 colors, one display face + one body face, one metaphor, one repeating section skeleton. Every template here encodes those constraints, and its `prompt.md` spells them out so any AI coding tool (or human) can rebuild the same grammar with different tokens and copy.
 
@@ -31,6 +31,17 @@ Built on one idea, learned from studying the best template libraries: the value 
 | [NGO Documentary](templates/ngo-documentary/) | Nonprofit | Photojournalism layout, published failures, outcome-priced tiers |
 | [Japanese Vertical Type](templates/yakitori-vertical/) | Restaurant | Vertical-rl JP typography, hanko seal, hairline menu rows |
 | [Calculator Fintech](templates/calc-fintech/) | Fintech | Hero IS a working calculator, mono numbers, live JS outputs |
+| [AI Aurora Glass](templates/ai-aurora/) | AI / SaaS | Drifting aurora field, glass panels, gradient-clipped type |
+| [Y2K Chrome Drop](templates/y2k-chrome/) | Commerce (drops) | Chrome-clipped text + CSS orbs, bubble type, numbered drop |
+| [Desktop-OS Portfolio](templates/desktop-os/) | Portfolio | Fake operating system: draggable windows, dock, menu bar |
+| [Photo Magazine Issue](templates/photo-magazine/) | Photography | Full-bleed hero, numbered-plate horizontal rail, hairlines |
+| [Longform Editorial](templates/longform-editorial/) | Media | Newsreader essay: drop cap, sticky TOC, pull quotes, footnotes |
+| [Album Drop](templates/album-drop/) | Music | Artwork hero, numbered tracklist, spinning CSS vinyl module |
+| [Book Publisher](templates/book-publisher/) | Publishing | CSS-drawn typographic covers, catalog rows, colophon |
+| [Football Matchday Hub](templates/sports-matchday/) | Sports | VS lockup, form-guide chips, league table, CSS jersey cards |
+| [Fine-Dining Tasting Menu](templates/tasting-menu/) | Hospitality | Roman-numeral courses, chef inversion, chip reservation card |
+| [Medical Clinic](templates/clinic-medical/) | Health | Calm teal trust system, working chip/slot booking widget |
+| [Coffee Subscription](templates/coffee-subscription/) | Food (DTC) | Kraft packaging system, LIVE subscription builder with drawn bag |
 
 ## How to use
 

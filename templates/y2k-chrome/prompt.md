@@ -1,0 +1,11 @@
+# Design prompt — BLINK ♡ — chrome edition drop 09
+
+Y2K-revival product drop page — chrome, bubbles, and sparkles with cartoon-poster structure.
+
+SYSTEM: Off-white (#F4F2F8) + ink (#14121B) + ONE iridescent "chrome" gradient reused everywhere (silver→lilac→aqua, multi-stop linear). Faces: Unbounded (rounded-futuristic display) for everything loud, Inter for body. Chrome gradient is applied via background-clip:text to headlines and numerals, and to CSS-drawn product orbs (radial circles with hard inset shadows + white specular highlight blob). Structure is CARTOON-POSTER: thick 3px ink borders, hard offset shadows (7–10px, no blur), pill buttons that rotate -2° and square-off on hover, dashed separator rules, ✦ sparkles that twinkle, ♡ hearts in the brand name.
+
+SECTIONS: ink marquee ticker (drop facts, lilac ✦ separators) → pill nav (rounded logo with pink heart, links that get ink pill backgrounds on hover, lilac puff CTA) → centered hero: TWO-LINE uppercase display headline where each line carries chrome-clipped text, a row of overlapping CSS chrome orbs of varying sizes, blunt scarcity subcopy ("300 numbered pairs... never made again"), ink + puff CTAs, twinkling ✦ sparkles absolutely placed → iridescent gradient marquee band (3px ink borders, ♡ separators, Unbounded caps) → product split: LEFT = a rounded stage panel (soft gradient fill, ink border, hard shadow) containing the big chrome orb with animated dashed halo and two rotated spec chips ("№ 084/300", "your name engraved ♡"); RIGHT = drop label pill, display title, price with strikethrough post-drop price, dashed spec list with ✦ bullets, CTAs, a pink stock counter ("217 of 300 left — closes Sunday") → dark specs band (ink, big 34px radius, 4-up chrome-clipped numerals) → past drops: 3 white cards with gradient image bands + mini orb, hard shadows that grow on hover, sold-out buttons vs live one → ink footer with giant chrome-clipped wordmark and list-join CTA.
+
+MOTION: tickers scroll, halo rotates, sparkles twinkle, orbs lift, buttons wobble. Playful but the drop-scarcity copy does the selling.
+
+ADAPT: any limited-run product (earbuds, sneakers, skate decks, controllers). Keep: chrome-clipped display text, CSS chrome orbs with specular highlights, the drop counter with real remaining stock, and the "no restock, ever" promise.

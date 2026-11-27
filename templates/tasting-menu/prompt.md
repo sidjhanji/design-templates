@@ -1,0 +1,11 @@
+# Design prompt — SABLE — nine courses, one table
+
+Fine-dining tasting-menu restaurant page — quiet luxury, roman-caps elegance, one menu with no choices.
+
+SYSTEM: Warm ivory (#F5F1E8) + deep aubergine (#31202F / #3E2A3C) + gold (#B08D4F). Faces: Marcellus (roman inscription serif, letterspaced) for ALL display; Inter only for descriptions and controls. Gold is used like gilding: section labels, roman numerals, wine pairings, the monogram ring. Structure: centered composition, 1px hairlines, one aubergine inversion. Photos slightly desaturated. Tracked uppercase 11px labels (.26em) are the house style.
+
+SECTIONS: centered topbar — gold-ring monogram "S", wide-letterspaced SERIF wordmark, thin uppercase nav → centered hero: tracked label, giant serif headline with one gold-italic phrase ("Nine courses. One table. Eighteen seats."), honest positioning ("no entrée list, no substitutions, no rush") → THE MENU: serif section head + dated label ("written Tuesday, served until it changes"), then nine hairline course rows — ROMAN NUMERAL I–IX in gold, Marcellus dish name, one witty-sincere description ("the towel is for your dignity"), right-aligned tiny uppercase wine pairing; prices as a centered italic footnote line → chef inversion on aubergine: round gold-ringed portrait, large serif quote about the promise of the menu, tracked gold citation → the room: split layout (photo + prose "and the rules of the house" + dashed-rule fact rows: seatings / duration / dietaries / dress) → RESERVATION MODULE: an ivory card with gold border floating on the aubergine section; serif title, "bookings open on the 1st" label, then THREE chip-selector groups (date / seating / guests) — pill chips that fill aubergine when selected (JS) — full-width aubergine request button with JS confirmation, and a fine-print line with human terms ("card charged at the end of the evening, never before") → private dining: centered serif invitation → hairline footer with address between dashes.
+
+MOTION: chip selection state only. Elegance = restraint + the roman numerals.
+
+ADAPT: tasting-menu restaurants, chef's tables, wine bars, supper clubs. Keep: roman-numeral course rows with wine pairings, the inversion chef quote, chip-based reservation card, and copy that states the house rules plainly.

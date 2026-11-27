@@ -1,0 +1,11 @@
+# Design prompt — HARBORLIGHT HEALTH — primary care, unhurried
+
+Medical clinic landing page that feels calm, human, and unhurried — trust through softness and specificity.
+
+SYSTEM: Mist white (#F2F7F6) + deep teal (#0E4F4C / #146562) + pale sand panels (#E4EFEA) + a green pulse-dot (#2FA57D). Faces: Inter Tight bold (tight tracking) for display, Inter body. Radii 12–24px, everything soft: shadows are teal-tinted and low, borders are hairlines (#D8E4E0). No stock-clinic clichés — the warmth comes from copy specificity ("Dr. Chen remembered my dog's name" — actual review).
+
+SECTIONS: soft topbar (rounded-square cross mark in teal, links, teal Book CTA) → split hero: pulse-dot pill ("Same-week appointments — usually 2 days"), giant teal headline ("Healthcare that doesn't rush you."), blunt positioning ("Thirty-minute slots... a phone that a human answers"), teal + light CTAs, mono hours line; right = rounded photo with a floating review card overhanging its corner → services on white band: 3 mist cards with teal icon squares, honest descriptions, teal underlined links → doctors: 4-up white cards (photo, name, teal specialty, languages spoken) — continuity pitch in the section title ("You'll see the same faces every visit") → THE BOOKING MODULE on a full TEAL section: left = serif-scale headline ("Three taps and it's on the calendar"), benefits list with mint checkmarks; right = a WHITE booking card with three numbered chip groups — visit type (New patient / Annual / Urgent / Video), day chips, and a 3×3 TIME-SLOT grid where filled slots select teal and full ones are dimmed/disabled — then a full-width confirm button whose label names the actual chosen doctor/time and flips to a success state (JS), plus "Bring nothing. Your records arrive before you do." → FAQ: split layout, teal headline beside hairline accordions answering insurance/flat-price/doctor-choice/video with numbers ($140 flat) → white footer with nurse-line info.
+
+MOTION: pulse dot, 4px lifts, chip/slot selection. Calm is the aesthetic; the working booking widget is the product.
+
+ADAPT: clinics, dental, physio, veterinary, wellness practices. Keep: pulse-dot availability pill, floating review card, numbered chip/slot booking card with a confirm button that echoes the selection, and FAQ answers that contain real numbers.

@@ -1,0 +1,11 @@
+# Design prompt — PILCROW PRESS — books worth keeping slow
+
+Independent book publisher page — the covers ARE the design system, drawn in CSS.
+
+SYSTEM: Book-paper cream (#F6F1E7) + ink (#1C1712) + plum (#5B2A4E) as the single imprint color + antique gold (#B9975B) for marks. Faces: Spectral (a serif literally designed for books) for display AND long prose, Inter for functional text, JetBrains Mono for catalog numbers and metadata labels. Radii are 3px — book-like, not bubbly. Structure: 1px ink rules divide bands; the second catalog band sits on a slightly darker paper (#F1EBDF) like an endpaper.
+
+SECTIONS: hairline topbar (round plum ¶ monogram, Spectral wordmark, small nav, plum CTA) → centered manifesto hero: tracked mono label ("Independent publisher · Copenhagen"), giant serif statement with an italic plum word ("Books worth keeping slow."), serif dek about restraint ("four to six titles a year"), three gold pilcrow marks as a printer's ornament → THE FRONTLIST: CSS-DRAWN BOOK COVERS — a 4-up shelf where each cover is a flat colored rectangle (plum / slate blue / cream-with-ink-border / gold) with a spine highlight (2px translucent rule inset left), tiny mono imprint tag, Spectral title, italic author; covers LIFT with deeper shadows on hover; below each, caption row (title, pp count, mono price — one with a strikethrough) → back catalogue on endpaper band: mono-numbered hairline rows (PP-031, Spectral title with italic subtitle, author, underlined "Buy £18 →") that fill cream on hover → "The Proof" newsletter on FULL PLUM: one letter a month "written by the editors, not a marketing tool", a simple form (translucent input + gold button with JS success), mono no-tracking fine print → COLOPHON: split layout — "A press is a set of refusals." manifesto prose beside a dashed-ruled fact table (titles in print: "31 — every book we've ever made" / editing window 9–14 months / paper stock / printer name / submissions window) → mono micro-footer ("Set in Spectral & Inter").
+
+MOTION: cover lifts on hover, rows tint. The typographic covers and the refusals do the selling.
+
+ADAPT: any publisher, zine, journal, or print product. Keep: CSS-drawn typographic covers, mono-numbered catalog rows, the colophon fact table, and the anti-haste manifesto voice.

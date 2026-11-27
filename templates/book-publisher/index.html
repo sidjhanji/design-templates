@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PILCROW PRESS — books worth keeping slow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F6F1E7;
+    --ink:#1C1712;
+    --plum:#5B2A4E;
+    --gold:#B9975B;
+    --dim:#7A7263;
+    --line:#DDD4C4;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--cream);color:var(--ink);font-family:'Inter',sans-serif;font-size:15.5px;line-height:1.65}
+  .serif{font-family:'Spectral',serif;font-weight:400;line-height:1.2;letter-spacing:-.01em}
+  .serif i{font-style:italic;color:var(--plum)}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 44px}
+  a{color:inherit}
+  .up{font-family:'JetBrains Mono';font-size:10.5px;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:var(--dim)}
+
+  /* topbar */
+  .topbar{display:flex;justify-content:space-between;align-items:center;padding:24px 0;border-bottom:1px solid var(--ink)}
+  .logo{display:flex;align-items:center;gap:12px;font-family:'Spectral';font-weight:500;font-size:22px}
+  .logo .pil{width:36px;height:36px;border-radius:50%;background:var(--plum);color:var(--cream);display:grid;place-items:center;font-family:'Spectral';font-weight:600;font-size:20px}
+  .nav{display:flex;gap:28px;font-size:13px;font-weight:600;letter-spacing:.06em;color:var(--dim)}
+  .nav a{text-decoration:none}
+  .nav a:hover{color:var(--plum)}
+  .btn{display:inline-block;background:var(--plum);color:var(--cream);font-weight:600;font-size:14px;padding:13px 26px;border-radius:3px;text-decoration:none;border:none;cursor:pointer;font-family:'Inter';transition:background .15s}
+  .btn:hover{background:var(--ink)}
+  .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+  .btn.ghost:hover{background:var(--ink);color:var(--cream)}
+
+  /* manifesto hero */
+  .hero{padding:110px 0 100px;border-bottom:1px solid var(--ink);text-align:center}
+  .hero .up{display:block;margin-bottom:26px}
+  .hero h1{font-size:clamp(44px,5.8vw,84px);max-width:900px;margin:0 auto 26px}
+  .hero p{max-width:520px;margin:0 auto;color:var(--dim);font-family:'Spectral';font-size:18px;line-height:1.6}
+  .hero .marks{margin-top:40px;font-family:'Spectral';font-size:22px;color:var(--gold);letter-spacing:.4em}
+
+  /* frontlist — CSS book covers */
+  .frontlist{padding:100px 0;border-bottom:1px solid var(--ink)}
+  .sec-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:56px}
+  .sec-head h2{font-size:clamp(30px,3.8vw,50px)}
+  .sec-head span{font-family:'JetBrains Mono';font-size:11px;color:var(--dim)}
+  .shelf{display:grid;grid-template-columns:repeat(4,1fr);gap:34px}
+  .book{cursor:pointer}
+  .cover{position:relative;height:300px;border-radius:3px;padding:26px 22px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .25s,box-shadow .25s;box-shadow:0 10px 26px rgba(28,23,18,.18)}
+  .book:hover .cover{transform:translateY(-10px);box-shadow:0 26px 48px rgba(28,23,18,.26)}
+  .cover::before{content:"";position:absolute;left:14px;top:0;bottom:0;width:2px;background:rgba(255,255,255,.28)}
+  .cover.c1{background:var(--plum);color:var(--cream)}
+  .cover.c2{background:#24435B;color:var(--cream)}
+  .cover.c3{background:var(--cream);color:var(--ink);border:1.5px solid var(--ink)}
+  .cover.c4{background:var(--gold);color:var(--ink)}
+  .cover .imprint{font-family:'JetBrains Mono';font-size:9px;letter-spacing:.22em;text-transform:uppercase;opacity:.8}
+  .cover h3{font-family:'Spectral';font-weight:500;font-size:23px;line-height:1.15}
+  .cover .au{font-family:'Spectral';font-style:italic;font-size:14px;opacity:.85}
+  .cap{display:flex;justify-content:space-between;align-items:baseline;padding-top:14px}
+  .cap .t b{font-family:'Spectral';font-weight:500;font-size:16.5px;display:block}
+  .cap .t span{font-size:12px;color:var(--dim)}
+  .cap .pr{font-family:'JetBrains Mono';font-size:13px;color:var(--plum)}
+  .cap .pr s{color:var(--dim);margin-left:8px;font-size:11px}
+
+  /* catalog rows */
+  .catalog{padding:90px 0;border-bottom:1px solid var(--ink);background:#F1EBDF}
+  .c-row{display:grid;grid-template-columns:120px 1fr auto auto;gap:36px;padding:20px 8px;border-bottom:1px solid var(--line);align-items:baseline;transition:background .14s}
+  .c-row:hover{background:var(--cream)}
+  .c-row .no{font-family:'JetBrains Mono';font-size:11px;color:var(--dim)}
+  .c-row .t b{font-family:'Spectral';font-weight:500;font-size:19px}
+  .c-row .t i{font-family:'Spectral';font-style:italic;color:var(--dim);font-size:13.5px;display:block;margin-top:2px}
+  .c-row .au{font-size:13px;color:var(--dim)}
+  .c-row .buy{font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--plum);text-decoration:none;border-bottom:1.5px solid var(--plum);padding-bottom:2px;white-space:nowrap}
+  .c-row .buy:hover{color:var(--ink);border-color:var(--ink)}
+
+  /* newsletter */
+  .proof{background:var(--plum);color:var(--cream);padding:100px 0}
+  .proof .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:80px;align-items:center}
+  .proof .up{color:var(--gold);display:block;margin-bottom:22px}
+  .proof h2{font-size:clamp(30px,4vw,50px)}
+  .proof p{color:#D9C6D3;margin:18px 0 0;max-width:420px;font-family:'Spectral';font-size:16.5px;line-height:1.65}
+  .proof form{display:flex;flex-direction:column;gap:12px}
+  .proof input{background:rgba(246,241,231,.1);border:1px solid rgba(246,241,231,.3);border-radius:3px;padding:16px 20px;color:var(--cream);font-family:'Inter';font-size:14.5px;outline:none}
+  .proof input::placeholder{color:#B995AF}
+  .proof input:focus{border-color:var(--gold)}
+  .proof button{background:var(--gold);color:var(--ink);border:none;font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;padding:17px;cursor:pointer;border-radius:3px}
+  .proof button:hover{background:var(--cream)}
+  .proof .fine{font-size:11px;color:#B995AF;text-align:center;font-family:'JetBrains Mono'}
+
+  /* colophon */
+  .colophon{padding:100px 0;border-bottom:1px solid var(--ink)}
+  .colophon .wrap{display:grid;grid-template-columns:1fr 1fr;gap:80px}
+  .colophon h2{font-size:clamp(28px,3.4vw,44px);margin:18px 0 22px}
+  .colophon p{font-family:'Spectral';font-size:16.5px;line-height:1.75;color:#453D30;margin-bottom:16px}
+  .colo-rows{margin-top:6px}
+  .colo-row{display:flex;justify-content:space-between;gap:24px;padding:16px 2px;border-bottom:1px solid var(--line);font-size:13px}
+  .colo-row .k{font-family:'JetBrains Mono';font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+  .colo-row .v{font-family:'Spectral';font-size:15px;text-align:right}
+
+  footer{padding:32px 0;font-family:'JetBrains Mono';font-size:10.5px;letter-spacing:.16em;color:var(--dim);text-transform:uppercase}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  footer a{text-decoration:none;color:var(--plum)}
+  footer a:hover{color:var(--ink)}
+
+  /* library bar */
+  .lib-bar{position:fixed;right:22px;bottom:22px;z-index:99;display:flex;gap:10px}
+  .lib-bar a,.lib-bar button{font-family:'Inter',sans-serif;font-weight:600;font-size:12.5px;padding:12px 18px;border:1.5px solid var(--ink);background:var(--cream);color:var(--ink);cursor:pointer;text-decoration:none;border-radius:3px}
+  .lib-bar button{background:var(--plum);border-color:var(--plum);color:var(--cream)}
+
+  @media(max-width:1000px){
+    .shelf{grid-template-columns:1fr 1fr}
+    .proof .wrap,.colophon .wrap{grid-template-columns:1fr;gap:44px}
+    .c-row{grid-template-columns:70px 1fr;row-gap:6px}
+    .c-row .au,.c-row .buy{grid-column:2}
+    .nav{display:none}
+  }
+  @media(max-width:620px){
+    .wrap{padding:0 22px}
+    .shelf{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="topbar">
+    <div class="logo"><span class="pil">¶</span> Pilcrow Press</div>
+    <nav class="nav">
+      <a href="#frontlist">Frontlist</a>
+      <a href="#catalog">Catalog</a>
+      <a href="#proof">The Proof</a>
+    </nav>
+    <a class="btn" href="#frontlist">Browse books</a>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="up">Independent publisher · Copenhagen · founded 2014</span>
+    <h1 class="serif">Books worth <i>keeping</i> slow.</h1>
+    <p>Four to six titles a year, edited for months, printed on paper chosen for how it ages. We'd rather publish forty good books than four hundred fast ones.</p>
+    <div class="marks">¶ ¶ ¶</div>
+  </div>
+</section>
+
+<section class="frontlist" id="frontlist">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="serif">The frontlist</h2>
+      <span>SPRING 26 · COVERS DESIGNED IN-HOUSE</span>
+    </div>
+    <div class="shelf">
+      <div class="book">
+        <div class="cover c1">
+          <span class="imprint">Pilcrow · Fiction</span>
+          <h3>The Cartographer's Debt</h3>
+          <span class="au">Vera Lindqvist</span>
+        </div>
+        <div class="cap"><div class="t"><b>The Cartographer's Debt</b><span>novel · 288 pp</span></div><span class="pr">£18</span></div>
+      </div>
+      <div class="book">
+        <div class="cover c2">
+          <span class="imprint">Pilcrow · Essays</span>
+          <h3>Notes on Unhurried Cities</h3>
+          <span class="au">Ivan Meier</span>
+        </div>
+        <div class="cap"><div class="t"><b>Notes on Unhurried Cities</b><span>essays · 204 pp</span></div><span class="pr">£16</span></div>
+      </div>
+      <div class="book">
+        <div class="cover c3">
+          <span class="imprint">Pilcrow · Poetry</span>
+          <h3>Almanac of Small Weathers</h3>
+          <span class="au">Grete Halvorsen</span>
+        </div>
+        <div class="cap"><div class="t"><b>Almanac of Small Weathers</b><span>poetry · 96 pp</span></div><span class="pr">£14</span></div>
+      </div>
+      <div class="book">
+        <div class="cover c4">
+          <span class="imprint">Pilcrow · Food</span>
+          <h3>Salt, Time, Patience</h3>
+          <span class="au">Amara Osei</span>
+        </div>
+        <div class="cap"><div class="t"><b>Salt, Time, Patience</b><span>food writing · 246 pp</span></div><span class="pr">£22 <s>£26</s></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="catalog" id="catalog">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="serif">Back catalogue</h2>
+      <span>2014 — 2025 · 31 TITLES · ALL IN PRINT</span>
+    </div>
+    <div class="c-row">
+      <span class="no">PP-031</span>
+      <div class="t"><b>The Orchardists</b><i>a novel in four seasons</i></div>
+      <span class="au">Vera Lindqvist</span>
+      <a class="buy" href="#">Buy £18 →</a>
+    </div>
+    <div class="c-row">
+      <span class="no">PP-027</span>
+      <div class="t"><b>Quiet Arithmetic</b><i>essays on work and attention</i></div>
+      <span class="au">Ivan Meier</span>
+      <a class="buy" href="#">Buy £16 →</a>
+    </div>
+    <div class="c-row">
+      <span class="no">PP-022</span>
+      <div class="t"><b>The Nightjar Archive</b><i>poems 2011–2021</i></div>
+      <span class="au">Grete Halvorsen</span>
+      <a class="buy" href="#">Buy £14 →</a>
+    </div>
+    <div class="c-row">
+      <span class="no">PP-019</span>
+      <div class="t"><b>A Common Kitchen</b><i>recipes and arguments</i></div>
+      <span class="au">Amara Osei</span>
+      <a class="buy" href="#">Buy £21 →</a>
+    </div>
+    <div class="c-row">
+      <span class="no">PP-014</span>
+      <div class="t"><b>Translations of Rain</b><i>novella &amp; notebook</i></div>
+      <span class="au">Ivan Meier</span>
+      <a class="buy" href="#">Buy £15 →</a>
+    </div>
+  </div>
+</section>
+
+<section class="proof" id="proof">
+  <div class="wrap">
+    <div>
+      <span class="up">The newsletter — “The Proof”</span>
+      <h2 class="serif">One letter a month, from the editing desk.</h2>
+      <p>What we're editing, what we rejected and why, a passage we love from another press, and first claim on limited print runs. Written by the editors, not a marketing tool.</p>
+    </div>
+    <form onsubmit="this.querySelector('button').textContent='Subscribed ✓';return false">
+      <input type="email" placeholder="your@email" required>
+      <button type="submit">Join The Proof</button>
+      <div class="fine">MONTHLY · NO TRACKING PIXELS · UNSUBSCRIBE SURVIVES US</div>
+    </form>
+  </div>
+</section>
+
+<section class="colophon">
+  <div class="wrap">
+    <div>
+      <span class="up">06 / Colophon</span>
+      <h2 class="serif">A press is a set of <i>refusals.</i></h2>
+      <p>Pilcrow says no most weeks: to celebrity memoirs, to trend forecasts, to books that need to ship before they're finished. What survives the refusals gets twelve months of editing and a cover designed in this room.</p>
+      <p>We pay royalties on the honest schedule, we keep every title in print — including the slow sellers — and we print close to home on mills we've visited.</p>
+    </div>
+    <div>
+      <div class="colo-rows">
+        <div class="colo-row"><span class="k">Titles in print</span><span class="v">31 — every book we've ever made</span></div>
+        <div class="colo-row"><span class="k">Titles a year</span><span class="v">4–6, on purpose</span></div>
+        <div class="colo-row"><span class="k">Editing window</span><span class="v">9–14 months per book</span></div>
+        <div class="colo-row"><span class="k">Paper</span><span class="v">Munken Pure 90gsm, FSC</span></div>
+        <div class="colo-row"><span class="k">Printed at</span><span class="v">Grafisk Vaerelse, Aarhus</span></div>
+        <div class="colo-row"><span class="k">Submissions</span><span class="v">Open March, two readers reply</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 Pilcrow Press ApS · Copenhagen</div>
+    <div>Set in Spectral &amp; Inter · distributed by Pilcrow</div>
+    <div><a href="#">Rights</a> · <a href="#">Submissions</a> · <a href="#">Instagram</a></div>
+  </div>
+</footer>
+
+<div class="lib-bar">
+  <a href="../../index.html">← Gallery</a>
+  <button id="copyPrompt" type="button">Copy prompt</button>
+</div>
+
+<script type="text/plain" id="design-prompt">Independent book publisher page — the covers ARE the design system, drawn in CSS.
+
+SYSTEM: Book-paper cream (#F6F1E7) + ink (#1C1712) + plum (#5B2A4E) as the single imprint color + antique gold (#B9975B) for marks. Faces: Spectral (a serif literally designed for books) for display AND long prose, Inter for functional text, JetBrains Mono for catalog numbers and metadata labels. Radii are 3px — book-like, not bubbly. Structure: 1px ink rules divide bands; the second catalog band sits on a slightly darker paper (#F1EBDF) like an endpaper.
+
+SECTIONS: hairline topbar (round plum ¶ monogram, Spectral wordmark, small nav, plum CTA) → centered manifesto hero: tracked mono label ("Independent publisher · Copenhagen"), giant serif statement with an italic plum word ("Books worth keeping slow."), serif dek about restraint ("four to six titles a year"), three gold pilcrow marks as a printer's ornament → THE FRONTLIST: CSS-DRAWN BOOK COVERS — a 4-up shelf where each cover is a flat colored rectangle (plum / slate blue / cream-with-ink-border / gold) with a spine highlight (2px translucent rule inset left), tiny mono imprint tag, Spectral title, italic author; covers LIFT with deeper shadows on hover; below each, caption row (title, pp count, mono price — one with a strikethrough) → back catalogue on endpaper band: mono-numbered hairline rows (PP-031, Spectral title with italic subtitle, author, underlined "Buy £18 →") that fill cream on hover → "The Proof" newsletter on FULL PLUM: one letter a month "written by the editors, not a marketing tool", a simple form (translucent input + gold button with JS success), mono no-tracking fine print → COLOPHON: split layout — "A press is a set of refusals." manifesto prose beside a dashed-ruled fact table (titles in print: "31 — every book we've ever made" / editing window 9–14 months / paper stock / printer name / submissions window) → mono micro-footer ("Set in Spectral & Inter").
+
+MOTION: cover lifts on hover, rows tint. The typographic covers and the refusals do the selling.
+
+ADAPT: any publisher, zine, journal, or print product. Keep: CSS-drawn typographic covers, mono-numbered catalog rows, the colophon fact table, and the anti-haste manifesto voice.</script>
+
+<script>
+  const btn=document.getElementById('copyPrompt');
+  btn.addEventListener('click',async()=>{
+    const txt=document.getElementById('design-prompt').textContent.trim();
+    try{await navigator.clipboard.writeText(txt);btn.textContent='Copied ✓';}
+    catch(e){btn.textContent='Press ⌘C';}
+    setTimeout(()=>btn.textContent='Copy prompt',1800);
+  });
+</script>
+</body>
+</html>
