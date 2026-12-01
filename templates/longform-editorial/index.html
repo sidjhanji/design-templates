@@ -11,7 +11,7 @@
   :root{
     --paper:#FBF9F4;
     --ink:#201D17;
-    --gray:#77726A;
+    --gray:#6A655D;
     --accent:#B5502A;
     --rule:#E2DDD2;
   }
@@ -100,6 +100,8 @@
     .band-in{flex-direction:column;align-items:flex-start}
     .band input{width:min(250px,58vw)}
   }
+  html{scroll-behavior:smooth}
+  .article h2{scroll-margin-top:24px}
 </style>
 </head>
 <body>
@@ -189,7 +191,7 @@
   <div class="band-in">
     <h3>Fieldnotes ships one essay a month. <span>No growth hacks, we promise.</span></h3>
     <form onsubmit="this.querySelector('button').textContent='Done ✓';return false">
-      <input type="email" placeholder="your@email" required>
+      <input type="email" placeholder="your@email" aria-label="Email address" required>
       <button type="submit">Subscribe</button>
     </form>
   </div>
@@ -224,12 +226,19 @@ ADAPT: essays, newsletters, documentation narratives, annual letters. Keep: stic
     catch(e){btn.textContent='Press ⌘C';}
     setTimeout(()=>btn.textContent='Copy prompt',1800);
   });
-  // scroll-spy for the TOC
+  // scroll-spy for the TOC: the active section is the last heading above the fold line
   const links=[...document.querySelectorAll('.toc a[href^="#"]')];
-  const obs=new IntersectionObserver(es=>{
-    es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id));}});
-  },{rootMargin:'-30% 0px -60% 0px'});
-  document.querySelectorAll('.article h2[id]').forEach(h=>obs.observe(h));
+  const heads=[...document.querySelectorAll('.article h2[id]')];
+  function setActive(id){ links.forEach(l=>l.classList.toggle('on', l.getAttribute('href')==='#'+id)); }
+  function spy(){
+    let current=heads[0] ? heads[0].id : null;
+    for (const h of heads) if (h.getBoundingClientRect().top <= 140) current=h.id;
+    setActive(current);
+  }
+  let queued=false;
+  addEventListener('scroll',()=>{ if(!queued){ queued=true; requestAnimationFrame(()=>{ spy(); queued=false; }); } },{passive:true});
+  links.forEach(l=>l.addEventListener('click',()=>setActive(l.getAttribute('href').slice(1))));
+  spy();
 </script>
 </body>
 </html>

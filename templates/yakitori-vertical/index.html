@@ -34,11 +34,12 @@
   .book:hover{background:var(--gold);color:var(--char)}
 
   /* hero */
-  .hero{padding:90px 0 110px;display:grid;grid-template-columns:auto 1fr 1.1fr;gap:60px;align-items:center;position:relative}
+  .hero{padding:90px 0 110px;position:relative}
+  .hero>.wrap{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1.1fr);gap:60px;align-items:center}
   .vert{writing-mode:vertical-rl;font-family:'Zen Old Mincho';font-size:clamp(34px,4.4vw,58px);letter-spacing:.28em;color:var(--cream);height:440px;border-right:1px solid #2A251F;padding-right:36px}
   .vert b{color:var(--ember);font-weight:500}
   .hero-body .en{font-size:12px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--dim);margin-bottom:22px}
-  .hero-body h2{font-family:'Zen Old Mincho';font-weight:500;font-size:clamp(28px,3vw,40px);line-height:1.4;margin-bottom:26px}
+  .hero-body h1{font-family:'Zen Old Mincho';font-weight:500;font-size:clamp(28px,3vw,40px);line-height:1.4;margin-bottom:26px}
   .hero-body h2 .em{color:var(--gold)}
   .hero-body p{color:#B5AA9A;max-width:440px;margin-bottom:36px;font-size:15.5px}
   .hero-body .cta{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
@@ -83,7 +84,7 @@
   .visit table{width:100%;border-collapse:collapse;font-size:14.5px}
   .visit td{padding:12px 2px;border-bottom:1px dashed #2A251F}
   .visit td:last-child{text-align:right;color:var(--gold)}
-  .visit td.off{color:#57503F}
+  .visit td.off{color:#8F8578}
   .visit p{color:#B5AA9A;font-size:14.5px;margin-bottom:16px}
   .visit .res{margin-top:26px;font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
 
@@ -98,7 +99,7 @@
   .lib-bar button{background:var(--ember);border-color:var(--ember);color:#fff}
 
   @media(max-width:1000px){
-    .hero{grid-template-columns:1fr;gap:50px}
+    .hero>.wrap{grid-template-columns:1fr;gap:50px}
     .vert{height:auto;writing-mode:horizontal-tb;border-right:none;border-bottom:1px solid #2A251F;padding:0 0 24px;letter-spacing:.2em}
     .visit .wrap{grid-template-columns:1fr;gap:50px}
     .m-row{grid-template-columns:90px 1fr;row-gap:6px}
@@ -116,7 +117,7 @@
 
 <div class="wrap">
   <div class="topbar">
-    <div class="logo"><span class="m">串</span>KOMORI</div>
+    <div class="logo"><span class="m" lang="ja">串</span>KOMORI</div>
     <nav class="nav">
       <a href="#menu">The skewers</a>
       <a href="#omakase">Omakase</a>
@@ -127,11 +128,11 @@
 </div>
 
 <section class="hero">
-  <div class="wrap" style="display:grid;grid-template-columns:inherit;gap:inherit;align-items:inherit">
-    <div class="vert">炭火と<b>静けさ</b></div>
+  <div class="wrap">
+    <div class="vert" lang="ja">炭火と<b>静けさ</b></div>
     <div class="hero-body">
       <div class="en">Charcoal · Quiet · Eight seats</div>
-      <h2>Everything touches <span class="em">binchotan</span> before it touches you.</h2>
+      <h1>Everything touches <span class="em">binchotan</span> before it touches you.</h1>
       <p>Komori is an eight-seat counter behind an unmarked door in Kagurazaka. One charcoal grill, one chef, no menu boards — the night's skewers are read aloud, and the sake list fits on one page.</p>
       <div class="cta">
         <a class="book" href="#visit">Reserve a seat</a>
@@ -140,39 +141,39 @@
     </div>
     <div class="hero-photo">
       <img src="https://picsum.photos/seed/komori-hero/1000/1100" alt="">
-      <div class="seal">炭火</div>
+      <div class="seal" lang="ja">炭火</div>
     </div>
   </div>
 </section>
 
 <div class="strip">
   <div class="track">
-    <span>備長炭</span><span>binchotan charcoal</span><span>地鶏</span><span>free-range jintori chicken</span><span>無メニュー</span><span>no printed menu</span><span>八席</span><span>eight seats</span>
-    <span>備長炭</span><span>binchotan charcoal</span><span>地鶏</span><span>free-range jintori chicken</span><span>無メニュー</span><span>no printed menu</span><span>八席</span><span>eight seats</span>
+    <span lang="ja">備長炭</span><span>binchotan charcoal</span><span lang="ja">地鶏</span><span>free-range jintori chicken</span><span lang="ja">無メニュー</span><span>no printed menu</span><span lang="ja">八席</span><span>eight seats</span>
+    <span lang="ja">備長炭</span><span>binchotan charcoal</span><span lang="ja">地鶏</span><span>free-range jintori chicken</span><span lang="ja">無メニュー</span><span>no printed menu</span><span lang="ja">八席</span><span>eight seats</span>
   </div>
 </div>
 
 <section class="menu" id="menu">
   <div class="wrap">
     <div class="menu-head">
-      <h2>本日の串 <span style="font-size:16px;color:var(--dim);letter-spacing:.2em"> — tonight's skewers</span></h2>
+      <h2><span lang="ja">本日の串</span> <span style="font-size:16px;color:var(--dim);letter-spacing:.2em"> — tonight's skewers</span></h2>
       <span class="sub">Read aloud at the counter · ¥ prices include grill &amp; rest</span>
     </div>
-    <div class="m-row"><div><div class="jp-n">もも</div><div class="m-n">Momo — thigh</div></div><p>The house skewer. Thick cut, salt only, skin rendered glass-crisp. What the regulars order first.</p><div class="pr">¥520</div></div>
-    <div class="m-row"><div><div class="jp-n">ねぎま</div><div class="m-n">Negima — thigh &amp; leek</div></div><p>Alternating thigh and Tokyo leek, basted with tare at the last turn.</p><div class="pr">¥540</div></div>
-    <div class="m-row"><div><div class="jp-n">かわ</div><div class="m-n">Kawa — skin</div></div><p>Four skin layers folded, pressed, and grilled until it crackles. Served with yuzu salt.</p><div class="pr">¥480</div></div>
-    <div class="m-row"><div><div class="jp-n">つくね</div><div class="m-n">Tsukune — minced</div></div><p>Hand-minced thigh with a raw egg yolk dip. Two per skewer, grilled to order — allow ten minutes.</p><div class="pr">¥620</div></div>
-    <div class="m-row"><div><div class="jp-n">ししとう</div><div class="m-n">Shishito — pepper</div></div><p>Blistered over the coals, one in ten bites hot. The chef's palate cleanser between courses.</p><div class="pr">¥380</div></div>
-    <div class="m-row"><div><div class="jp-n">ぼんじり</div><div class="m-n">Bonjiri — tail</div></div><p>Eight portions a night, first come. The richest cut on the bird — chewy, fatty, worth fighting for.</p><div class="pr">¥680</div></div>
-    <div class="m-row"><div><div class="jp-n">手羽先</div><div class="m-n">Tebasaki — wing</div></div><p>Whole wing, butterflied, finished with sanshō pepper. Eat with your hands; we provide the towels.</p><div class="pr">¥560</div></div>
-    <div class="m-row"><div><div class="jp-n">eria</div><div class="m-n">Eringi — mushroom</div></div><p>King oyster, split and charred, brushed with the day's tare. The vegetarian order — one chef, same grill.</p><div class="pr">¥460</div></div>
+    <div class="m-row"><div><div class="jp-n" lang="ja">もも</div><div class="m-n">Momo — thigh</div></div><p>The house skewer. Thick cut, salt only, skin rendered glass-crisp. What the regulars order first.</p><div class="pr">¥520</div></div>
+    <div class="m-row"><div><div class="jp-n" lang="ja">ねぎま</div><div class="m-n">Negima — thigh &amp; leek</div></div><p>Alternating thigh and Tokyo leek, basted with tare at the last turn.</p><div class="pr">¥540</div></div>
+    <div class="m-row"><div><div class="jp-n" lang="ja">かわ</div><div class="m-n">Kawa — skin</div></div><p>Four skin layers folded, pressed, and grilled until it crackles. Served with yuzu salt.</p><div class="pr">¥480</div></div>
+    <div class="m-row"><div><div class="jp-n" lang="ja">つくね</div><div class="m-n">Tsukune — minced</div></div><p>Hand-minced thigh with a raw egg yolk dip. Two per skewer, grilled to order — allow ten minutes.</p><div class="pr">¥620</div></div>
+    <div class="m-row"><div><div class="jp-n" lang="ja">ししとう</div><div class="m-n">Shishito — pepper</div></div><p>Blistered over the coals, one in ten bites hot. The chef's palate cleanser between courses.</p><div class="pr">¥380</div></div>
+    <div class="m-row"><div><div class="jp-n" lang="ja">ぼんじり</div><div class="m-n">Bonjiri — tail</div></div><p>Eight portions a night, first come. The richest cut on the bird — chewy, fatty, worth fighting for.</p><div class="pr">¥680</div></div>
+    <div class="m-row"><div><div class="jp-n" lang="ja">手羽先</div><div class="m-n">Tebasaki — wing</div></div><p>Whole wing, butterflied, finished with sanshō pepper. Eat with your hands; we provide the towels.</p><div class="pr">¥560</div></div>
+    <div class="m-row"><div><div class="jp-n" lang="ja">eria</div><div class="m-n">Eringi — mushroom</div></div><p>King oyster, split and charred, brushed with the day's tare. The vegetarian order — one chef, same grill.</p><div class="pr">¥460</div></div>
     <div class="m-note">※ The grill is binchotan; everything above is cooked over it, including dessert. — 小森</div>
   </div>
 </section>
 
 <section class="omakase" id="omakase">
   <div class="wrap">
-    <div class="jp-big">おまかせ<b>八串</b></div>
+    <div class="jp-big" lang="ja">おまかせ<b>八串</b></div>
     <div class="en-cap">Omakase hasshiku — the chef's eight</div>
     <p>Surrender the reading. Eight skewers chosen at the grill, in the order the chef wants them eaten, with three sakes poured to match. It's how we'd want you to meet Komori the first time.</p>
     <div class="facts">
@@ -186,7 +187,7 @@
 <section class="visit" id="visit">
   <div class="wrap">
     <div>
-      <h3>営業案内 — the practical bits</h3>
+      <h3><span lang="ja">営業案内</span> — the practical bits</h3>
       <table>
         <tr><td>Tuesday — Saturday</td><td>17:30 — 23:00</td></tr>
         <tr><td>First sitting</td><td>17:30 sharp</td></tr>
@@ -195,7 +196,7 @@
       </table>
     </div>
     <div>
-      <h3>探す場所 — finding the door</h3>
+      <h3><span lang="ja">探す場所</span> — finding the door</h3>
       <p>Basement level, 3-6 Kagurazaka, Shinjuku City. Look for the lantern with the single character 串 — the unmarked door beside it.</p>
       <p>Reservations open on the 1st of each month for the month after. We hold eight seats; walk-ins take the counter's last two, if the night allows.</p>
       <div class="res"><a class="book" href="#">Reserve by email — yoyaku@komori.example</a></div>
@@ -206,7 +207,7 @@
 <footer>
   <div class="wrap">
     <div>© 2026 Komori · Kagurazaka, Tokyo</div>
-    <div>炭火焼き鳥 · since 2011</div>
+    <div><span lang="ja">炭火焼き鳥</span> · since 2011</div>
     <div><a href="#">Instagram</a> · <a href="#">Sake list</a></div>
   </div>
 </footer>

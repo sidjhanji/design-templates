@@ -78,12 +78,12 @@
   /* trust strip */
   .trust{background:#F7F8FD;color:#3A3F55;border-bottom:1px solid #E3E7F2}
   .trust .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:26px;padding-bottom:26px;gap:30px;flex-wrap:wrap}
-  .trust span{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#8A90A8}
+  .trust span{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#666C88}
   .trust b{font-weight:600;color:#3A3F55}
 
   /* light section */
   .light{background:var(--mist);color:#1C2138;padding:130px 0}
-  .sec-label{font-size:13px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#7A80A0;display:inline-flex;gap:10px;align-items:center}
+  .sec-label{font-size:13px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#666C88;display:inline-flex;gap:10px;align-items:center}
   .sec-label::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold)}
   .light h2{font-size:clamp(38px,4.2vw,60px);max-width:700px;margin:22px 0 60px}
   .quiet-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
@@ -107,7 +107,7 @@
   .face.back{background:#fff;color:#1C2138;transform:rotateY(180deg);border:1px solid #E2E6F1;box-shadow:0 30px 60px rgba(16,22,56,.18);text-align:left}
   .face.back h4{font-family:'Inter Tight';font-size:19px;margin-bottom:8px}
   .face.back p{font-size:13.5px;color:#5A6078}
-  .flip .hint{margin-top:36px;font-size:13px;color:#7A80A0}
+  .flip .hint{margin-top:36px;font-size:13px;color:#666C88}
 
   /* dark pricing */
   .pricing{padding:130px 0;background:var(--night)}
@@ -132,7 +132,7 @@
   .foot-cols div b{display:block;color:#fff;font-weight:600;margin-bottom:12px;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
   .foot-cols a{display:block;text-decoration:none;padding:4px 0}
   .foot-cols a:hover{color:#fff}
-  .foot-base{border-top:1px solid rgba(255,255,255,.1);padding-top:24px;font-size:12.5px;color:rgba(255,255,255,.4);display:flex;justify-content:space-between}
+  .foot-base{border-top:1px solid rgba(255,255,255,.1);padding-top:24px;font-size:12.5px;color:rgba(255,255,255,.66);display:flex;justify-content:space-between}
 
   /* library bar */
   .lib-bar{position:fixed;right:22px;bottom:22px;z-index:99;display:flex;gap:10px}
@@ -310,8 +310,15 @@ ADAPT: keep exactly one metaphor and repeat it in copy ("pass through", "the qui
 <script>
   // preloader counter
   const loader=document.getElementById('loader'),num=document.getElementById('loadNum');
-  let n=0;const iv=setInterval(()=>{n=Math.min(99,n+9);num.textContent=n;
-    if(n>=99){clearInterval(iv);setTimeout(()=>loader.classList.add('done'),450);}},80);
+  // brand moment once per session; skipped entirely when the visitor asks for less motion
+  let skip=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  try{ skip=skip||sessionStorage.getItem('northset-intro')==='1'; }catch(e){}
+  if(skip){ num.textContent=99; loader.classList.add('done'); }
+  else{
+    let n=0;const iv=setInterval(()=>{n=Math.min(99,n+9);num.textContent=n;
+      if(n>=99){clearInterval(iv);setTimeout(()=>loader.classList.add('done'),450);}},80);
+    try{ sessionStorage.setItem('northset-intro','1'); }catch(e){}
+  }
   // card flip
   const card=document.getElementById('card3d');
   card.addEventListener('click',()=>card.classList.toggle('turned'));

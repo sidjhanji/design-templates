@@ -37,7 +37,8 @@
   .btn.o:hover{background:var(--espresso)}
 
   /* hero */
-  .hero{padding:70px 0 90px;display:grid;grid-template-columns:1.1fr 1fr;gap:70px;align-items:center}
+  .hero{padding:70px 0 90px}
+  .hero>.wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:70px;align-items:center}
   .hero .stampline{display:inline-flex;align-items:center;gap:10px;font-family:'JetBrains Mono';font-size:12px;font-weight:500;border:1.5px dashed var(--terra);border-radius:999px;padding:9px 18px;margin-bottom:26px;color:#8A5A2E}
   .hero h1{font-size:clamp(46px,5.8vw,84px)}
   .hero h1 .o{color:var(--terra)}
@@ -81,7 +82,7 @@
   .b-sum .bag{width:150px;height:190px;background:var(--espresso);border-radius:10px 10px 14px 14px;margin:0 auto 26px;position:relative;display:grid;place-items:center}
   .b-sum .bag::before{content:"";position:absolute;top:-12px;left:50%;transform:translateX(-50%);width:70px;height:16px;background:var(--kraft2);border-radius:6px 6px 0 0}
   .b-sum .bag::after{content:"KOPPA";position:absolute;top:46px;left:50%;transform:translateX(-50%);color:var(--kraft);font-family:'Bricolage Grotesque';font-weight:800;font-size:17px;letter-spacing:.14em}
-  .b-sum .fold{position:absolute;bottom:0;left:0;right:0;height:46px;background:var(--terra);border-radius:0 0 12px 12px;display:grid;place-items:center;color:var(--cream);font-family:'JetBrains Mono';font-size:10.5px;letter-spacing:.1em}
+  .b-sum .fold{position:absolute;bottom:0;left:0;right:0;min-height:46px;padding:6px 8px;background:var(--terra);border-radius:0 0 12px 12px;display:grid;place-items:center;color:var(--cream);font-family:'JetBrains Mono';font-size:10px;line-height:1.4;letter-spacing:.08em;text-align:center;overflow:hidden}
   .sumrow{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1.5px dashed #DCCDAF;font-size:14px}
   .sumrow span{color:#7A6550}
   .sumrow b{font-family:'Bricolage Grotesque';font-weight:700}
@@ -121,7 +122,7 @@
   .lib-bar button{background:var(--terra);border-color:var(--terra);color:var(--cream)}
 
   @media(max-width:1000px){
-    .hero{grid-template-columns:1fr;gap:50px}
+    .hero>.wrap{grid-template-columns:1fr;gap:50px}
     .b-card{grid-template-columns:1fr;padding:36px 28px;gap:40px}
     .b-sum{border-left:none;border-top:2px dashed #DCCDAF;padding:34px 0 0}
     .nav{display:none}
@@ -150,7 +151,7 @@
 </div>
 
 <section class="hero">
-  <div class="wrap" style="display:grid;grid-template-columns:inherit;gap:inherit;align-items:inherit">
+  <div class="wrap">
     <div>
       <span class="stampline">● roasted thu — posted fri — drunk whenever</span>
       <h1 class="disp">Coffee with<br>a <span class="o">schedule.</span></h1>
@@ -295,7 +296,8 @@ ADAPT: any subscription product (coffee, tea, razors, wine, records). Keep: the 
     r.closest('.origin').classList.add('on');
     sync();
   }));
-  const P={ 'Weekly':17, 'Fortnightly':17, 'Monthly':19 };
+  const P={ 'Weekly':0, 'Fortnightly':1, 'Monthly':2 };
+  const BASE={ 'Ethiopia':17, 'Colombia':16, 'Sumatra':18 };
   const CAD={ 'Weekly':'Weekly','Fortnightly':'Fortnightly','Monthly':'Monthly' };
   const TAG={ 'Filter':'FILTER','Omni':'OMNI','Espresso':'ESPRESSO' };
   const GRIND={ 'Whole bean':'WHOLE BEAN','Filter grind':'FILTER GRIND','Espresso grind':'ESP GRIND' };
@@ -303,7 +305,7 @@ ADAPT: any subscription product (coffee, tea, razors, wine, records). Keep: the 
   function sync(){
     const origin=document.querySelector('.origin.on b').textContent;
     const roast=val('.grp:nth-of-type(2) .chip');
-    const chips=[...document.querySelectorAll('.roasts .chip')];
+    const chips=[...document.querySelectorAll('.roasts .chip,.cad .chip')];
     const grindEl=chips.find(c=>['Whole bean','Filter grind','Espresso grind'].includes(c.textContent.trim())&&c.classList.contains('on'));
     const cadEl=chips.find(c=>['Weekly','Fortnightly','Monthly'].includes(c.textContent.trim())&&c.classList.contains('on'));
     const grind=grindEl?grindEl.textContent.trim():'Whole bean';
@@ -312,8 +314,8 @@ ADAPT: any subscription product (coffee, tea, razors, wine, records). Keep: the 
     document.getElementById('sRoast').textContent=roast;
     document.getElementById('sGrind').textContent=grind;
     document.getElementById('sCad').textContent=cad;
-    document.getElementById('sPrice').innerHTML='$'+P[cad]+'<small> / delivery</small>';
-    document.getElementById('bagTag').textContent=origin.split('—')[0].trim().toUpperCase()+' · '+TAG[roast]+' · 250G';
+    document.getElementById('sPrice').innerHTML='$'+(BASE[origin.split('—')[0].trim()]+P[cad])+'<small> / delivery</small>';
+    document.getElementById('bagTag').textContent=origin.split('—')[1].trim().toUpperCase()+' · '+TAG[roast]+' · 250G';
   }
   sync();
 </script>

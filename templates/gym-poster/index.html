@@ -35,7 +35,8 @@
   .btn.ghost:hover{border-color:var(--acid);color:var(--acid)}
 
   /* hero */
-  .hero{padding:80px 0 90px;display:grid;grid-template-columns:1.25fr 1fr;gap:60px;align-items:center}
+  .hero{padding:80px 0 90px}
+  .hero>.wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:60px;align-items:center}
   .hero h1{font-size:clamp(58px,7.6vw,124px)}
   .hero h1 .ac{color:var(--acid)}
   .hero p{color:var(--gray);max-width:440px;margin:28px 0 38px;font-size:16.5px}
@@ -115,7 +116,7 @@
   .lib-bar button{background:var(--acid);border-color:var(--acid);color:var(--black)}
 
   @media(max-width:1000px){
-    .hero{grid-template-columns:1fr}
+    .hero>.wrap{grid-template-columns:1fr}
     .hero .pics{height:380px}
     .prog-grid,.price-grid{grid-template-columns:1fr}
     .coach-grid{grid-template-columns:1fr 1fr}
@@ -145,7 +146,7 @@
 </div>
 
 <section class="hero">
-  <div class="wrap" style="display:grid;grid-template-columns:inherit;gap:inherit;align-items:inherit">
+  <div class="wrap">
     <div>
     <h1 class="display">Stop planning.<br><span class="ac">Start</span><br>lifting.</h1>
     <p>A strength studio, not a leisure centre. Barbells, coaches who count your reps, and a floor that runs at 6am the same way it runs at 9pm.</p>

@@ -110,6 +110,7 @@
   /* table */
   .compare{padding:90px 0 110px;border-top:1px solid var(--line)}
   .compare h2{font-size:clamp(28px,3.2vw,42px);margin:14px 0 44px}
+  .tbl-scroll{overflow-x:auto}
   table{width:100%;border-collapse:collapse;font-size:14px}
   th,td{text-align:left;padding:15px 18px;border-bottom:1px solid var(--line)}
   th{font-family:'JetBrains Mono';font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:.08em}
@@ -144,6 +145,7 @@
     .wrap{padding:0 20px}
     .con-row{grid-template-columns:70px 1fr auto;row-gap:4px}
     .con-row .x{display:none}
+    th,td{padding:10px 8px;font-size:12.5px}
   }
 </style>
 </head>
@@ -231,7 +233,7 @@
   <div class="wrap">
     <div class="lbl mono" style="color:var(--green)">// plans</div>
     <h2>Priced per service, not per seat.</h2>
-    <table>
+    <div class="tbl-scroll"><table>
       <thead><tr><th></th><th>hobby</th><th>team</th><th>fleet</th></tr></thead>
       <tbody>
         <tr><td class="mono">services monitored</td><td class="mono">3</td><td class="mono">40</td><td class="mono hl">unlimited</td></tr>
@@ -241,7 +243,7 @@
         <tr><td class="mono">data residency</td><td><span class="no">us</span></td><td><span class="part">us/eu</span></td><td><span class="yes">your regions</span></td></tr>
         <tr><td class="mono">price</td><td class="mono hl">$0</td><td class="mono hl">$19/svc</td><td class="mono hl">talk to us</td></tr>
       </tbody>
-    </table>
+    </table></div>
     <div style="margin-top:40px;display:flex;gap:14px">
       <a class="btn" href="#">Get API key</a>
       <a class="btn ghost" href="#">Read the docs ↗</a>
@@ -322,12 +324,12 @@ ADAPT: any dev tool (CI, observability, security, databases). Keep: terminal-as-
   function type(){
     const cur=lines[li];
     if(!cur){paint(true,li,0);return;}
-    ci+=4;
-    if(ci>=cur.t.length){paint(true,li,0);li++;ci=0;setTimeout(type,cur.t?130:30);}
-    else{paint(false,li,ci);setTimeout(type,14);}
+    ci+=6;
+    if(ci>=cur.t.length){paint(true,li,0);li++;ci=0;setTimeout(type,cur.t?90:30);}
+    else{paint(false,li,ci);setTimeout(type,10);}
   }
-  paint(false,0,0);
-  setTimeout(type,600);
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){ paint(true,lines.length,0); }
+  else{ paint(false,0,0); setTimeout(type,600); }
 </script>
 </body>
 </html>

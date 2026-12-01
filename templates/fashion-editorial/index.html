@@ -12,6 +12,7 @@
     --ivory:#EFECE5;
     --black:#0D0C0A;
     --cobalt:#2233CC;
+    --cobalt-lt:#6B7BFF;
     --stone:#B7B2A6;
   }
   *{margin:0;padding:0;box-sizing:border-box}
@@ -76,9 +77,9 @@
   .drop{background:var(--black);color:var(--ivory);padding:110px 0}
   .drop-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:80px;align-items:center}
   .drop h2{font-size:clamp(44px,6vw,92px)}
-  .drop h2 .co{color:var(--cobalt);-webkit-text-stroke:0}
+  .drop h2 .co{color:var(--cobalt-lt);-webkit-text-stroke:0}
   .drop p{color:#B7B2A6;max-width:420px;margin:24px 0 36px}
-  .dd{display:flex;gap:0;border:2px solid var(--ivory);width:max-content}
+  .dd{display:flex;gap:0;border:2px solid var(--ivory);width:max-content;max-width:100%}
   .dd .cell{padding:18px 26px;border-right:2px solid var(--ivory);text-align:center}
   .dd .cell:last-child{border-right:none}
   .dd .cell b{font-family:'Archivo Black';font-size:34px;display:block}
@@ -140,6 +141,13 @@
     .stock:last-child{border-bottom:none !important}
     .dd{flex-wrap:wrap}
   }
+  .drop-grid>*{min-width:0}
+  .drop .facts{flex-wrap:wrap;gap:16px 40px}
+  @media(max-width:620px){
+    .dd{width:100%}
+    .dd .cell{padding:12px 6px;flex:1 1 0}
+    .dd .cell b{font-size:26px}
+  }
 </style>
 </head>
 <body>
@@ -163,11 +171,11 @@
       <div>Paris — Tokyo — New York</div>
       <div>48 pieces · <b>2-week window</b></div>
     </div>
-    <div class="mega black">
+    <h1 class="mega black">
       <span class="l1">Étude</span>
       <span class="l2">Autumn</span>
       <span class="l3">07</span>
-    </div>
+    </h1>
     <div class="media-strip">
       <img src="https://picsum.photos/seed/me-h1/620/760" alt="">
       <img src="https://picsum.photos/seed/me-h2/620/760" alt="">
@@ -247,10 +255,10 @@
 <section class="news" id="news">
   <div class="wrap">
     <h2 class="black">First through the door</h2>
-    <div class="form">
+    <form class="form" onsubmit="this.querySelector('button').textContent='Joined ✓';return false">
       <input type="email" placeholder="your@email" aria-label="Email">
-      <button>Join</button>
-    </div>
+      <button type="submit">Join</button>
+    </form>
     <div class="micro">One email per drop. Unsubscribe survives us.</div>
   </div>
 </section>
@@ -259,7 +267,7 @@
   <div class="wrap">
     <div>© 2026 Maison Étude, Paris</div>
     <div><a href="#">Returns</a> · <a href="#">Care</a> · <a href="#">Instagram</a></div>
-    <div>Drop 07 — window closes Dec 2</div>
+    <div>Drop 07 — window closes <span id="ddClose">soon</span></div>
   </div>
 </footer>
 
@@ -287,7 +295,9 @@ ADAPT: any drop-model brand (streetwear, objects, print runs). Keep: the solid/o
     setTimeout(()=>btn.textContent='Copy prompt',1800);
   });
   // live drop countdown (drop closes Dec 2, 2026 10:00 UTC)
-  const end=new Date('2026-12-02T10:00:00Z');
+  // the drop closes nine days from now, so the demo never goes stale
+  const end=new Date(Date.now()+9*864e5); end.setUTCHours(10,0,0,0);
+  document.getElementById('ddClose').textContent=end.toLocaleDateString('en-GB',{day:'numeric',month:'short'});
   function tick(){
     let s=Math.max(0,Math.floor((end-Date.now())/1000));
     const d=Math.floor(s/86400);s-=d*86400;

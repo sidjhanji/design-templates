@@ -13,6 +13,8 @@
     --aub:#31202F;
     --aub2:#3E2A3C;
     --gold:#B08D4F;
+    --gold-display:#9E7A36;
+    --gold-text:#8A6526;
     --ink:#241B22;
   }
   *{margin:0;padding:0;box-sizing:border-box}
@@ -20,7 +22,7 @@
   .serif{font-family:'Marcellus',serif;font-weight:400;line-height:1.15;letter-spacing:.02em}
   .wrap{max-width:1000px;margin:0 auto;padding:0 44px}
   a{color:inherit}
-  .up{font-size:11px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+  .up{font-size:11px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-text)}
 
   /* topbar */
   .topbar{text-align:center;padding:34px 0 28px;border-bottom:1px solid #DDD5C4}
@@ -34,7 +36,7 @@
   .hero{text-align:center;padding:90px 0 80px;border-bottom:1px solid #DDD5C4}
   .hero .up{display:block;margin-bottom:24px}
   .hero h1{font-size:clamp(40px,5.4vw,72px);color:var(--aub)}
-  .hero h1 em{font-style:normal;color:var(--gold)}
+  .hero h1 em{font-style:normal;color:var(--gold-display)}
   .hero p{max-width:520px;margin:24px auto 0;color:#5E525C;font-size:15.5px}
 
   /* menu */
@@ -44,10 +46,10 @@
   .menu-head .up{display:block;margin-top:12px}
   .course{display:grid;grid-template-columns:70px 1fr auto;gap:34px;padding:24px 6px;border-bottom:1px solid #DDD5C4;align-items:baseline}
   .course:last-of-type{border-bottom:none}
-  .course .no{font-family:'Marcellus';font-size:22px;color:var(--gold)}
+  .course .no{font-family:'Marcellus';font-size:22px;color:var(--gold-text)}
   .course h3{font-family:'Marcellus';font-weight:400;font-size:21px;letter-spacing:.03em;color:var(--aub)}
   .course p{font-size:13.5px;color:#6E5F6B;margin-top:4px}
-  .course .wine{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);white-space:nowrap;text-align:right}
+  .course .wine{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-text);white-space:nowrap;text-align:right}
   .menu .note{text-align:center;margin-top:44px;font-size:12.5px;color:#6E5F6B;font-style:italic}
 
   /* chef */
@@ -65,7 +67,7 @@
   .room p{color:#5E525C;margin-bottom:18px;max-width:420px}
   .room .facts{list-style:none;margin-top:8px}
   .room .facts li{padding:11px 0;border-bottom:1px dashed #DDD5C4;font-size:13.5px;display:flex;justify-content:space-between;gap:20px}
-  .room .facts li span{color:var(--gold);font-weight:600}
+  .room .facts li span{color:var(--gold-text);font-weight:600}
 
   /* reservation */
   .reserve{padding:100px 0;background:var(--aub2);color:var(--ivory)}
@@ -76,7 +78,7 @@
   .r-chip{border:1.5px solid #D5CCBA;background:#fff;padding:12px 20px;font-size:13px;font-weight:600;cursor:pointer;border-radius:999px;font-family:'Inter';transition:all .12s;color:#4A3F48}
   .r-chip:hover{border-color:var(--aub)}
   .r-chip.on{background:var(--aub);color:var(--ivory);border-color:var(--aub)}
-  .r-label{font-size:10px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+  .r-label{font-size:11px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--gold-text);margin-bottom:12px}
   .r-btn{margin-top:26px;background:var(--aub);color:var(--ivory);border:none;font-family:'Inter';font-weight:600;font-size:14px;letter-spacing:.14em;text-transform:uppercase;padding:17px 46px;cursor:pointer;transition:background .15s}
   .r-btn:hover{background:var(--gold);color:var(--aub)}
   .r-card .fine{margin-top:16px;font-size:12px;color:#8A8172}
@@ -102,6 +104,7 @@
     .course .wine{grid-column:2;text-align:left}
     .nav{flex-wrap:wrap;gap:16px}
   }
+  @media(max-width:620px){.wrap{padding:0 22px}.topbar .name{font-size:24px;letter-spacing:.24em;padding-left:.24em}}
 </style>
 </head>
 <body>

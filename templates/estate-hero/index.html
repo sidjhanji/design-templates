@@ -12,6 +12,7 @@
     --slate:#161E28;
     --slate2:#1E2835;
     --copper:#C87F4F;
+    --copper-deep:#8F4F1F;
     --mist:#F2F0EC;
     --ink:#12161C;
     --line:#DDD8D0;
@@ -30,13 +31,13 @@
   .nav .links{display:flex;gap:28px;font-size:14px;font-weight:500;color:rgba(255,255,255,.85)}
   .nav .links a{text-decoration:none}
   .nav .links a:hover{color:#fff}
-  .btn{display:inline-block;background:var(--copper);color:#fff;font-weight:600;font-size:14.5px;padding:13px 26px;border-radius:12px;text-decoration:none;border:none;cursor:pointer;font-family:inherit;transition:filter .15s}
+  .btn{display:inline-block;background:var(--copper);color:var(--ink);font-weight:600;font-size:14.5px;padding:13px 26px;border-radius:12px;text-decoration:none;border:none;cursor:pointer;font-family:inherit;transition:filter .15s}
   .btn:hover{filter:brightness(1.08)}
   .btn.dark{background:var(--ink);color:#fff}
   .btn.dark:hover{background:var(--copper)}
 
   /* hero */
-  .hero{position:relative;min-height:88vh;display:flex;align-items:flex-end;overflow:hidden}
+  .hero{position:relative;min-height:88vh;display:flex;align-items:flex-end}
   .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   .hero .scrim{position:absolute;inset:0;background:linear-gradient(to top,rgba(22,30,40,.92) 12%,rgba(22,30,40,.4) 55%,rgba(22,30,40,.35))}
   .hero-in{position:relative;z-index:2;width:100%;padding-bottom:80px}
@@ -58,21 +59,21 @@
   .search{padding:80px 0 30px}
   .search-bar{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;display:grid;grid-template-columns:1.2fr 1fr 1fr auto;gap:10px;box-shadow:0 24px 50px rgba(18,22,28,.08)}
   .sb{display:flex;flex-direction:column;gap:3px;padding:10px 16px;border-right:1px solid var(--line)}
-  .sb label{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#8A8578}
+  .sb label{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#6E6A5E}
   .sb select{border:none;background:transparent;font-family:'Inter';font-weight:600;font-size:15px;color:var(--ink);outline:none;cursor:pointer}
 
   /* listings */
   .listings{padding:60px 0 100px}
   .sec-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:44px}
   .sec-head h2{font-size:clamp(30px,3.6vw,46px)}
-  .sec-head a{font-size:13.5px;font-weight:600;color:var(--copper);text-decoration:none}
+  .sec-head a{font-size:13.5px;font-weight:600;color:var(--copper-deep);text-decoration:none}
   .sec-head a:hover{text-decoration:underline}
   .l-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
   .l-card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:transform .2s,box-shadow .2s}
   .l-card:hover{transform:translateY(-5px);box-shadow:0 24px 48px rgba(18,22,28,.1)}
   .l-card .ph{position:relative}
   .l-card img{width:100%;height:230px;object-fit:cover;display:block}
-  .l-card .tag{position:absolute;left:12px;top:12px;background:var(--copper);color:#fff;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;border-radius:7px}
+  .l-card .tag{position:absolute;left:12px;top:12px;background:var(--copper);color:var(--ink);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;border-radius:7px}
   .l-card .tag.open{background:var(--ink)}
   .l-card .body{padding:20px 22px 22px}
   .l-card .pr{font-family:'Inter Tight';font-weight:700;font-size:22px}
@@ -86,7 +87,7 @@
   .a-tile{border:1px solid var(--line);background:#fff;border-radius:14px;padding:26px 24px;transition:transform .18s}
   .a-tile:hover{transform:translateY(-4px)}
   .a-tile .nm{font-family:'Inter Tight';font-weight:700;font-size:19px;margin-bottom:4px}
-  .a-tile .avg{font-size:13px;color:var(--copper);font-weight:600;margin-bottom:12px}
+  .a-tile .avg{font-size:13px;color:var(--copper-deep);font-weight:600;margin-bottom:12px}
   .a-tile p{font-size:13.5px;color:#57534A}
 
   /* agents */
@@ -128,7 +129,10 @@
     .sb{border-right:none;border-bottom:1px solid var(--line)}
     .search-bar .btn-cell{grid-column:span 2}
     .val-card{grid-template-columns:1fr;padding:40px;gap:36px}
-    .hero .chips .wrap{flex-wrap:wrap}
+    .hero{flex-direction:column;justify-content:flex-end;min-height:auto}
+    .hero-in{padding-bottom:36px}
+    .hero .chips{position:static;padding-top:8px}
+    .hero .chips .wrap{flex-wrap:wrap;gap:12px}
     .chip{min-width:44%}
     .nav .links{display:none}
     .play{display:none}
@@ -181,9 +185,9 @@
 <section class="search">
   <div class="wrap">
     <div class="search-bar">
-      <div class="sb"><label>Area</label><select><option>Anywhere coastal</option><option>Bay Quarter</option><option>Lantern Hill</option><option>The Ferryside</option></select></div>
-      <div class="sb"><label>Beds</label><select><option>Any</option><option>2+</option><option>3+</option><option>4+</option></select></div>
-      <div class="sb" style="border-right:none"><label>Max price</label><select><option>Any</option><option>To £500K</option><option>To £750K</option><option>To £1M</option><option>£1M+</option></select></div>
+      <div class="sb"><label for="f-area">Area</label><select id="f-area"><option>Anywhere coastal</option><option>Bay Quarter</option><option>Lantern Hill</option><option>The Ferryside</option></select></div>
+      <div class="sb"><label for="f-beds">Beds</label><select id="f-beds"><option>Any</option><option>2+</option><option>3+</option><option>4+</option></select></div>
+      <div class="sb" style="border-right:none"><label for="f-price">Max price</label><select id="f-price"><option>Any</option><option>To £500K</option><option>To £750K</option><option>To £1M</option><option>£1M+</option></select></div>
       <div class="btn-cell"><button class="btn" style="width:100%;padding:16px">Search 41 open homes</button></div>
     </div>
   </div>
@@ -212,7 +216,7 @@
   </div>
 </section>
 
-<section class="areas">
+<section class="areas" id="areas">
   <div class="wrap">
     <div class="sec-head">
       <h2 class="tight">Know the street before the viewing</h2>
@@ -249,8 +253,8 @@
         <p>Our valuations are written by a partner, based on the last 40 real sales on your street — not an algorithm's guess. Free, and honest even when it's not the number you hoped for.</p>
       </div>
       <form onsubmit="this.querySelector('.btn').textContent='Request received ✓';return false">
-        <input type="text" placeholder="Your postcode" required>
-        <input type="email" placeholder="Email for your valuation" required>
+        <input type="text" placeholder="Your postcode" aria-label="Postcode" required>
+        <input type="email" placeholder="Email for your valuation" aria-label="Email address" required>
         <button class="btn" type="submit">Book my free valuation</button>
         <div class="trust">No obligation · valuation visit within 5 days</div>
       </form>

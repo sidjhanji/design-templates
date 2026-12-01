@@ -38,7 +38,8 @@
   .btn.ghost:hover{border-color:var(--blue);color:var(--blue)}
 
   /* hero */
-  .hero{padding:80px 0 90px;display:grid;grid-template-columns:1fr 1.05fr;gap:70px;align-items:center}
+  .hero{padding:80px 0 90px}
+  .hero>.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:70px;align-items:center}
   .hero .lbl{font-family:'JetBrains Mono';font-size:12.5px;color:var(--mint);border:1px solid var(--line);border-radius:999px;padding:7px 14px;display:inline-block;margin-bottom:26px;background:var(--panel)}
   .hero h1{font-size:clamp(42px,4.8vw,68px);margin-bottom:22px}
   .hero h1 .b{color:var(--blue)}
@@ -134,7 +135,7 @@
   .lib-bar button{background:var(--blue);border-color:var(--blue);color:#06121F}
 
   @media(max-width:1020px){
-    .hero{grid-template-columns:1fr}
+    .hero>.wrap{grid-template-columns:1fr}
     .st-grid,.cat-grid{grid-template-columns:1fr}
     .p-grid,.embed .wrap{grid-template-columns:1fr}
     .out{grid-template-columns:1fr 1fr}
@@ -146,6 +147,8 @@
     .out{grid-template-columns:1fr 1fr}
     .out .cta-cell{flex-direction:column}
   }
+  .tbl-scroll{overflow-x:auto}
+  @media(max-width:620px){th,td{padding:10px 8px;font-size:12.5px}}
 </style>
 </head>
 <body>
@@ -166,7 +169,7 @@
 </div>
 
 <section class="hero">
-  <div class="wrap" style="display:grid;grid-template-columns:inherit;gap:inherit;align-items:inherit">
+  <div class="wrap">
     <div>
       <span class="lbl">live widget · try it — it's the product</span>
       <h1 class="tight">The calculator<br>that <span class="b">closes</span> the deal.</h1>
@@ -179,15 +182,15 @@
     <div class="calc" id="calc">
       <div class="ch"><b>NUMA · LOAN</b><span class="live">LIVE</span></div>
       <div class="field">
-        <div class="fr"><label>Amount</label><span class="val" id="vAmt">$25,000</span></div>
+        <div class="fr"><label for="rAmt">Amount</label><span class="val" id="vAmt">$25,000</span></div>
         <input type="range" id="rAmt" min="5000" max="100000" step="1000" value="25000">
       </div>
       <div class="field">
-        <div class="fr"><label>APR</label><span class="val" id="vApr">7.9%</span></div>
+        <div class="fr"><label for="rApr">APR</label><span class="val" id="vApr">7.9%</span></div>
         <input type="range" id="rApr" min="3" max="18" step="0.1" value="7.9">
       </div>
       <div class="field">
-        <div class="fr"><label>Term</label><span class="val" id="vTerm">36 months</span></div>
+        <div class="fr"><label for="rTerm">Term</label><span class="val" id="vTerm">36 months</span></div>
         <input type="range" id="rTerm" min="6" max="60" step="3" value="36">
       </div>
       <div class="out">

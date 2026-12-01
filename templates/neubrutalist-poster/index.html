@@ -10,7 +10,7 @@
 <style>
   :root{
     --blue:#1428E0;
-    --blue-tint:#4A5AE8;
+    --blue-tint:#7C8BFF;
     --cream:#EFEAE3;
     --paper:#F6F3ED;
     --ink:#101014;
@@ -67,7 +67,7 @@
 
   /* giant divider */
   .divider{background:var(--blue);padding:110px 0;border-bottom:3px solid var(--ink);overflow:hidden}
-  .divider .big{font-size:clamp(72px,11.5vw,190px);color:var(--blue-tint);white-space:nowrap}
+  .divider .big{font-size:clamp(40px,8.2vw,118px);color:var(--blue-tint);white-space:nowrap}
   .divider .big b{color:var(--cream);font-weight:400}
 
   /* case table */
@@ -84,7 +84,7 @@
   /* stats */
   .stats{background:var(--ink);color:var(--cream);padding:90px 0;border-bottom:3px solid var(--ink)}
   .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:40px}
-  .stat .n{font-family:'Archivo Black';font-size:clamp(52px,5.5vw,84px);color:var(--blue);-webkit-text-stroke:0}
+  .stat .n{font-family:'Archivo Black';font-size:clamp(52px,5.5vw,84px);color:#7B89FF;-webkit-text-stroke:0}
   .stat .l{font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.14em;margin-top:10px;opacity:.85}
 
   /* cta */
@@ -117,6 +117,7 @@
     .wrap{padding:0 22px}
     .svc-grid,.stats-grid{grid-template-columns:1fr}
   }
+  @media(max-width:620px){.divider .big{white-space:normal}}
 </style>
 </head>
 <body>

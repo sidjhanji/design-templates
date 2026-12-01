@@ -36,7 +36,7 @@
 
   /* hero */
   .hero{position:relative;padding:30px 0 90px;text-align:center;overflow:hidden}
-  .hero h1{font-size:clamp(56px,8.5vw,130px);color:var(--violet);position:relative;z-index:2}
+  .hero h1{font-size:clamp(38px,8.5vw,130px);color:var(--violet);position:relative;z-index:2}
   .hero h1 .u{position:relative;white-space:nowrap}
   .sticker{position:absolute;font-size:54px;z-index:3;filter:drop-shadow(3px 4px 0 rgba(26,18,41,.25));animation:bob 3.4s ease-in-out infinite}
   .sticker.s1{left:12%;top:34%;transform:rotate(-14deg)}
@@ -70,8 +70,10 @@
   .count{padding:60px 0 110px;text-align:center}
   .count .save{font-size:13px;font-weight:700;letter-spacing:.1em;margin-bottom:22px}
   .count .save b{color:var(--violet)}
-  .clock{display:inline-flex;gap:8px;background:var(--violet);padding:9px;border-radius:16px;box-shadow:0 10px 0 rgba(26,18,41,.25)}
-  .tile{background:var(--lime);border-radius:9px;padding:16px 22px;font-family:'Anton';font-size:44px;min-width:110px;text-align:center}
+  .clock{display:flex;gap:8px;width:min(420px,100%);margin:0 auto;background:var(--violet);padding:9px;border-radius:16px;box-shadow:0 10px 0 rgba(26,18,41,.25)}
+  .tile{flex:1 1 0;min-width:0;background:var(--lime);border-radius:9px;padding:14px 8px 12px;display:flex;flex-direction:column-reverse;align-items:center}
+  .tile b{font-family:'Anton';font-weight:400;font-size:clamp(30px,8vw,44px);line-height:1;font-variant-numeric:tabular-nums}
+  .tile small{font-family:'JetBrains Mono';font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;margin-top:6px}
   .count p{max-width:460px;margin:30px auto 26px;font-weight:500;color:#472A66}
 
   /* speakers */
@@ -129,6 +131,9 @@
     .row{grid-template-columns:90px 1fr;row-gap:6px}
     .row .pill{display:none}
   }
+  @keyframes drift{from{translate:-3% 0}to{translate:3% 0}}
+  @media(prefers-reduced-motion:no-preference){.filmstrip{animation:drift 28s ease-in-out infinite alternate}}
+  @media(max-width:620px){.sticker{display:none}}
 </style>
 </head>
 <body>
@@ -171,7 +176,7 @@
       <span class="notch l"></span><span class="notch r"></span>
       <div class="col">
         <div class="tk-label">Dates</div>
-        <div class="tk-val">March 14, 2026</div>
+        <div class="tk-val" id="tkDate">March 14, 2026</div>
         <div class="tk-label" style="margin-top:16px">Location</div>
         <div class="tk-val">The Foundry Hall<br>Shoreditch, London</div>
         <div class="tk-label" style="margin-top:16px">Price</div>
@@ -194,10 +199,10 @@
 <section class="count">
   <div class="wrap">
     <div class="save"><b>■</b> Save to calendar <b>■</b></div>
-    <div class="clock" id="clock">
-      <div class="tile" id="cD">MAR</div>
-      <div class="tile" id="cN">14</div>
-      <div class="tile" id="cT">00:00</div>
+    <div class="clock" id="clock" role="timer" aria-label="Countdown to the meetup">
+      <div class="tile"><b id="cD">--</b><small>days</small></div>
+      <div class="tile"><b id="cH">--</b><small>hrs</small></div>
+      <div class="tile"><b id="cM">--:--</b><small>min : sec</small></div>
     </div>
     <p>A carefully planned lineup of talks, hands-on sessions, and real-world build war stories. Doors 09:00, last demo 21:00.</p>
     <a class="btn" href="#ticket">Register now</a>
@@ -265,7 +270,7 @@
 
 SYSTEM: Bubblegum pink background (#FFAEC2) + violet (#5B2EE5) + lime (#C6F53F) + amber ticket (#FFAA33) + ink (#1A1229). Display face: Anton condensed caps (colored violet on pink). Body: JetBrains Mono everywhere — the monospace is the personality. Cards are white, 3px ink borders, 12–22px radii, hard drop shadows with slight offset (0 8px 0 rgba). Occasional rotated emoji "stickers" with drop-shadow.
 
-SECTIONS: simple mono topbar (dot logo, 4 links, violet pill CTA) → centered hero: giant violet condensed caps headline (3 lines, one phrase wrapped tight), floating sticker doodles that bob, short mono subcopy → THE SIGNATURE: a full ticket-shaped booking card (amber, rounded, hard shadow) with dashed perforation lines splitting three panels — left panel with labeled meta (Dates / Location / Price in huge Anton), middle with pitch + full-width lime button, right with a fake QR block and ticket number; punched-circle notches on the perforations; a filmstrip of bordered event photos sliding behind the ticket → countdown module: violet-bordered box of three lime flip-clock tiles (MON / DAY / HH:MM, live) under a "■ Save to calendar ■" mono label → speakers: 4-up white cards with bordered photos that lift and rotate -1deg on hover → schedule: violet rounded panel with lime Anton times, dashed separators, lime pill room tags → FAQ as stacked rounded accordion cards → ink-black footer with giant two-line display and mono columns.
+SECTIONS: simple mono topbar (dot logo, 4 links, violet pill CTA) → centered hero: giant violet condensed caps headline (3 lines, one phrase wrapped tight), floating sticker doodles that bob, short mono subcopy → THE SIGNATURE: a full ticket-shaped booking card (amber, rounded, hard shadow) with dashed perforation lines splitting three panels — left panel with labeled meta (Dates / Location / Price in huge Anton), middle with pitch + full-width lime button, right with a fake QR block and ticket number; punched-circle notches on the perforations; a filmstrip of bordered event photos sliding behind the ticket → countdown module: violet-bordered box of three lime tiles (days / hrs / min:sec, a live JS countdown to an event date computed about ten weeks out, with the ticket date kept in sync) under a "■ Save to calendar ■" mono label → speakers: 4-up white cards with bordered photos that lift and rotate -1deg on hover → schedule: violet rounded panel with lime Anton times, dashed separators, lime pill room tags → FAQ as stacked rounded accordion cards → ink-black footer with giant two-line display and mono columns.
 
 MOTION: stickers bob 9px; speaker cards lift on hover; everything else stays still — the ticket does the talking.
 
@@ -279,17 +284,24 @@ ADAPT: any event works; keep the ticket as THE conversion module (perforations +
     catch(e){btn.textContent='Press ⌘C';}
     setTimeout(()=>btn.textContent='Copy prompt',1800);
   });
-  // countdown tiles: days→event date, then live clock
-  const target=new Date('2026-03-14T09:00:00');
+  // real countdown. The event date is computed ~10 weeks out so the demo never goes stale.
+  const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const now=new Date();
+  const target=new Date(now); target.setDate(now.getDate()+70);
+  while(target.getDay()!==6) target.setDate(target.getDate()+1);
+  target.setHours(9,0,0,0);
+  document.getElementById('tkDate').textContent=MONTHS[target.getMonth()]+' '+target.getDate()+', '+target.getFullYear();
+  const cD=document.getElementById('cD'),cH=document.getElementById('cH'),cM=document.getElementById('cM');
   function tick(){
-    const now=new Date();
-    const d=target-new now>0?target:now;
-    const months=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
-    document.getElementById('cD').textContent=months[d.getMonth()];
-    document.getElementById('cN').textContent=String(d.getDate()).padStart(2,'0');
-    document.getElementById('cT').textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+    let s=Math.max(0,Math.floor((target-Date.now())/1000));
+    const d=Math.floor(s/86400); s-=d*86400;
+    const h=Math.floor(s/3600); s-=h*3600;
+    const m=Math.floor(s/60); s-=m*60;
+    cD.textContent=String(d).padStart(2,'0');
+    cH.textContent=String(h).padStart(2,'0');
+    cM.textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
   }
-  tick();setInterval(tick,10000);
+  tick(); setInterval(tick,1000);
 </script>
 </body>
 </html>

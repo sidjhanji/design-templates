@@ -13,7 +13,7 @@
     --ink:#1D241C;
     --leaf:#3E6B4A;
     --leaf2:#2C5138;
-    --red:#D64533;
+    --red:#C93A28;
   }
   *{margin:0;padding:0;box-sizing:border-box}
   body{background:var(--paper);color:var(--ink);font-family:'Inter',sans-serif;font-size:16px;line-height:1.65}
@@ -91,13 +91,13 @@
   .d-copy .assure{display:flex;gap:10px;align-items:center;font-size:13.5px;font-weight:600;color:var(--leaf)}
   .d-copy .assure::before{content:"✓";font-weight:800}
   .tiers{display:grid;gap:14px}
-  .tier{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;border:1.5px solid #E3DFD2;border-radius:16px;padding:20px 24px;cursor:pointer;transition:border-color .15s,background .15s}
+  .tier{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;border:1.5px solid #E3DFD2;border-radius:16px;padding:20px 24px;cursor:pointer;transition:border-color .15s,background .15s;font:inherit;text-align:left;width:100%;color:inherit;background:#fff}
   .tier:hover{border-color:var(--leaf)}
   .tier.on{border-color:var(--leaf);background:#F1F6EE}
   .tier .amt{font-family:'Fraunces';font-weight:600;font-size:26px;color:var(--leaf);min-width:74px}
   .tier .d b{display:block;font-size:15px}
   .tier .d small{color:#5A6357;font-size:13px}
-  .tier .rd{background:var(--red);color:#fff;font-weight:700;font-size:13px;padding:10px 18px;border-radius:999px;border:none}
+  .tier .rd{display:inline-block;background:var(--red);color:#fff;font-weight:700;font-size:13px;padding:10px 18px;border-radius:999px;border:none}
   .tier.on .rd{background:var(--ink)}
   .donate .monthly{display:flex;justify-content:flex-end;gap:0;margin-bottom:18px;border:1.5px solid var(--ink);border-radius:999px;width:max-content;overflow:hidden}
   .donate .monthly button{border:none;background:#fff;padding:9px 18px;font-weight:700;font-size:12.5px;letter-spacing:.06em;cursor:pointer;font-family:'Inter'}
@@ -236,21 +236,18 @@
           <button onclick="setMonthly(this,false)">Monthly</button>
         </div>
         <div class="tiers">
-          <div class="tier on" onclick="pick(this)">
+          <button type="button" class="tier on" onclick="pick(this)">
             <div class="amt">€12</div>
             <div class="d"><b>10 trees planted + monitored</b><small>one seedling photo, GPS plot reference</small></div>
-            <button class="rd">Plant 10</button>
-          </div>
-          <div class="tier" onclick="pick(this)">
+            <span class="rd">Plant 10</span></button>
+          <button type="button" class="tier" onclick="pick(this)">
             <div class="amt">€60</div>
             <div class="d"><b>50 trees + a named grove</b><small>your name on the plot register, updates twice a year</small></div>
-            <button class="rd">Plant 50</button>
-          </div>
-          <div class="tier" onclick="pick(this)">
+            <span class="rd">Plant 50</span></button>
+          <button type="button" class="tier" onclick="pick(this)">
             <div class="amt">€600</div>
             <div class="d"><b>Sponsor an acre</b><small>500 trees, ranger-funded, annual audit card mailed</small></div>
-            <button class="rd">Sponsor an acre</button>
-          </div>
+            <span class="rd">Sponsor an acre</span></button>
         </div>
       </div>
     </div>

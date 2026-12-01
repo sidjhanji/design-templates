@@ -11,7 +11,7 @@
   :root{
     --green:#0E3B2E;
     --green2:#124535;
-    --pink:#FF4FA3;
+    --pink:#FF66AE;
     --cream:#F4EFE6;
     --ink:#101410;
   }
@@ -43,7 +43,7 @@
 
   /* hero */
   .hero{padding:90px 0 100px;position:relative;overflow:hidden}
-  .hero h1{font-size:clamp(60px,8.5vw,136px)}
+  .hero h1{font-size:clamp(34px,8.5vw,136px)}
   .hero h1 .pk{color:var(--pink)}
   .hero h1 .ol{color:transparent;-webkit-text-stroke:2px var(--cream)}
   .hero .meta{display:flex;gap:50px;margin-top:44px;flex-wrap:wrap}
@@ -70,7 +70,7 @@
   /* schedule */
   .sched{padding:100px 0}
   .day-tabs{display:flex;gap:10px;margin-bottom:44px}
-  .day{font-family:'Archivo Black';font-size:14px;padding:12px 22px;border:2px solid rgba(244,239,230,.35);cursor:pointer;user-select:none}
+  .day{font-family:'Archivo Black';font-size:14px;line-height:1.2;font-weight:400;padding:12px 22px;border:2px solid rgba(244,239,230,.35);background:transparent;color:var(--cream);cursor:pointer;user-select:none}
   .day.on{background:var(--pink);border-color:var(--pink);color:var(--ink)}
   .slot{display:grid;grid-template-columns:140px 1fr auto;gap:30px;padding:24px 8px;border-top:1px solid rgba(244,239,230,.18);align-items:baseline}
   .slot:last-child{border-bottom:1px solid rgba(244,239,230,.18)}
@@ -125,6 +125,7 @@
     .wrap{padding:0 22px}
     .spk-grid{grid-template-columns:1fr}
   }
+  .slots[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -185,15 +186,24 @@
       <h2 class="display">The schedule</h2>
       <span style="color:var(--pink)">Tracks run parallel · dark stage from 20:00</span>
     </div>
-    <div class="day-tabs">
-      <div class="day on" onclick="document.querySelectorAll('.day').forEach(d=>d.classList.remove('on'));this.classList.add('on')">Day 1 — Fri</div>
-      <div class="day" onclick="document.querySelectorAll('.day').forEach(d=>d.classList.remove('on'));this.classList.add('on')">Day 2 — Sat</div>
+    <div class="day-tabs" role="tablist" aria-label="Conference days">
+      <button type="button" class="day on" id="tab1" role="tab" aria-selected="true" aria-controls="day1" onclick="showDay(1)">Day 1 — Fri</button>
+      <button type="button" class="day" id="tab2" role="tab" aria-selected="false" aria-controls="day2" onclick="showDay(2)">Day 2 — Sat</button>
     </div>
-    <div class="slot"><div class="t">10:00</div><div><h3>Opening: the year the demos got honest</h3><p>Ada Okonkwo on what actually shipped vs what streamed.</p></div><span class="room">Main stage</span></div>
-    <div class="slot"><div class="t">11:30</div><div><h3>Incident reviews as a team sport</h3><p>Ruben Weiss runs a live postmortem on a real outage — with the people who caused it.</p></div><span class="room">Main stage</span></div>
-    <div class="slot"><div class="t">14:00</div><div><h3>Pricing systems for products that learn</h3><p>Priya Nair on pricing when your cost curve moves weekly.</p></div><span class="room">Track B</span></div>
-    <div class="slot"><div class="t">16:30</div><div><h3>Workshop: write the runbook you'll actually read</h3><p>90 minutes, laptops open, leave with one finished runbook.</p></div><span class="room">Workshop</span></div>
-    <div class="slot"><div class="t">20:00</div><div><h3>The dark stage — unrecorded, unfiltered</h3><p>Three 20-minute talks we can't publish. What happens on the dark stage stays there.</p></div><span class="room">Dark stage</span></div>
+    <div class="slots" id="day1" role="tabpanel" aria-labelledby="tab1">
+      <div class="slot"><div class="t">10:00</div><div><h3>Opening: the year the demos got honest</h3><p>Ada Okonkwo on what actually shipped vs what streamed.</p></div><span class="room">Main stage</span></div>
+      <div class="slot"><div class="t">11:30</div><div><h3>Incident reviews as a team sport</h3><p>Ruben Weiss runs a live postmortem on a real outage — with the people who caused it.</p></div><span class="room">Main stage</span></div>
+      <div class="slot"><div class="t">14:00</div><div><h3>Pricing systems for products that learn</h3><p>Priya Nair on pricing when your cost curve moves weekly.</p></div><span class="room">Track B</span></div>
+      <div class="slot"><div class="t">16:30</div><div><h3>Workshop: write the runbook you'll actually read</h3><p>90 minutes, laptops open, leave with one finished runbook.</p></div><span class="room">Workshop</span></div>
+      <div class="slot"><div class="t">20:00</div><div><h3>The dark stage — unrecorded, unfiltered</h3><p>Three 20-minute talks we can't publish. What happens on the dark stage stays there.</p></div><span class="room">Dark stage</span></div>
+    </div>
+    <div class="slots" id="day2" role="tabpanel" aria-labelledby="tab2" hidden>
+      <div class="slot"><div class="t">10:00</div><div><h3>Keynote: the postmortem we almost didn’t publish</h3><p>Marta Silva on what honesty costs, and the customers it won.</p></div><span class="room">Main stage</span></div>
+      <div class="slot"><div class="t">11:30</div><div><h3>Hands-on block — tracing an agent end to end</h3><p>Bring a laptop; leave with a span on every tool call you make.</p></div><span class="room">Tables</span></div>
+      <div class="slot"><div class="t">14:00</div><div><h3>Lightning demos, day two</h3><p>Eight more builders × six minutes × one honest metric each.</p></div><span class="room">Stage</span></div>
+      <div class="slot"><div class="t">15:30</div><div><h3>Panel: hiring when the job description changes monthly</h3><p>Four heads of engineering disagree, live and on the record.</p></div><span class="room">Stage</span></div>
+      <div class="slot"><div class="t">17:30</div><div><h3>Closing: what we are building next year</h3><p>The organisers put their own calendars where their mouths are.</p></div><span class="room">Stage</span></div>
+    </div>
   </div>
 </section>
 
@@ -275,7 +285,7 @@
 
 SYSTEM: Deep pine green (#0E3B2E) + hot pink (#FF4FA3) + cream (#F4EFE6). Display: Archivo Black uppercase (tight, .92 leading); body: Archivo. Pink is used sparingly and always structurally: ticker bar, meta rules, time chips, the highlighted ticket tier, hover states. One outlined-stroke display word in the hero adds depth without decoration.
 
-SECTIONS: pink marquee ticker of hard facts (dates · city · counts) → topbar with star logo, uppercase nav, pink CTA → hero on green: giant three-line uppercase headline where one word is outline-stroked and one is pink, a meta row of three facts with pink left rules (dates / venue / capacity — "sold out in '25 and '26" does the selling), pink + ghost CTAs, and a huge outlined "27" bleeding off the corner → SPEAKERS on cream: 4-up cards, grayscale portraits that gain color on hover, black names + gray one-line talk topics, pink day chips → SCHEDULE on green: day tabs, full-width slots (pink Anton times, uppercase titles, one-line descriptions, bordered room tags) — include the signature "dark stage — unrecorded, unfiltered" slot, scarcity by policy → venue section on cream: photo in a thick green frame beside history-flavored copy + a 2×2 facts grid (transport / accessibility / hotels / childcare) → tickets: 3 bordered tiers on green, middle tier fully pink and hot; prices with "ex VAT", dashed lists, tier CTAs → green footer with giant display statement and uppercase micro row.
+SECTIONS: pink marquee ticker of hard facts (dates · city · counts) → topbar with star logo, uppercase nav, pink CTA → hero on green: giant three-line uppercase headline where one word is outline-stroked and one is pink, a meta row of three facts with pink left rules (dates / venue / capacity — "sold out in '25 and '26" does the selling), pink + ghost CTAs, and a huge outlined "27" bleeding off the corner → SPEAKERS on cream: 4-up cards, grayscale portraits that gain color on hover, black names + gray one-line talk topics, pink day chips → SCHEDULE on green: day tabs, full-width slots (pink Archivo Black times, uppercase titles, one-line descriptions, bordered room tags) — include the signature "dark stage — unrecorded, unfiltered" slot, scarcity by policy → venue section on cream: photo in a thick green frame beside history-flavored copy + a 2×2 facts grid (transport / accessibility / hotels / childcare) → tickets: 3 bordered tiers on green, middle tier fully pink and hot; prices with "ex VAT", dashed lists, tier CTAs → green footer with giant display statement and uppercase micro row.
 
 MOTION: ticker scrolls; speaker photos grayscale→color; ticket buttons lift 2px. Everything else still.
 
@@ -289,6 +299,11 @@ ADAPT: any conference or multi-day event. Keep: fact-first ticker, the meta-rule
     catch(e){btn.textContent='Press ⌘C';}
     setTimeout(()=>btn.textContent='Copy prompt',1800);
   });
+  function showDay(n){
+    document.querySelectorAll('.day').forEach((b,i)=>{ const on=i===n-1; b.classList.toggle('on',on); b.setAttribute('aria-selected',String(on)); });
+    document.getElementById('day1').hidden = n!==1;
+    document.getElementById('day2').hidden = n!==2;
+  }
 </script>
 </body>
 </html>
