@@ -3,20 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Real-Estate Trust Hero: a free, MIT-licensed landing-page template in pure HTML/CSS, shipped with an AI-ready design prompt. Slate + copper agency page: stat chips overlapping the hero seam, honest area guides (&quot;we do flood checks before you view&quot;), valuation mega-card.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="HEARTHLINE — Residential property group">
+<meta property="og:description" content="Real-Estate Trust Hero: a free, MIT-licensed landing-page template in pure HTML/CSS, shipped with an AI-ready design prompt. Slate + copper agency page: stat chips overlapping the hero seam, honest area guides (&quot;we do flood checks before you view&quot;), valuation mega-card.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%23C87F4F%27%2F%3E%3Ctext%20x%3D%2732%27%20y%3D%2745%27%20font-size%3D%2738%27%20font-family%3D%27Arial%2CHelvetica%2Csans-serif%27%20font-weight%3D%27700%27%20text-anchor%3D%27middle%27%20fill%3D%27%2312161C%27%3EH%3C%2Ftext%3E%3C%2Fsvg%3E">
 <title>HEARTHLINE — Residential property group</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --slate:#161E28;
-    --slate2:#1E2835;
-    --copper:#C87F4F;
-    --copper-deep:#8F4F1F;
-    --mist:#F2F0EC;
-    --ink:#12161C;
-    --line:#DDD8D0;
-  }
+  :root{--slate:#161E28;--slate2:#1E2835;--copper:#C87F4F;--copper-deep:#8F4F1F;--mist:#F2F0EC;--ink:#12161C;--line:#DDD8D0}
   *{margin:0;padding:0;box-sizing:border-box}
   body{background:var(--mist);color:var(--ink);font-family:'Inter',sans-serif;font-size:16px;line-height:1.6}
   .tight{font-family:'Inter Tight',sans-serif;font-weight:700;letter-spacing:-.025em;line-height:1.05}
@@ -74,7 +72,7 @@
   .l-card .ph{position:relative}
   .l-card img{width:100%;height:230px;object-fit:cover;display:block}
   .l-card .tag{position:absolute;left:12px;top:12px;background:var(--copper);color:var(--ink);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;border-radius:7px}
-  .l-card .tag.open{background:var(--ink)}
+  .l-card .tag.open{background:var(--ink);color:#fff}
   .l-card .body{padding:20px 22px 22px}
   .l-card .pr{font-family:'Inter Tight';font-weight:700;font-size:22px}
   .l-card .ad{font-size:14px;color:#57534A;margin:4px 0 14px}
@@ -119,9 +117,6 @@
   footer a:hover{color:#fff}
 
   /* library bar */
-  .lib-bar{position:fixed;right:22px;bottom:22px;z-index:99;display:flex;gap:10px}
-  .lib-bar a,.lib-bar button{font-family:'Inter',sans-serif;font-weight:600;font-size:13px;padding:12px 18px;border-radius:12px;border:none;background:#fff;color:var(--ink);cursor:pointer;text-decoration:none;box-shadow:0 10px 24px rgba(18,22,28,.25)}
-  .lib-bar button{background:var(--copper);color:#fff}
 
   @media(max-width:1000px){
     .l-grid,.a-grid,.ag-grid{grid-template-columns:1fr 1fr}
@@ -144,6 +139,36 @@
     .search-bar .btn-cell{grid-column:span 1}
     .chip{min-width:100%}
   }
+  /* ---- library-wide: typography, focus, motion preferences ---- */
+  h1,h2,h3{text-wrap:balance}
+  p,li,summary,blockquote{text-wrap:pretty}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+  @media(prefers-reduced-motion:no-preference){
+    html{scroll-behavior:smooth}
+    .ticker:hover .track,.marquee:hover .track,.band:hover .track,.wall:hover .track,.roastday:hover .track,.strip:hover .track{animation-play-state:paused}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important}
+  }
+  /* ---- prompt dock (replaces the old corner bar) ---- */
+  .prompt-dock{position:fixed;right:18px;bottom:18px;z-index:999;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:dark}
+  .pd-fab{display:inline-flex;align-items:center;gap:8px;background:#141414;color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:11px 16px 11px 13px;font:600 13px/1 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.28);cursor:pointer}
+  .pd-fab:hover,.pd-fab[aria-expanded="true"]{background:#fff;color:#141414;border-color:#fff}
+  .pd-fab:focus-visible{outline:3px solid #fff;outline-offset:3px}
+  .pd-panel{position:absolute;right:0;bottom:calc(100% + 10px);width:min(520px,calc(100vw - 36px));background:rgba(18,18,20,.96);color:#F2F2F0;border:1px solid rgba(255,255,255,.14);border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.45);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);overflow:hidden}
+  .pd-panel[hidden]{display:none}
+  .pd-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.12);font-size:12.5px}
+  .pd-head a{color:#F2F2F0;text-decoration:none;font-weight:600}
+  .pd-head a:hover{color:#fff;text-decoration:underline}
+  .pd-x{background:none;border:0;color:#F2F2F0;font-size:15px;cursor:pointer;padding:4px 8px;border-radius:6px}
+  .pd-x:hover{background:rgba(255,255,255,.12)}
+  .pd-text{display:block;width:calc(100% - 28px);margin:14px;max-height:min(52vh,420px);background:rgba(255,255,255,.06);color:#F2F2F0;border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:12px 14px;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;resize:vertical}
+  .pd-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:0 14px 14px}
+  .pd-copy{background:#fff;color:#141414;border:0;border-radius:9px;padding:11px 18px;font:700 13px/1 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;cursor:pointer}
+  .pd-copy:hover{background:#e6e6e2}
+  .pd-hint{font-size:12px;color:#B9B9B2}
+  @media(max-width:620px){.pd-fab{padding:0;width:46px;height:46px;justify-content:center}.pd-label{display:none}}
 </style>
 </head>
 <body>
@@ -201,15 +226,15 @@
     </div>
     <div class="l-grid">
       <div class="l-card">
-        <div class="ph"><img src="https://picsum.photos/seed/hearth-l1/700/480" alt=""><span class="tag">New</span></div>
+        <div class="ph"><img loading="lazy" decoding="async" src="https://picsum.photos/seed/hearth-l1/700/480" alt=""><span class="tag">New</span></div>
         <div class="body"><div class="pr">£685,000</div><div class="ad">17 Lantern Hill, Bay Quarter</div><div class="spec"><span><b>4</b> beds</span><span><b>2</b> baths</span><span><b>1,640</b> sq ft</span></div></div>
       </div>
       <div class="l-card">
-        <div class="ph"><img src="https://picsum.photos/seed/hearth-l2/700/480" alt=""><span class="tag open">Offers over</span></div>
+        <div class="ph"><img loading="lazy" decoding="async" src="https://picsum.photos/seed/hearth-l2/700/480" alt=""><span class="tag open">Offers over</span></div>
         <div class="body"><div class="pr">£412,000</div><div class="ad">The Boathouse, Ferryside Lane</div><div class="spec"><span><b>3</b> beds</span><span><b>1</b> bath</span><span><b>1,120</b> sq ft</span></div></div>
       </div>
       <div class="l-card">
-        <div class="ph"><img src="https://picsum.photos/seed/hearth-l3/700/480" alt=""><span class="tag">New</span></div>
+        <div class="ph"><img loading="lazy" decoding="async" src="https://picsum.photos/seed/hearth-l3/700/480" alt=""><span class="tag">New</span></div>
         <div class="body"><div class="pr">£1,150,000</div><div class="ad">Cliff Cottage, Old Coast Road</div><div class="spec"><span><b>5</b> beds</span><span><b>3</b> baths</span><span><b>2,380</b> sq ft</span></div></div>
       </div>
     </div>
@@ -238,9 +263,9 @@
       <span>No junior handoffs — the agent who values your home sells it</span>
     </div>
     <div class="ag-grid">
-      <div class="ag"><img src="https://picsum.photos/seed/hearth-a1/200/200" alt=""><div><div class="nm">Deniz Aydin</div><div class="rl">Partner · Bay Quarter &amp; Lantern Hill</div><a class="ln" href="#">Message Deniz →</a></div></div>
-      <div class="ag"><img src="https://picsum.photos/seed/hearth-a2/200/200" alt=""><div><div class="nm">Ruth Kelleher</div><div class="rl">Partner · The Ferryside</div><a class="ln" href="#">Message Ruth →</a></div></div>
-      <div class="ag"><img src="https://picsum.photos/seed/hearth-a3/200/200" alt=""><div><div class="nm">Sam Whitcombe</div><div class="rl">Valuations · Old Coast Road</div><a class="ln" href="#">Message Sam →</a></div></div>
+      <div class="ag"><img loading="lazy" decoding="async" src="https://picsum.photos/seed/hearth-a1/200/200" alt=""><div><div class="nm">Deniz Aydin</div><div class="rl">Partner · Bay Quarter &amp; Lantern Hill</div><a class="ln" href="#">Message Deniz →</a></div></div>
+      <div class="ag"><img loading="lazy" decoding="async" src="https://picsum.photos/seed/hearth-a2/200/200" alt=""><div><div class="nm">Ruth Kelleher</div><div class="rl">Partner · The Ferryside</div><a class="ln" href="#">Message Ruth →</a></div></div>
+      <div class="ag"><img loading="lazy" decoding="async" src="https://picsum.photos/seed/hearth-a3/200/200" alt=""><div><div class="nm">Sam Whitcombe</div><div class="rl">Valuations · Old Coast Road</div><a class="ln" href="#">Message Sam →</a></div></div>
     </div>
   </div>
 </section>
@@ -270,10 +295,22 @@
   </div>
 </footer>
 
-<div class="lib-bar">
-  <a href="../../index.html">← Gallery</a>
-  <button id="copyPrompt" type="button">Copy prompt</button>
+<div class="prompt-dock" id="promptDock">
+  <button class="pd-fab" id="pdToggle" type="button" aria-expanded="false" aria-controls="pdPanel" aria-label="Show the design prompt"><span aria-hidden="true">✦</span><span class="pd-label">Prompt</span></button>
+  <div class="pd-panel" id="pdPanel" hidden>
+    <div class="pd-head">
+      <a href="../../index.html">← Gallery</a>
+      <span>Design prompt</span>
+      <button class="pd-x" id="pdClose" type="button" aria-label="Close the prompt panel">✕</button>
+    </div>
+    <textarea class="pd-text" id="pdText" readonly aria-label="Design prompt"></textarea>
+    <div class="pd-actions">
+      <button class="pd-copy" id="copyPrompt" type="button">Copy prompt</button>
+      <span class="pd-hint" id="pdHint">Paste it into any AI coding tool with your brand name and copy.</span>
+    </div>
+  </div>
 </div>
+
 
 <script type="text/plain" id="design-prompt">Real-estate agency landing page that sells trust, not portals — the agency as the product.
 
@@ -286,13 +323,26 @@ MOTION: 5px card lifts, chip shadow, play-button scale. The voice ("moving here 
 ADAPT: any agency or brokerage. Keep: stat chips overlapping the hero seam, honest area-guide copy, partner-faced agents with "no handoffs", and the free-valuation mega-card as the conversion module.</script>
 
 <script>
-  const btn=document.getElementById('copyPrompt');
-  btn.addEventListener('click',async()=>{
-    const txt=document.getElementById('design-prompt').textContent.trim();
-    try{await navigator.clipboard.writeText(txt);btn.textContent='Copied ✓';}
-    catch(e){btn.textContent='Press ⌘C';}
-    setTimeout(()=>btn.textContent='Copy prompt',1800);
-  });
+  // prompt dock: shows the design prompt, and copies it with a working fallback when the clipboard is blocked
+  (function(){
+    const dock=document.getElementById('promptDock'),fab=document.getElementById('pdToggle'),panel=document.getElementById('pdPanel'),ta=document.getElementById('pdText'),cp=document.getElementById('copyPrompt'),hint=document.getElementById('pdHint');
+    if(/[?&]clean\b/.test(location.search)||window.top!==window.self){ dock.style.display='none'; return; }
+    const source=document.getElementById('design-prompt');
+    ta.value=source ? source.textContent.trim() : '';
+    const set=open=>{ panel.hidden=!open; fab.setAttribute('aria-expanded',String(open)); fab.setAttribute('aria-label',open?'Close the prompt panel':'Show the design prompt'); };
+    fab.addEventListener('click',()=>{ set(panel.hidden); if(!panel.hidden) ta.focus(); });
+    document.getElementById('pdClose').addEventListener('click',()=>{ set(false); fab.focus(); });
+    document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!panel.hidden){ set(false); fab.focus(); } });
+    cp.addEventListener('click',async()=>{
+      ta.focus(); ta.select();
+      let done=false;
+      try{ if(navigator.clipboard&&window.isSecureContext){ await navigator.clipboard.writeText(ta.value); done=true; } }catch(err){}
+      if(!done){ try{ done=document.execCommand('copy'); }catch(err){} }
+      if(done){ cp.textContent='Copied ✓'; hint.textContent='Clipboard ready. Paste it into your AI coding tool.'; }
+      else{ cp.textContent='Press ⌘C or Ctrl-C'; hint.textContent='Clipboard access was blocked, so the prompt is selected above. Copy it with the keyboard.'; }
+      setTimeout(()=>{ cp.textContent='Copy prompt'; },2400);
+    });
+  })();
 </script>
 </body>
 </html>

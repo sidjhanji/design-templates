@@ -3,19 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Japanese Vertical Type: a free, MIT-licensed landing-page template in pure HTML/CSS, shipped with an AI-ready design prompt. Charcoal-dark counter restaurant built on vertical JP typography, a red hanko seal, bilingual JP/EN pairing and a hairline skewer list.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="KOMORI — 炭火焼き鳥 · charcoal &amp; quiet">
+<meta property="og:description" content="Japanese Vertical Type: a free, MIT-licensed landing-page template in pure HTML/CSS, shipped with an AI-ready design prompt. Charcoal-dark counter restaurant built on vertical JP typography, a red hanko seal, bilingual JP/EN pairing and a hairline skewer list.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%23C8402E%27%2F%3E%3Ctext%20x%3D%2732%27%20y%3D%2745%27%20font-size%3D%2738%27%20font-family%3D%27Arial%2CHelvetica%2Csans-serif%27%20font-weight%3D%27700%27%20text-anchor%3D%27middle%27%20fill%3D%27%23FFF6EA%27%3E%E4%B8%B2%3C%2Ftext%3E%3C%2Fsvg%3E">
 <title>KOMORI — 炭火焼き鳥 · charcoal &amp; quiet</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --char:#131110;
-    --char2:#1B1815;
-    --ember:#C8402E;
-    --cream:#EFE6D6;
-    --gold:#C9A96A;
-    --dim:#8F8578;
-  }
+  :root{--char:#131110;--char2:#1B1815;--ember:#C8402E;--cream:#EFE6D6;--gold:#C9A96A;--dim:#8F8578}
   *{margin:0;padding:0;box-sizing:border-box}
   body{background:var(--char);color:var(--cream);font-family:'Inter',sans-serif;font-size:16px;line-height:1.7;overflow-x:clip}
   html{overflow-x:clip}
@@ -26,7 +25,7 @@
   /* topbar */
   .topbar{display:flex;justify-content:space-between;align-items:center;padding:26px 0;border-bottom:1px solid #2A251F}
   .logo{display:flex;align-items:center;gap:12px;font-family:'Zen Old Mincho';font-size:21px;letter-spacing:.3em}
-  .logo .m{width:36px;height:36px;border:1.5px solid var(--ember);color:var(--ember);display:grid;place-items:center;font-size:16px}
+  .logo .m{width:36px;height:36px;border:1.5px solid var(--ember);color:#E8766A;display:grid;place-items:center;font-size:16px}
   .nav{display:flex;gap:30px;font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
   .nav a{text-decoration:none}
   .nav a:hover{color:var(--cream)}
@@ -62,7 +61,7 @@
   .menu-head .sub{font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
   .m-row{display:grid;grid-template-columns:130px 1fr 90px;gap:36px;padding:22px 6px;border-bottom:1px solid #2A251F;align-items:baseline}
   .m-row .jp-n{font-family:'Zen Old Mincho';font-size:24px;letter-spacing:.12em}
-  .m-row .m-n{font-weight:600;font-size:15px;letter-spacing:.04em;color:var(--gold);text-transform:uppercase;display:block;margin-top:3px;font-size:12px;letter-spacing:.18em}
+  .m-row .m-n{font-weight:600;color:var(--gold);text-transform:uppercase;display:block;margin-top:3px;font-size:12px;letter-spacing:.18em}
   .m-row p{color:#B5AA9A;font-size:14px}
   .m-row .pr{font-family:'Zen Old Mincho';font-size:19px;color:var(--cream);text-align:right}
   .m-note{margin-top:36px;font-family:'Zen Old Mincho';font-style:normal;color:var(--dim);font-size:14.5px;letter-spacing:.04em;text-align:center}
@@ -94,9 +93,6 @@
   footer a:hover{color:var(--cream)}
 
   /* library bar */
-  .lib-bar{position:fixed;right:22px;bottom:22px;z-index:99;display:flex;gap:10px}
-  .lib-bar a,.lib-bar button{font-family:'Inter',sans-serif;font-weight:600;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:12px 18px;border:1px solid var(--gold);background:var(--char);color:var(--gold);cursor:pointer;text-decoration:none}
-  .lib-bar button{background:var(--ember);border-color:var(--ember);color:#fff}
 
   @media(max-width:1000px){
     .hero>.wrap{grid-template-columns:1fr;gap:50px}
@@ -111,6 +107,36 @@
     .wrap{padding:0 22px}
     .omakase .facts{gap:30px}
   }
+  /* ---- library-wide: typography, focus, motion preferences ---- */
+  h1,h2,h3{text-wrap:balance}
+  p,li,summary,blockquote{text-wrap:pretty}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+  @media(prefers-reduced-motion:no-preference){
+    html{scroll-behavior:smooth}
+    .ticker:hover .track,.marquee:hover .track,.band:hover .track,.wall:hover .track,.roastday:hover .track,.strip:hover .track{animation-play-state:paused}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important}
+  }
+  /* ---- prompt dock (replaces the old corner bar) ---- */
+  .prompt-dock{position:fixed;right:18px;bottom:18px;z-index:999;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:dark}
+  .pd-fab{display:inline-flex;align-items:center;gap:8px;background:#141414;color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:11px 16px 11px 13px;font:600 13px/1 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.28);cursor:pointer}
+  .pd-fab:hover,.pd-fab[aria-expanded="true"]{background:#fff;color:#141414;border-color:#fff}
+  .pd-fab:focus-visible{outline:3px solid #fff;outline-offset:3px}
+  .pd-panel{position:absolute;right:0;bottom:calc(100% + 10px);width:min(520px,calc(100vw - 36px));background:rgba(18,18,20,.96);color:#F2F2F0;border:1px solid rgba(255,255,255,.14);border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.45);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);overflow:hidden}
+  .pd-panel[hidden]{display:none}
+  .pd-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.12);font-size:12.5px}
+  .pd-head a{color:#F2F2F0;text-decoration:none;font-weight:600}
+  .pd-head a:hover{color:#fff;text-decoration:underline}
+  .pd-x{background:none;border:0;color:#F2F2F0;font-size:15px;cursor:pointer;padding:4px 8px;border-radius:6px}
+  .pd-x:hover{background:rgba(255,255,255,.12)}
+  .pd-text{display:block;width:calc(100% - 28px);margin:14px;max-height:min(52vh,420px);background:rgba(255,255,255,.06);color:#F2F2F0;border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:12px 14px;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;resize:vertical}
+  .pd-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:0 14px 14px}
+  .pd-copy{background:#fff;color:#141414;border:0;border-radius:9px;padding:11px 18px;font:700 13px/1 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;cursor:pointer}
+  .pd-copy:hover{background:#e6e6e2}
+  .pd-hint{font-size:12px;color:#B9B9B2}
+  @media(max-width:620px){.pd-fab{padding:0;width:46px;height:46px;justify-content:center}.pd-label{display:none}}
 </style>
 </head>
 <body>
@@ -212,10 +238,22 @@
   </div>
 </footer>
 
-<div class="lib-bar">
-  <a href="../../index.html">← Gallery</a>
-  <button id="copyPrompt" type="button">Copy prompt</button>
+<div class="prompt-dock" id="promptDock">
+  <button class="pd-fab" id="pdToggle" type="button" aria-expanded="false" aria-controls="pdPanel" aria-label="Show the design prompt"><span aria-hidden="true">✦</span><span class="pd-label">Prompt</span></button>
+  <div class="pd-panel" id="pdPanel" hidden>
+    <div class="pd-head">
+      <a href="../../index.html">← Gallery</a>
+      <span>Design prompt</span>
+      <button class="pd-x" id="pdClose" type="button" aria-label="Close the prompt panel">✕</button>
+    </div>
+    <textarea class="pd-text" id="pdText" readonly aria-label="Design prompt"></textarea>
+    <div class="pd-actions">
+      <button class="pd-copy" id="copyPrompt" type="button">Copy prompt</button>
+      <span class="pd-hint" id="pdHint">Paste it into any AI coding tool with your brand name and copy.</span>
+    </div>
+  </div>
 </div>
+
 
 <script type="text/plain" id="design-prompt">Japanese counter-restaurant page built around vertical typography and charcoal-dark restraint.
 
@@ -228,13 +266,26 @@ MOTION: the marquee scrolls slowly; everything else is stillness. Dark-on-dark, 
 ADAPT: Japanese/Asian restaurants, tea rooms, whisky bars, craft studios. Keep: vertical-rl display type with a hairline rail, the ember hanko seal, JP/EN bilingual pairing (JP display, EN explanation), and hairline menu rows with spoken-aloud menu honesty.</script>
 
 <script>
-  const btn=document.getElementById('copyPrompt');
-  btn.addEventListener('click',async()=>{
-    const txt=document.getElementById('design-prompt').textContent.trim();
-    try{await navigator.clipboard.writeText(txt);btn.textContent='Copied ✓';}
-    catch(e){btn.textContent='Press ⌘C';}
-    setTimeout(()=>btn.textContent='Copy prompt',1800);
-  });
+  // prompt dock: shows the design prompt, and copies it with a working fallback when the clipboard is blocked
+  (function(){
+    const dock=document.getElementById('promptDock'),fab=document.getElementById('pdToggle'),panel=document.getElementById('pdPanel'),ta=document.getElementById('pdText'),cp=document.getElementById('copyPrompt'),hint=document.getElementById('pdHint');
+    if(/[?&]clean\b/.test(location.search)||window.top!==window.self){ dock.style.display='none'; return; }
+    const source=document.getElementById('design-prompt');
+    ta.value=source ? source.textContent.trim() : '';
+    const set=open=>{ panel.hidden=!open; fab.setAttribute('aria-expanded',String(open)); fab.setAttribute('aria-label',open?'Close the prompt panel':'Show the design prompt'); };
+    fab.addEventListener('click',()=>{ set(panel.hidden); if(!panel.hidden) ta.focus(); });
+    document.getElementById('pdClose').addEventListener('click',()=>{ set(false); fab.focus(); });
+    document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!panel.hidden){ set(false); fab.focus(); } });
+    cp.addEventListener('click',async()=>{
+      ta.focus(); ta.select();
+      let done=false;
+      try{ if(navigator.clipboard&&window.isSecureContext){ await navigator.clipboard.writeText(ta.value); done=true; } }catch(err){}
+      if(!done){ try{ done=document.execCommand('copy'); }catch(err){} }
+      if(done){ cp.textContent='Copied ✓'; hint.textContent='Clipboard ready. Paste it into your AI coding tool.'; }
+      else{ cp.textContent='Press ⌘C or Ctrl-C'; hint.textContent='Clipboard access was blocked, so the prompt is selected above. Copy it with the keyboard.'; }
+      setTimeout(()=>{ cp.textContent='Copy prompt'; },2400);
+    });
+  })();
 </script>
 </body>
 </html>
