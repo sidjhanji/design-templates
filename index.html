@@ -3,7 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Layout Library — 12 original design templates with AI prompts</title>
+<meta name="description" content="Thirty-two original landing-page design systems in pure HTML/CSS. Each ships with an AI-ready design prompt that regenerates its layout grammar for any brand. MIT licensed.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Layout Library — 32 original design templates with AI prompts">
+<meta property="og:description" content="Thirty-two original landing-page design systems in pure HTML/CSS, each with an AI-ready design prompt. MIT licensed.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%230C0C0E%27%2F%3E%3Ctext%20x%3D%2732%27%20y%3D%2746%27%20font-size%3D%2740%27%20font-family%3D%27Arial%2CHelvetica%2Csans-serif%27%20font-weight%3D%27700%27%20text-anchor%3D%27middle%27%20fill%3D%27%238B85F8%27%3EL%3C%2Ftext%3E%3C%2Fsvg%3E">
+<title>The Layout Library — 32 original design templates with AI prompts</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -46,9 +52,9 @@
 
   /* grid */
   .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;padding-bottom:90px}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
+  .card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
   .card:hover{transform:translateY(-5px);border-color:#3F3F4B}
-  .card .thumb{height:230px;background:linear-gradient(135deg,#1A1A20,#232331);display:block;overflow:hidden;border-bottom:1px solid var(--line)}
+  .card .thumb{position:relative;height:230px;background:linear-gradient(135deg,#1A1A20,#232331);display:block;overflow:hidden;border-bottom:1px solid var(--line)}
   .card .thumb img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
   .card .body{padding:20px 22px 22px;flex:1;display:flex;flex-direction:column}
   .card .cat{font-family:'JetBrains Mono';font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
@@ -58,7 +64,15 @@
   .dots{display:flex;gap:5px}
   .dots i{width:13px;height:13px;border-radius:50%;border:1px solid rgba(255,255,255,.14)}
   .card .go{font-family:'JetBrains Mono';font-size:11.5px;font-weight:700;color:var(--dim);letter-spacing:.1em;text-transform:uppercase}
-  .card:hover .go{color:var(--accent)}
+  .card .thumb::after{content:"";position:absolute;inset:0;z-index:1;border-radius:13px 13px 0 0}
+  .card .thumb:focus-visible::after{outline:3px solid var(--accent);outline-offset:-4px}
+  .copy{position:relative;z-index:2;font-family:'JetBrains Mono';font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);background:transparent;border:1px solid var(--line);border-radius:999px;padding:7px 12px;cursor:pointer}
+  .copy:hover{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+  .search{flex:1 1 220px;min-width:200px;max-width:340px;font-family:'JetBrains Mono';font-size:13px;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:10px 18px}
+  .search::placeholder{color:var(--dim)}
+  .search:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+  @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms !important;transition-duration:.001ms !important}}
   .card.hidden{display:none}
   .empty{display:none;padding:60px 0;text-align:center;color:var(--dim)}
 
@@ -94,12 +108,13 @@
   <div class="wrap">
     <div class="eyebrow">// the layout library</div>
     <h1 class="tight">Thirty-two design systems,<br><span class="ol">ready to steal.</span></h1>
-    <p>Each template below is a complete landing page built from <b>one strict design system</b> — two or three colors, one display face, one repeating skeleton. Open any of them, hit <b>“Copy prompt”</b>, and any AI coding tool can regenerate the same grammar for your brand. Pure HTML/CSS, MIT licensed, placeholder images via picsum.</p>
+    <p>Each template below is a complete landing page built from <b>one strict design system</b> — two or three colors, one display face, one repeating skeleton. Open any of them, press <b>✦ Prompt</b>, and any AI coding tool can regenerate the same grammar for your brand. Pure HTML/CSS, MIT licensed, 32 templates that each pass the same accessibility and layout checks.</p>
   </div>
 </header>
 
 <div class="wrap">
   <div class="filters" id="filters">
+    <input class="search" id="search" type="search" placeholder="Search the library…" aria-label="Search templates" autocomplete="off">
     <button class="pill on" data-cat="all">All · 32</button>
     <button class="pill" data-cat="agency">Agency &amp; Consulting</button>
     <button class="pill" data-cat="portfolio">Portfolio</button>
@@ -117,328 +132,328 @@
 
   <div class="grid" id="grid">
 
-    <a class="card" data-cat="agency" href="templates/neubrutalist-poster/index.html" target="_blank" rel="noopener">
-      <span class="thumb"><img src="thumbs/neubrutalist-poster.png" alt="" loading="lazy"></span>
+    <article class="card" data-cat="agency" data-slug="neubrutalist-poster">
+      <a class="thumb" href="templates/neubrutalist-poster/index.html"><img src="thumbs/neubrutalist-poster.png" alt="" loading="lazy" decoding="async"></a>
       <span class="body">
         <span class="cat">Agency &amp; Consulting</span>
         <h2>Neubrutalist Poster</h2>
         <span class="desc">Electric blue + cream Swiss poster with numbered index cards and giant tinted dividers. Professional services that refuse to be boring.</span>
-        <span class="meta"><span class="dots"><i style="background:#1428E0"></i><i style="background:#EFEAE3"></i><i style="background:#101014"></i></span><span class="go">Open ↗</span></span>
+        <span class="meta"><span class="dots"><i style="background:#1428E0"></i><i style="background:#EFEAE3"></i><i style="background:#101014"></i></span><button class="copy" type="button">Copy prompt</button></span>
       </span>
-    </a>
+    </article>
 
-    <a class="card" data-cat="portfolio" href="templates/cinema-poster-folio/index.html" target="_blank" rel="noopener">
-      <span class="thumb"><img src="thumbs/cinema-poster-folio.png" alt="" loading="lazy"></span>
+    <article class="card" data-cat="portfolio" data-slug="cinema-poster-folio">
+      <a class="thumb" href="templates/cinema-poster-folio/index.html"><img src="thumbs/cinema-poster-folio.png" alt="" loading="lazy" decoding="async"></a>
       <span class="body">
         <span class="cat">Portfolio</span>
         <h2>Cinema Poster Folio</h2>
         <span class="desc">Duotone cinematic hero, condensed-caps type, split-around-media headline and a hover-highlight service list. For creatives who ship loud work.</span>
-        <span class="meta"><span class="dots"><i style="background:#FF4D12"></i><i style="background:#EDE6DE"></i><i style="background:#141414"></i></span><span class="go">Open ↗</span></span>
+        <span class="meta"><span class="dots"><i style="background:#FF4D12"></i><i style="background:#EDE6DE"></i><i style="background:#141414"></i></span><button class="copy" type="button">Copy prompt</button></span>
       </span>
-    </a>
+    </article>
 
-    <a class="card" data-cat="events" href="templates/ticket-event/index.html" target="_blank" rel="noopener">
-      <span class="thumb"><img src="thumbs/ticket-event.png" alt="" loading="lazy"></span>
+    <article class="card" data-cat="events" data-slug="ticket-event">
+      <a class="thumb" href="templates/ticket-event/index.html"><img src="thumbs/ticket-event.png" alt="" loading="lazy" decoding="async"></a>
       <span class="body">
         <span class="cat">Events</span>
         <h2>Ticket Stub Event</h2>
         <span class="desc">Bubblegum pink + violet + lime, mono type, and the signature: a full concert-ticket booking card with perforations, QR stub and flip-clock countdown.</span>
-        <span class="meta"><span class="dots"><i style="background:#FFAEC2"></i><i style="background:#5B2EE5"></i><i style="background:#C6F53F"></i></span><span class="go">Open ↗</span></span>
+        <span class="meta"><span class="dots"><i style="background:#FFAEC2"></i><i style="background:#5B2EE5"></i><i style="background:#C6F53F"></i></span><button class="copy" type="button">Copy prompt</button></span>
       </span>
-    </a>
+    </article>
 
-    <a class="card" data-cat="saas" href="templates/cinematic-fintech/index.html" target="_blank" rel="noopener">
-      <span class="thumb"><img src="thumbs/cinematic-fintech.png" alt="" loading="lazy"></span>
+    <article class="card" data-cat="saas" data-slug="cinematic-fintech">
+      <a class="thumb" href="templates/cinematic-fintech/index.html"><img src="thumbs/cinematic-fintech.png" alt="" loading="lazy" decoding="async"></a>
       <span class="body">
         <span class="cat">SaaS &amp; Dev</span>
         <h2>Cinematic Fintech</h2>
         <span class="desc">Night-navy + gold, a breathing particle ring over a twilight horizon, gold-ring preloader, 3D flip card. One metaphor carried through every line.</span>
-        <span class="meta"><span class="dots"><i style="background:#0B1030"></i><i style="background:#D8B36A"></i><i style="background:#EEF1FA"></i></span><span class="go">Open ↗</span></span>
+        <span class="meta"><span class="dots"><i style="background:#0B1030"></i><i style="background:#D8B36A"></i><i style="background:#EEF1FA"></i></span><button class="copy" type="button">Copy prompt</button></span>
       </span>
-    </a>
+    </article>
 
-    <a class="card" data-cat="commerce" href="templates/script-luxury-commerce/index.html" target="_blank" rel="noopener">
-      <span class="thumb"><img src="thumbs/script-luxury-commerce.png" alt="" loading="lazy"></span>
+    <article class="card" data-cat="commerce" data-slug="script-luxury-commerce">
+      <a class="thumb" href="templates/script-luxury-commerce/index.html"><img src="thumbs/script-luxury-commerce.png" alt="" loading="lazy" decoding="async"></a>
       <span class="body">
         <span class="cat">Commerce</span>
         <h2>Script Luxury Commerce</h2>
         <span class="desc">Black + cream + rust with huge script headlines, a rotating circle badge, and feature cards floating on a ghosted product photo. Tactile products only.</span>
-        <span class="meta"><span class="dots"><i style="background:#0B0B0B"></i><i style="background:#F4EFE8"></i><i style="background:#B4552D"></i></span><span class="go">Open ↗</span></span>
+        <span class="meta"><span class="dots"><i style="background:#0B0B0B"></i><i style="background:#F4EFE8"></i><i style="background:#B4552D"></i></span><button class="copy" type="button">Copy prompt</button></span>
       </span>
-    </a>
+    </article>
 
-    <a class="card" data-cat="hospitality" href="templates/editorial-resort/index.html" target="_blank" rel="noopener">
-      <span class="thumb"><img src="thumbs/editorial-resort.png" alt="" loading="lazy"></span>
+    <article class="card" data-cat="hospitality" data-slug="editorial-resort">
+      <a class="thumb" href="templates/editorial-resort/index.html"><img src="thumbs/editorial-resort.png" alt="" loading="lazy" decoding="async"></a>
       <span class="body">
         <span class="cat">Hospitality</span>
         <h2>Editorial Resort</h2>
         <span class="desc">Forest green + sand + brass, literary serif display, hairline rules instead of cards. A resort page that reads like a magazine.</span>
-        <span class="meta"><span class="dots"><i style="background:#152019"></i><i style="background:#E9E2D2"></i><i style="background:#B99B5E"></i></span><span class="go">Open ↗</span></span>
+        <span class="meta"><span class="dots"><i style="background:#152019"></i><i style="background:#E9E2D2"></i><i style="background:#B99B5E"></i></span><button class="copy" type="button">Copy prompt</button></span>
       </span>
-    </a>
+    </article>
 
-    <a class="card" data-cat="saas" href="templates/clean-saas/index.html" target="_blank" rel="noopener">
-      <span class="thumb"><img src="thumbs/clean-saas.png" alt="" loading="lazy"></span>
+    <article class="card" data-cat="saas" data-slug="clean-saas">
+      <a class="thumb" href="templates/clean-saas/index.html"><img src="thumbs/clean-saas.png" alt="" loading="lazy" decoding="async"></a>
       <span class="body">
         <span class="cat">SaaS &amp; Dev</span>
         <h2>Clean SaaS OS</h2>
         <span class="desc">Warm ivory + one indigo, an in-browser product mock as hero proof, bento features, and per-resolution pricing. The 2026 product-marketing look.</span>
-        <span class="meta"><span class="dots"><i style="background:#FAF8F4"></i><i style="background:#4F46E5"></i><i style="background:#17151F"></i></span><span class="go">Open ↗</span></span>
+        <span class="meta"><span class="dots"><i style="background:#FAF8F4"></i><i style="background:#4F46E5"></i><i style="background:#17151F"></i></span><button class="copy" type="button">Copy prompt</button></span>
       </span>
-    </a>
+    </article>
 
-    <a class="card" data-cat="saas" href="templates/stickerzine-creator/index.html" target="_blank" rel="noopener">
-      <span class="thumb"><img src="thumbs/stickerzine-creator.png" alt="" loading="lazy"></span>
+    <article class="card" data-cat="saas" data-slug="stickerzine-creator">
+      <a class="thumb" href="templates/stickerzine-creator/index.html"><img src="thumbs/stickerzine-creator.png" alt="" loading="lazy" decoding="async"></a>
       <span class="body">
         <span class="cat">SaaS &amp; Dev</span>
         <h2>Stickerzine Creator</h2>
         <span class="desc">Everything rotated, bordered and stickered — lime/purple zine energy with a highlighter-swipe headline and a giant overflowing footer word.</span>
-        <span class="meta"><span class="dots"><i style="background:#D8F34A"></i><i style="background:#7A3BFF"></i><i style="background:#FFD1E0"></i></span><span class="go">Open ↗</span></span>
+        <span class="meta"><span class="dots"><i style="background:#D8F34A"></i><i style="background:#7A3BFF"></i><i style="background:#FFD1E0"></i></span><button class="copy" type="button">Copy prompt</button></span>
       </span>
-    </a>
+    </article>
 
-    <a class="card" data-cat="agency" href="templates/swiss-agency/index.html" target="_blank" rel="noopener">
-      <span class="thumb"><img src="thumbs/swiss-agency.png" alt="" loading="lazy"></span>
+    <article class="card" data-cat="agency" data-slug="swiss-agency">
+      <a class="thumb" href="templates/swiss-agency/index.html"><img src="thumbs/swiss-agency.png" alt="" loading="lazy" decoding="async"></a>
       <span class="body">
         <span class="cat">Agency &amp; Consulting</span>
         <h2>Swiss Grid Agency</h2>
         <span class="desc">Paper + ink + one red accent used as punctuation. Hairline bands, inverted table rows, manifesto block. Discipline as an aesthetic.</span>
-        <span class="meta"><span class="dots"><i style="background:#F2F0EB"></i><i style="background:#111111"></i><i style="background:#E63121"></i></span><span class="go">Open ↗</span></span>
+        <span class="meta"><span class="dots"><i style="background:#F2F0EB"></i><i style="background:#111111"></i><i style="background:#E63121"></i></span><button class="copy" type="button">Copy prompt</button></span>
       </span>
-    </a>
+    </article>
 
-    <a class="card" data-cat="saas" href="templates/terminal-devtool/index.html" target="_blank" rel="noopener">
-      <span class="thumb"><img src="thumbs/terminal-devtool.png" alt="" loading="lazy"></span>
+    <article class="card" data-cat="saas" data-slug="terminal-devtool">
+      <a class="thumb" href="templates/terminal-devtool/index.html"><img src="thumbs/terminal-devtool.png" alt="" loading="lazy" decoding="async"></a>
       <span class="body">
         <span class="cat">SaaS &amp; Dev</span>
         <h2>Terminal Devtool</h2>
         <span class="desc">Green-on-black TUI energy: a typed incident session in the hero, log-row console, comment-style labels, and a pricing table with syntax colors.</span>
-        <span class="meta"><span class="dots"><i style="background:#0A0E0D"></i><i style="background:#46E08C"></i><i style="background:#FFC24B"></i></span><span class="go">Open ↗</span></span>
+        <span class="meta"><span class="dots"><i style="background:#0A0E0D"></i><i style="background:#46E08C"></i><i style="background:#FFC24B"></i></span><button class="copy" type="button">Copy prompt</button></span>
       </span>
-    </a>
+    </article>
 
-    <a class="card" data-cat="food" href="templates/warm-bakery/index.html" target="_blank" rel="noopener">
-      <span class="thumb"><img src="thumbs/warm-bakery.png" alt="" loading="lazy"></span>
+    <article class="card" data-cat="food" data-slug="warm-bakery">
+      <a class="thumb" href="templates/warm-bakery/index.html"><img src="thumbs/warm-bakery.png" alt="" loading="lazy" decoding="async"></a>
       <span class="body">
         <span class="cat">Food</span>
         <h2>Warm Neighbourhood Bakery</h2>
         <span class="desc">Butter cream + terracotta + cocoa, arched photos, hard butter shadows, and honest funny microcopy (“Monday: resting, so is the starter”).</span>
-        <span class="meta"><span class="dots"><i style="background:#FBF3E6"></i><i style="background:#C4552F"></i><i style="background:#3E2A20"></i></span><span class="go">Open ↗</span></span>
+        <span class="meta"><span class="dots"><i style="background:#FBF3E6"></i><i style="background:#C4552F"></i><i style="background:#3E2A20"></i></span><button class="copy" type="button">Copy prompt</button></span>
       </span>
-    </a>
+    </article>
 
-    <a class="card" data-cat="commerce" href="templates/fashion-editorial/index.html" target="_blank" rel="noopener">
-      <span class="thumb"><img src="thumbs/fashion-editorial.png" alt="" loading="lazy"></span>
+    <article class="card" data-cat="commerce" data-slug="fashion-editorial">
+      <a class="thumb" href="templates/fashion-editorial/index.html"><img src="thumbs/fashion-editorial.png" alt="" loading="lazy" decoding="async"></a>
       <span class="body">
         <span class="cat">Commerce</span>
         <h2>Fashion Drop Editorial</h2>
         <span class="desc">290px stacked display type (solid / outline / cobalt), misaligned lookbook grid, black drop band with a boxed live countdown. Scarcity as design.</span>
-        <span class="meta"><span class="dots"><i style="background:#EFECE5"></i><i style="background:#0D0C0A"></i><i style="background:#2233CC"></i></span><span class="go">Open ↗</span></span>
+        <span class="meta"><span class="dots"><i style="background:#EFECE5"></i><i style="background:#0D0C0A"></i><i style="background:#2233CC"></i></span><button class="copy" type="button">Copy prompt</button></span>
       </span>
-    </a>
+    </article>
 
-    <a class="card" data-cat="events" href="templates/summit-conference/index.html" target="_blank" rel="noopener">
-      <span class="thumb"><img src="thumbs/summit-conference.png" alt="" loading="lazy"></span>
+    <article class="card" data-cat="events" data-slug="summit-conference">
+      <a class="thumb" href="templates/summit-conference/index.html"><img src="thumbs/summit-conference.png" alt="" loading="lazy" decoding="async"></a>
       <span class="body">
         <span class="cat">Events</span>
         <h2>Summit Conference</h2>
         <span class="desc">Green + pink event page with a fact-first ticker, grayscale speaker wall, the unrecorded "dark stage" slot, and one fully-pink ticket tier.</span>
-        <span class="meta"><span class="dots"><i style="background:#0E3B2E"></i><i style="background:#FF4FA3"></i><i style="background:#F4EFE6"></i></span><span class="go">Open ↗</span></span>
+        <span class="meta"><span class="dots"><i style="background:#0E3B2E"></i><i style="background:#FF4FA3"></i><i style="background:#F4EFE6"></i></span><button class="copy" type="button">Copy prompt</button></span>
       </span>
-    </a>
+    </article>
 
-    <a class="card" data-cat="health" href="templates/gym-poster/index.html" target="_blank" rel="noopener">
-      <span class="thumb"><img src="thumbs/gym-poster.png" alt="" loading="lazy"></span>
+    <article class="card" data-cat="health" data-slug="gym-poster">
+      <a class="thumb" href="templates/gym-poster/index.html"><img src="thumbs/gym-poster.png" alt="" loading="lazy" decoding="async"></a>
       <span class="body">
         <span class="cat">Health &amp; Coaching</span>
         <h2>Gym Power Poster</h2>
         <span class="desc">Black + acid yellow lifting poster: blunt copy ("a strength studio, not a leisure centre"), LEVEL-tagged programs, pricing inverted onto full yellow.</span>
-        <span class="meta"><span class="dots"><i style="background:#0C0C0C"></i><i style="background:#D9F522"></i><i style="background:#F4F4F0"></i></span><span class="go">Open ↗</span></span>
+        <span class="meta"><span class="dots"><i style="background:#0C0C0C"></i><i style="background:#D9F522"></i><i style="background:#F4F4F0"></i></span><button class="copy" type="button">Copy prompt</button></span>
       </span>
-    </a>
+    </article>
 
-    <a class="card" data-cat="health" href="templates/coach-editorial/index.html" target="_blank" rel="noopener">
-      <span class="thumb"><img src="thumbs/coach-editorial.png" alt="" loading="lazy"></span>
+    <article class="card" data-cat="health" data-slug="coach-editorial">
+      <a class="thumb" href="templates/coach-editorial/index.html"><img src="thumbs/coach-editorial.png" alt="" loading="lazy" decoding="async"></a>
       <span class="body">
         <span class="cat">Health &amp; Coaching</span>
         <h2>Coach Editorial Brand</h2>
         <span class="desc">Paper + mustard magazine-style personal brand: highlighter headline, numbered services with real prices, anti-hype copy and "opens Mondays" scarcity.</span>
-        <span class="meta"><span class="dots"><i style="background:#F0C42A"></i><i style="background:#141310"></i><i style="background:#FAF7F0"></i></span><span class="go">Open ↗</span></span>
+        <span class="meta"><span class="dots"><i style="background:#F0C42A"></i><i style="background:#141310"></i><i style="background:#FAF7F0"></i></span><button class="copy" type="button">Copy prompt</button></span>
       </span>
-    </a>
+    </article>
 
-    <a class="card" data-cat="portfolio" href="templates/ugc-scrapbook/index.html" target="_blank" rel="noopener">
-      <span class="thumb"><img src="thumbs/ugc-scrapbook.png" alt="" loading="lazy"></span>
+    <article class="card" data-cat="portfolio" data-slug="ugc-scrapbook">
+      <a class="thumb" href="templates/ugc-scrapbook/index.html"><img src="thumbs/ugc-scrapbook.png" alt="" loading="lazy" decoding="async"></a>
       <span class="body">
         <span class="cat">Portfolio</span>
         <h2>UGC Scrapbook</h2>
         <span class="desc">Polaroid collage with washi tape and handwritten margins — proof stickers with hard shadows, lined-notebook process, and an honest public rate card.</span>
-        <span class="meta"><span class="dots"><i style="background:#FBF3EA"></i><i style="background:#FF6B35"></i><i style="background:#1A1712"></i></span><span class="go">Open ↗</span></span>
+        <span class="meta"><span class="dots"><i style="background:#FBF3EA"></i><i style="background:#FF6B35"></i><i style="background:#1A1712"></i></span><button class="copy" type="button">Copy prompt</button></span>
       </span>
-    </a>
+    </article>
 
-    <a class="card" data-cat="portfolio" href="templates/architect-grid/index.html" target="_blank" rel="noopener">
-      <span class="thumb"><img src="thumbs/architect-grid.png" alt="" loading="lazy"></span>
+    <article class="card" data-cat="portfolio" data-slug="architect-grid">
+      <a class="thumb" href="templates/architect-grid/index.html"><img src="thumbs/architect-grid.png" alt="" loading="lazy" decoding="async"></a>
       <span class="body">
         <span class="cat">Portfolio</span>
         <h2>Architect Quiet Grid</h2>
         <span class="desc">The calm end of portfolio: paper/ink minimalism, asymmetric misaligned grid, an ink band of opinions with numbers, and "four projects a year" scarcity.</span>
-        <span class="meta"><span class="dots"><i style="background:#F4F3EF"></i><i style="background:#161614"></i><i style="background:#8F8C83"></i></span><span class="go">Open ↗</span></span>
+        <span class="meta"><span class="dots"><i style="background:#F4F3EF"></i><i style="background:#161614"></i><i style="background:#8F8C83"></i></span><button class="copy" type="button">Copy prompt</button></span>
       </span>
-    </a>
+    </article>
 
-    <a class="card" data-cat="property" href="templates/estate-hero/index.html" target="_blank" rel="noopener">
-      <span class="thumb"><img src="thumbs/estate-hero.png" alt="" loading="lazy"></span>
+    <article class="card" data-cat="property" data-slug="estate-hero">
+      <a class="thumb" href="templates/estate-hero/index.html"><img src="thumbs/estate-hero.png" alt="" loading="lazy" decoding="async"></a>
       <span class="body">
         <span class="cat">Property</span>
         <h2>Real-Estate Trust Hero</h2>
         <span class="desc">Slate + copper agency page: stat chips overlapping the hero seam, honest area guides ("we do flood checks before you view"), valuation mega-card.</span>
-        <span class="meta"><span class="dots"><i style="background:#161E28"></i><i style="background:#C87F4F"></i><i style="background:#F2F0EC"></i></span><span class="go">Open ↗</span></span>
+        <span class="meta"><span class="dots"><i style="background:#161E28"></i><i style="background:#C87F4F"></i><i style="background:#F2F0EC"></i></span><button class="copy" type="button">Copy prompt</button></span>
       </span>
-    </a>
+    </article>
 
-    <a class="card" data-cat="nonprofit" href="templates/ngo-documentary/index.html" target="_blank" rel="noopener">
-      <span class="thumb"><img src="thumbs/ngo-documentary.png" alt="" loading="lazy"></span>
+    <article class="card" data-cat="nonprofit" data-slug="ngo-documentary">
+      <a class="thumb" href="templates/ngo-documentary/index.html"><img src="thumbs/ngo-documentary.png" alt="" loading="lazy" decoding="async"></a>
       <span class="body">
         <span class="cat">Nonprofit</span>
         <h2>NGO Documentary</h2>
         <span class="desc">Photo-led charity page where radical transparency fundraises: the honest pitch, published failure metrics, and donate tiers priced in outcomes.</span>
-        <span class="meta"><span class="dots"><i style="background:#F7F5EF"></i><i style="background:#3E6B4A"></i><i style="background:#D64533"></i></span><span class="go">Open ↗</span></span>
+        <span class="meta"><span class="dots"><i style="background:#F7F5EF"></i><i style="background:#3E6B4A"></i><i style="background:#D64533"></i></span><button class="copy" type="button">Copy prompt</button></span>
       </span>
-    </a>
+    </article>
 
-    <a class="card" data-cat="food" href="templates/yakitori-vertical/index.html" target="_blank" rel="noopener">
-      <span class="thumb"><img src="thumbs/yakitori-vertical.png" alt="" loading="lazy"></span>
+    <article class="card" data-cat="food" data-slug="yakitori-vertical">
+      <a class="thumb" href="templates/yakitori-vertical/index.html"><img src="thumbs/yakitori-vertical.png" alt="" loading="lazy" decoding="async"></a>
       <span class="body">
         <span class="cat">Food</span>
         <h2>Japanese Vertical Type</h2>
         <span class="desc">Charcoal-dark counter restaurant built on vertical JP typography, a red hanko seal, bilingual JP/EN pairing and a hairline skewer list.</span>
-        <span class="meta"><span class="dots"><i style="background:#131110"></i><i style="background:#C8402E"></i><i style="background:#C9A96A"></i></span><span class="go">Open ↗</span></span>
+        <span class="meta"><span class="dots"><i style="background:#131110"></i><i style="background:#C8402E"></i><i style="background:#C9A96A"></i></span><button class="copy" type="button">Copy prompt</button></span>
       </span>
-    </a>
+    </article>
 
-    <a class="card" data-cat="saas" href="templates/calc-fintech/index.html" target="_blank" rel="noopener">
-      <span class="thumb"><img src="thumbs/calc-fintech.png" alt="" loading="lazy"></span>
+    <article class="card" data-cat="saas" data-slug="calc-fintech">
+      <a class="thumb" href="templates/calc-fintech/index.html"><img src="thumbs/calc-fintech.png" alt="" loading="lazy" decoding="async"></a>
       <span class="body">
         <span class="cat">SaaS &amp; Dev</span>
         <h2>Calculator Fintech</h2>
         <span class="desc">Dark fintech whose hero IS a working loan calculator — mono numbers as identity, live slider outputs, formula-in-description cards and a real embed snippet.</span>
-        <span class="meta"><span class="dots"><i style="background:#0D1117"></i><i style="background:#4D9FFF"></i><i style="background:#3DDC97"></i></span><span class="go">Open ↗</span></span>
+        <span class="meta"><span class="dots"><i style="background:#0D1117"></i><i style="background:#4D9FFF"></i><i style="background:#3DDC97"></i></span><button class="copy" type="button">Copy prompt</button></span>
       </span>
-    </a>
+    </article>
 
-    <a class="card" data-cat="saas" href="templates/ai-aurora/index.html" target="_blank" rel="noopener">
-      <span class="thumb"><img src="thumbs/ai-aurora.png" alt="" loading="lazy"></span>
+    <article class="card" data-cat="saas" data-slug="ai-aurora">
+      <a class="thumb" href="templates/ai-aurora/index.html"><img src="thumbs/ai-aurora.png" alt="" loading="lazy" decoding="async"></a>
       <span class="body">
         <span class="cat">SaaS &amp; Dev</span>
         <h2>AI Aurora Glass</h2>
         <span class="desc">The 2026 AI-startup look with discipline: drifting aurora blobs, glass panels, gradient-clipped headlines, and one violet hover glow.</span>
-        <span class="meta"><span class="dots"><i style="background:#08070F"></i><i style="background:#7C5CFF"></i><i style="background:#4DD8FF"></i></span><span class="go">Open ↗</span></span>
+        <span class="meta"><span class="dots"><i style="background:#08070F"></i><i style="background:#7C5CFF"></i><i style="background:#4DD8FF"></i></span><button class="copy" type="button">Copy prompt</button></span>
       </span>
-    </a>
+    </article>
 
-    <a class="card" data-cat="commerce" href="templates/y2k-chrome/index.html" target="_blank" rel="noopener">
-      <span class="thumb"><img src="thumbs/y2k-chrome.png" alt="" loading="lazy"></span>
+    <article class="card" data-cat="commerce" data-slug="y2k-chrome">
+      <a class="thumb" href="templates/y2k-chrome/index.html"><img src="thumbs/y2k-chrome.png" alt="" loading="lazy" decoding="async"></a>
       <span class="body">
         <span class="cat">Commerce</span>
         <h2>Y2K Chrome Drop</h2>
         <span class="desc">Liquid-chrome gradient text and CSS orbs, bubble display type, twinkling sparkles — a numbered product drop with "no restock, ever" energy.</span>
-        <span class="meta"><span class="dots"><i style="background:#F4F2F8"></i><i style="background:#C4B8E8"></i><i style="background:#14121B"></i></span><span class="go">Open ↗</span></span>
+        <span class="meta"><span class="dots"><i style="background:#F4F2F8"></i><i style="background:#C4B8E8"></i><i style="background:#14121B"></i></span><button class="copy" type="button">Copy prompt</button></span>
       </span>
-    </a>
+    </article>
 
-    <a class="card" data-cat="portfolio" href="templates/desktop-os/index.html" target="_blank" rel="noopener">
-      <span class="thumb"><img src="thumbs/desktop-os.png" alt="" loading="lazy"></span>
+    <article class="card" data-cat="portfolio" data-slug="desktop-os">
+      <a class="thumb" href="templates/desktop-os/index.html"><img src="thumbs/desktop-os.png" alt="" loading="lazy" decoding="async"></a>
       <span class="body">
         <span class="cat">Portfolio</span>
         <h2>Desktop-OS Portfolio</h2>
         <span class="desc">A portfolio disguised as an operating system — draggable windows with working traffic lights, a magnifying dock, deadpan file names. Desktop-only by design.</span>
-        <span class="meta"><span class="dots"><i style="background:#1D2029"></i><i style="background:#F7F6F2"></i><i style="background:#4D7CFF"></i></span><span class="go">Open ↗</span></span>
+        <span class="meta"><span class="dots"><i style="background:#1D2029"></i><i style="background:#F7F6F2"></i><i style="background:#4D7CFF"></i></span><button class="copy" type="button">Copy prompt</button></span>
       </span>
-    </a>
+    </article>
 
-    <a class="card" data-cat="portfolio" href="templates/photo-magazine/index.html" target="_blank" rel="noopener">
-      <span class="thumb"><img src="thumbs/photo-magazine.png" alt="" loading="lazy"></span>
+    <article class="card" data-cat="portfolio" data-slug="photo-magazine">
+      <a class="thumb" href="templates/photo-magazine/index.html"><img src="thumbs/photo-magazine.png" alt="" loading="lazy" decoding="async"></a>
       <span class="body">
         <span class="cat">Portfolio</span>
         <h2>Photo Magazine Issue</h2>
         <span class="desc">Near-black photography journal: full-bleed hero with serif overlay, numbered-plate horizontal rail, roman-numeral essays, physical-print footer.</span>
-        <span class="meta"><span class="dots"><i style="background:#0E0D0B"></i><i style="background:#EFEDE8"></i><i style="background:#8B887F"></i></span><span class="go">Open ↗</span></span>
+        <span class="meta"><span class="dots"><i style="background:#0E0D0B"></i><i style="background:#EFEDE8"></i><i style="background:#8B887F"></i></span><button class="copy" type="button">Copy prompt</button></span>
       </span>
-    </a>
+    </article>
 
-    <a class="card" data-cat="media" href="templates/longform-editorial/index.html" target="_blank" rel="noopener">
-      <span class="thumb"><img src="thumbs/longform-editorial.png" alt="" loading="lazy"></span>
+    <article class="card" data-cat="media" data-slug="longform-editorial">
+      <a class="thumb" href="templates/longform-editorial/index.html"><img src="thumbs/longform-editorial.png" alt="" loading="lazy" decoding="async"></a>
       <span class="body">
         <span class="cat">Media &amp; Culture</span>
         <h2>Longform Editorial</h2>
         <span class="desc">An essay published as a designed object: drop cap, double-ruled pull quote, sticky numbered contents rail, mono byline with word count. Set in Newsreader.</span>
-        <span class="meta"><span class="dots"><i style="background:#FBF9F4"></i><i style="background:#201D17"></i><i style="background:#B5502A"></i></span><span class="go">Open ↗</span></span>
+        <span class="meta"><span class="dots"><i style="background:#FBF9F4"></i><i style="background:#201D17"></i><i style="background:#B5502A"></i></span><button class="copy" type="button">Copy prompt</button></span>
       </span>
-    </a>
+    </article>
 
-    <a class="card" data-cat="media" href="templates/album-drop/index.html" target="_blank" rel="noopener">
-      <span class="thumb"><img src="thumbs/album-drop.png" alt="" loading="lazy"></span>
+    <article class="card" data-cat="media" data-slug="album-drop">
+      <a class="thumb" href="templates/album-drop/index.html"><img src="thumbs/album-drop.png" alt="" loading="lazy" decoding="async"></a>
       <span class="body">
         <span class="cat">Media &amp; Culture</span>
         <h2>Album Drop</h2>
         <span class="desc">Red-on-black record poster: full-bleed artwork hero with outline title, numbered tracklist, tour rows with sold-out states, and a spinning CSS vinyl purchase module.</span>
-        <span class="meta"><span class="dots"><i style="background:#0B090D"></i><i style="background:#FF2E4C"></i><i style="background:#F2EEF4"></i></span><span class="go">Open ↗</span></span>
+        <span class="meta"><span class="dots"><i style="background:#0B090D"></i><i style="background:#FF2E4C"></i><i style="background:#F2EEF4"></i></span><button class="copy" type="button">Copy prompt</button></span>
       </span>
-    </a>
+    </article>
 
-    <a class="card" data-cat="media" href="templates/book-publisher/index.html" target="_blank" rel="noopener">
-      <span class="thumb"><img src="thumbs/book-publisher.png" alt="" loading="lazy"></span>
+    <article class="card" data-cat="media" data-slug="book-publisher">
+      <a class="thumb" href="templates/book-publisher/index.html"><img src="thumbs/book-publisher.png" alt="" loading="lazy" decoding="async"></a>
       <span class="body">
         <span class="cat">Media &amp; Culture</span>
         <h2>Book Publisher</h2>
         <span class="desc">Cream-and-plum indie press: CSS-drawn typographic book covers that lift like real spines, mono-numbered catalog rows, and a colophon of refusals.</span>
-        <span class="meta"><span class="dots"><i style="background:#F6F1E7"></i><i style="background:#1C1712"></i><i style="background:#5B2A4E"></i></span><span class="go">Open ↗</span></span>
+        <span class="meta"><span class="dots"><i style="background:#F6F1E7"></i><i style="background:#1C1712"></i><i style="background:#5B2A4E"></i></span><button class="copy" type="button">Copy prompt</button></span>
       </span>
-    </a>
+    </article>
 
-    <a class="card" data-cat="sports" href="templates/sports-matchday/index.html" target="_blank" rel="noopener">
-      <span class="thumb"><img src="thumbs/sports-matchday.png" alt="" loading="lazy"></span>
+    <article class="card" data-cat="sports" data-slug="sports-matchday">
+      <a class="thumb" href="templates/sports-matchday/index.html"><img src="thumbs/sports-matchday.png" alt="" loading="lazy" decoding="async"></a>
       <span class="body">
         <span class="cat">Sports</span>
         <h2>Football Matchday Hub</h2>
         <span class="desc">Navy + harbor green club page: giant VS lockup with outline stroke, form-guide chips, highlighted league row, CSS-drawn jersey cards, derby scarcity band.</span>
-        <span class="meta"><span class="dots"><i style="background:#0D2140"></i><i style="background:#22E58C"></i><i style="background:#F2F7F4"></i></span><span class="go">Open ↗</span></span>
+        <span class="meta"><span class="dots"><i style="background:#0D2140"></i><i style="background:#22E58C"></i><i style="background:#F2F7F4"></i></span><button class="copy" type="button">Copy prompt</button></span>
       </span>
-    </a>
+    </article>
 
-    <a class="card" data-cat="hospitality" href="templates/tasting-menu/index.html" target="_blank" rel="noopener">
-      <span class="thumb"><img src="thumbs/tasting-menu.png" alt="" loading="lazy"></span>
+    <article class="card" data-cat="hospitality" data-slug="tasting-menu">
+      <a class="thumb" href="templates/tasting-menu/index.html"><img src="thumbs/tasting-menu.png" alt="" loading="lazy" decoding="async"></a>
       <span class="body">
         <span class="cat">Hospitality</span>
         <h2>Fine-Dining Tasting Menu</h2>
         <span class="desc">Ivory + aubergine + gold: roman-numeral course rows with wine pairings, inversion chef quote, and a chip-based reservation card with human fine print.</span>
-        <span class="meta"><span class="dots"><i style="background:#F5F1E8"></i><i style="background:#31202F"></i><i style="background:#B08D4F"></i></span><span class="go">Open ↗</span></span>
+        <span class="meta"><span class="dots"><i style="background:#F5F1E8"></i><i style="background:#31202F"></i><i style="background:#B08D4F"></i></span><button class="copy" type="button">Copy prompt</button></span>
       </span>
-    </a>
+    </article>
 
-    <a class="card" data-cat="health" href="templates/clinic-medical/index.html" target="_blank" rel="noopener">
-      <span class="thumb"><img src="thumbs/clinic-medical.png" alt="" loading="lazy"></span>
+    <article class="card" data-cat="health" data-slug="clinic-medical">
+      <a class="thumb" href="templates/clinic-medical/index.html"><img src="thumbs/clinic-medical.png" alt="" loading="lazy" decoding="async"></a>
       <span class="body">
         <span class="cat">Health &amp; Coaching</span>
         <h2>Medical Clinic</h2>
         <span class="desc">Mist + teal calm: pulse-dot availability pill, floating patient-review card, and a numbered chip/slot booking widget whose confirm button echoes your choice.</span>
-        <span class="meta"><span class="dots"><i style="background:#F2F7F6"></i><i style="background:#0E4F4C"></i><i style="background:#2FA57D"></i></span><span class="go">Open ↗</span></span>
+        <span class="meta"><span class="dots"><i style="background:#F2F7F6"></i><i style="background:#0E4F4C"></i><i style="background:#2FA57D"></i></span><button class="copy" type="button">Copy prompt</button></span>
       </span>
-    </a>
+    </article>
 
-    <a class="card" data-cat="food" href="templates/coffee-subscription/index.html" target="_blank" rel="noopener">
-      <span class="thumb"><img src="thumbs/coffee-subscription.png" alt="" loading="lazy"></span>
+    <article class="card" data-cat="food" data-slug="coffee-subscription">
+      <a class="thumb" href="templates/coffee-subscription/index.html"><img src="thumbs/coffee-subscription.png" alt="" loading="lazy" decoding="async"></a>
       <span class="body">
         <span class="cat">Food</span>
         <h2>Coffee Subscription</h2>
         <span class="desc">Kraft-paper roaster with a LIVE subscription builder — origin/radio, roast chips, a CSS coffee bag whose label and price update as you choose. Mono brew ratios included.</span>
-        <span class="meta"><span class="dots"><i style="background:#EADCC4"></i><i style="background:#2E2018"></i><i style="background:#D96E30"></i></span><span class="go">Open ↗</span></span>
+        <span class="meta"><span class="dots"><i style="background:#EADCC4"></i><i style="background:#2E2018"></i><i style="background:#D96E30"></i></span><button class="copy" type="button">Copy prompt</button></span>
       </span>
-    </a>
+    </article>
 
   </div>
-  <div class="empty" id="empty">Nothing in this category yet.</div>
+  <div class="empty" id="empty">No template matches that search.</div>
 </div>
 
 <section class="howto">
@@ -461,18 +476,59 @@
 </footer>
 
 <script>
-  const pills=document.querySelectorAll('#filters .pill');
-  const cards=document.querySelectorAll('#grid .card');
+  const pills=[...document.querySelectorAll('#filters .pill')];
+  const cards=[...document.querySelectorAll('#grid .card')];
+  const search=document.getElementById('search');
   const empty=document.getElementById('empty');
-  pills.forEach(p=>p.addEventListener('click',()=>{
-    pills.forEach(x=>x.classList.remove('on'));p.classList.add('on');
-    const cat=p.dataset.cat;let shown=0;
-    cards.forEach(c=>{
-      const show=cat==='all'||c.dataset.cat===cat;
-      c.classList.toggle('hidden',!show);if(show)shown++;
-    });
+  let category='all';
+  // show how many templates each category holds
+  for (const p of pills) {
+    const key=p.dataset.cat;
+    const label=p.textContent.replace(/\s*·\s*\d+$/,'');
+    const n=key==='all' ? cards.length : cards.filter(c=>c.dataset.cat===key).length;
+    p.textContent=label+' · '+n;
+  }
+  function apply(){
+    const q=search.value.trim().toLowerCase();
+    let shown=0;
+    for (const c of cards) {
+      const inCat=category==='all'||c.dataset.cat===category;
+      const hit=!q||c.textContent.toLowerCase().includes(q);
+      c.classList.toggle('hidden',!(inCat&&hit));
+      if (inCat&&hit) shown++;
+    }
+    empty.textContent=q ? `No template matches “${search.value.trim()}”.` : 'Nothing in this category yet.';
     empty.style.display=shown?'none':'block';
-  }));
+  }
+  for (const p of pills) p.addEventListener('click',()=>{
+    pills.forEach(x=>x.classList.remove('on')); p.classList.add('on');
+    category=p.dataset.cat; apply();
+  });
+  search.addEventListener('input',apply);
+  // copy a template's prompt straight from the gallery; over file:// the prompt cannot be fetched, so open it
+  async function copyPrompt(slug, button){
+    let text='';
+    try{ const r=await fetch(`templates/${slug}/prompt.md`); if(r.ok) text=(await r.text()).replace(/^# Design prompt[^\n]*\n\n/,'').trim(); }catch(e){}
+    if(!text){ location.href=`templates/${slug}/index.html`; return; }
+    let done=false;
+    const ta=document.createElement('textarea'); ta.value=text; ta.setAttribute('readonly',''); ta.style.cssText='position:fixed;opacity:0';
+    document.body.appendChild(ta); ta.select();
+    try{ if(navigator.clipboard&&window.isSecureContext){ await navigator.clipboard.writeText(text); done=true; } }catch(e){}
+    if(!done){ try{ done=document.execCommand('copy'); }catch(e){} }
+    if(done){ ta.remove(); button.textContent='Copied ✓'; }
+    else{
+      // clipboard blocked: leave the prompt on screen, selected, so the keyboard can copy it
+      ta.remove();
+      const box=document.createElement('textarea'); box.value=text; box.setAttribute('aria-label','Design prompt');
+      box.style.cssText='position:fixed;bottom:16px;right:16px;width:min(520px,90vw);height:40vh;z-index:999;background:#141414;color:#fff;border:1px solid #444;border-radius:12px;padding:14px;font:13px/1.6 monospace';
+      document.body.appendChild(box); box.focus(); box.select();
+      button.textContent='Select all, then ⌘C';
+      setTimeout(()=>box.remove(),30000);
+    }
+    setTimeout(()=>{ button.textContent='Copy prompt'; },2400);
+  }
+  for (const b of document.querySelectorAll('.copy')) b.addEventListener('click',()=>copyPrompt(b.closest('.card').dataset.slug,b));
+  apply();
 </script>
 </body>
 </html>

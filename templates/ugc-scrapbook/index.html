@@ -131,10 +131,13 @@
     .rate-card{padding:30px 24px}
   }
   @media(max-width:620px){
-    .collage{height:auto;display:grid;grid-template-columns:1fr 1fr;gap:14px}
-    .pola{position:static;width:auto;transform:none}
-    .pola.p3{grid-column:1/-1}
-    .pola img{height:190px !important}
+    .collage{height:auto;display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:6px}
+    .collage .pola.p1,.collage .pola.p2,.collage .pola.p3{position:static;width:auto;left:auto;top:auto;right:auto;bottom:auto;transform:rotate(-1.5deg)}
+    .collage .pola.p2{transform:rotate(1.5deg)}
+    .collage .pola.p3{grid-column:1/-1;transform:none}
+    .collage .pola.p1 img,.collage .pola.p2 img,.collage .pola.p3 img{height:170px}
+    .collage .pola.p3 img{height:220px}
+    .pola .cap{font-size:19px;padding:8px 4px 10px}
     .tape{display:none}
   }
   /* ---- library-wide: typography, focus, motion preferences ---- */

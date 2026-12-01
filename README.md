@@ -4,7 +4,7 @@ Thirty-two original landing-page **design systems** — each a complete, self-co
 
 Built on one idea, learned from studying the best template libraries: the value of a design isn't its pixels, it's its **constraints** — 2–3 colors, one display face + one body face, one metaphor, one repeating section skeleton. Every template here encodes those constraints, and its `prompt.md` spells them out so any AI coding tool (or human) can rebuild the same grammar with different tokens and copy.
 
-**Open [`index.html`](index.html) for the visual gallery.**
+**Browse the gallery online at [sidjhanji.github.io/design-templates](https://sidjhanji.github.io/design-templates/), or open [`index.html`](index.html) locally** (any static server, e.g. `python3 -m http.server`).
 
 ## The templates
 
@@ -46,24 +46,37 @@ Built on one idea, learned from studying the best template libraries: the value 
 ## How to use
 
 1. **Open the [gallery](index.html)** and pick a grammar, not a color.
-2. **Hit “Copy prompt”** in any template's corner bar (or open its `prompt.md`). The prompt is brand-adaptive — paste it into your AI coding tool with your brand name, palette, and copy, and it will regenerate the same layout grammar for you.
+2. **Open ✦ Prompt** (bottom-right of any template) to read the design prompt and copy it — the prompt is shown in full, and if the browser blocks the clipboard it is selected for you so a keyboard copy works. Every gallery card has a **Copy prompt** button too, or open the template's `prompt.md`. The prompt is brand-adaptive — paste it into your AI coding tool with your brand name, palette, and copy, and it will regenerate the same layout grammar for you.
 3. **Or use the file directly**: each `index.html` is zero-dependency (Google Fonts is the only external reference), MIT licensed, and starts with a `:root` token block — change three color values, swap the picsum placeholder images, ship it.
 
 ## Structure
 
 ```
-index.html                  ← visual gallery with category filters
+index.html                  ← visual gallery: search, category filters with counts, copy-prompt buttons
 templates/<slug>/
   index.html                ← the complete template (self-contained)
   prompt.md                 ← the AI-ready design prompt
-thumbs/                     ← gallery thumbnails
+  img/                      ← on-subject placeholder photos (where the template has any)
+thumbs/                     ← gallery thumbnails (WebP)
+tools/
+  audit_templates.py        ← static health check for every template (exit code gates CI)
+  layout_audit.js           ← rendered-layout audit, run inside a template page
 ```
 
 ## Notes
 
 - All layouts, copy, and code are **original** — layout grammars studied from public design patterns, no third-party assets shipped.
-- Placeholder photography via [picsum.photos](https://picsum.photos) (seeded, stable) — replace with real brand assets.
-- Fonts are Google Fonts (free): Archivo Black, Anton, Inter/Inter Tight, JetBrains Mono, Space Grotesk/Mono, Fraunces, Cormorant Garamond, Italiana, Yellowtail.
-- Desktop-first (1440px) with responsive breakpoints at ~1000px and ~620px.
+- Placeholder imagery is a mix of **photos generated locally with Qwen-Image** (heroes and the most visible cards: `templates/<slug>/img/`) and seeded stock from [picsum.photos](https://picsum.photos) for the rest — replace both with real brand assets.
+- Fonts are Google Fonts (free): Archivo Black, Anton, Inter/Inter Tight, JetBrains Mono, Space Grotesk/Mono, Fraunces, Cormorant Garamond, Italiana, Unbounded, Newsreader, Instrument Serif, Marcellus, Bricolage Grotesque, Spectral, Zen Old Mincho, Caveat, Yellowtail.
+- Desktop-first (1440px) with breakpoints at ~1000px and ~620px.
+
+## Quality checks
+
+Every template is held to the same baseline, and the checks are in the repo:
+
+- `python3 tools/audit_templates.py` — static check (one `<h1>`, description/social tags/favicon, working in-page links, labelled form controls, alt text, 11px type minimum, lazy loading below the hero, and `prompt.md` in sync with the embedded prompt). Exits non-zero on any problem.
+- `tools/layout_audit.js` — rendered check at desktop and phone widths: content past the viewport edge, clipped text, overlapping text, orphaned headline words, approximate contrast, unlabelled controls, mouse-only controls.
+
+Baseline the templates follow: visible keyboard focus, `prefers-reduced-motion` honoured, `text-wrap: balance` on headings, tables that scroll instead of overflowing on phones, and a 4.5:1 contrast target for body text.
 
 MIT licensed — see [LICENSE](LICENSE).

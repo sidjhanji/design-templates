@@ -299,10 +299,10 @@ ADAPT: any individual's portfolio (designer, engineer, writer). Keep: menu bar +
   }
   // tidy two-row layout that fits the visible desktop; re-run from the dock
   function layoutWindows(){
-    const W=desk.clientWidth, col=(W-110-40)/2, row2=Math.max(452, desk.clientHeight-300), x2=110+col+40;
+    const W=desk.clientWidth, col=(W-110-40)/2, row2=Math.max(452, desk.clientHeight-284), x2=110+col+40;
     const put=(id,x,y,w)=>{const el=win(id); el.style.left=Math.round(x)+'px'; el.style.top=Math.round(y)+'px'; el.style.width=Math.round(w)+'px';};
     put('wAbout',110,40,Math.min(col,540)); put('wWork',x2,40,col);
-    put('wMail',110,row2,Math.min(col,560)); put('wPlay',Math.max(x2,W-26-400),row2,400);
+    put('wMail',110,row2,Math.min(col,430)); put('wPlay',Math.max(x2,W-26-400),row2,400);
     moved.clear();
   }
   // dragging with pointer events (mouse, pen, touch)

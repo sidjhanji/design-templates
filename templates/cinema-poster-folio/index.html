@@ -142,6 +142,8 @@
   .pd-copy:hover{background:#e6e6e2}
   .pd-hint{font-size:12px;color:#B9B9B2}
   @media(max-width:620px){.pd-fab{padding:0;width:46px;height:46px;justify-content:center}.pd-label{display:none}}
+  .topbar{transition:background .2s}
+  .topbar.scrolled{background:rgba(18,18,18,.94)}
 </style>
 </head>
 <body>
@@ -271,6 +273,12 @@ ADAPT: keep the duotone treatment (grayscale image multiplied over accent), the 
 <script>
   const items=document.querySelectorAll('#svcList li');
   items.forEach(li=>li.addEventListener('mouseenter',()=>{items.forEach(x=>x.classList.remove('on'));li.classList.add('on');}));
+</script>
+<script>
+  // the fixed header is transparent over the hero and goes solid once the page scrolls
+  const topbar=document.querySelector('.topbar');
+  const syncTopbar=()=>topbar.classList.toggle('scrolled',scrollY>24);
+  addEventListener('scroll',syncTopbar,{passive:true}); syncTopbar();
 </script>
 <script>
   // prompt dock: shows the design prompt, and copies it with a working fallback when the clipboard is blocked
